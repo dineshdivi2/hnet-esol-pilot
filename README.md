@@ -1,0 +1,33 @@
+# Learned chunking for ESOL
+
+The pilot asks whether an encoder with learned SMILES boundaries reaches comparable water-solubility prediction error in less training time. It uses the public Delaney ESOL dataset via DeepChem. No pretrained weights are required.
+
+## Run in Colab
+
+1. Open [Google Colab](https://colab.research.google.com/), choose **File > Upload notebook**, and select `ESOL_Chunking_Pilot.ipynb`.
+2. Choose **Runtime > Change runtime type > GPU**, then run all cells with `MODE = "timing"`. The notebook prints the device, dataset fingerprint, scaffold split sizes, parameter counts, and median training-step time after warm-up. Each variant sees the same timed batches, and the run order rotates.
+3. Switch to `MODE = "pilot"` and rerun. This adds validation-RMSE curves and `esol-learning-curves.csv`. The epoch limits and per-model time limits keep the first pass within a nominal two GPU-hour budget. Set `SCORE_TEST = True` after fixing the comparison and the model choices on validation data. Free Colab accelerator availability and session length vary.
+
+`MODE = "smoke"` runs the full pipeline with smaller models and two epochs per variant. CPU timings are diagnostic. `training_seconds` measures the training loop and synchronizes device work at the end of each epoch. `wall_seconds` includes validation and checkpoint selection. The timing pass replays prepared CPU batches and includes transfers and optimizer updates.
+
+## What this measures
+
+All variants share a chemistry-aware tokenizer, dataset, and Transformer encoder. The fixed and learned variants shorten each molecule to the same number of chunks before attention. The learned router uses a straight-through surrogate for boundary selection. It is a bidirectional adaptation of the idea behind H-Net. The original 2025 code and Cartesia's later DNA results are references for the design.
+
+A single-seed ESOL run can reveal whether the router trains and whether the added operations cost more time than they save on relatively short strings. For a paper, predeclare a validation-error target and acceptable accuracy margin, repeat on the same hardware across seeds and scaffold splits, and add an independent property dataset such as FreeSolv. Compare against a descriptor or fingerprint model and a stronger molecular encoder, and measure whether the result holds across sequence lengths and equivalent SMILES. Report end-to-end accelerator time, accuracy with uncertainty, and compression alongside estimated FLOPs.
+
+Related work includes [SMILES Pair Encoding](https://doi.org/10.1021/acs.jcim.0c01127), which learns a fixed vocabulary of molecular substrings before model training, [FragmentNet](https://arxiv.org/abs/2502.01184), which adaptively fragments molecular graphs, and [systematic SMILES tokenizer comparisons](https://arxiv.org/abs/2409.15370). The research question here is whether learning input-dependent SMILES boundaries during supervised training improves the accuracy–compute trade-off when the fixed-pooling control has the same compression rate. A paper-scale comparison should include a learned-vocabulary baseline such as SMILES Pair Encoding.
+
+## Local verification
+
+The notebook schema, padding invariance, equal chunk counts, nonzero router gradients, and CSV output passed local checks. The 20-epoch pilot completed on an Intel Core i5-11300H with PyTorch 2.2.1 CPU and RDKit 2026.9.2. The 1,128 molecules split into 902 training, 113 validation, and 113 test examples. The median training sequence had 16 tokens. The run used seed 17 and left test scoring disabled.
+
+| Variant | Median CPU ms/step | Best validation RMSE | Training seconds at best RMSE |
+| --- | ---: | ---: | ---: |
+| Full sequence | 146.03 | 0.7969 | 70.3 |
+| Fixed pooling | 74.47 | 0.8466 | 45.3 |
+| Learned chunking | 63.71 | 0.8543 | 30.3 |
+
+Both compression methods reduced CPU step time. The full-sequence model achieved the lowest validation error. GPU timing and repeated-seed comparisons are pending.
+
+Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
