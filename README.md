@@ -2,6 +2,8 @@
 
 The pilot asks whether an encoder with learned SMILES boundaries reaches comparable water-solubility prediction error in less training time. It uses the public Delaney ESOL dataset via DeepChem. No pretrained weights are required.
 
+The [masked graph reconstruction prototype](mol_reconstruction/README.md) is a separate experiment with its own [Colab notebook](Molecular_Graph_Reconstruction.ipynb), graph encoder and decoder, and held-out results.
+
 ## Run in Colab
 
 1. Open [Google Colab](https://colab.research.google.com/), choose **File > Upload notebook**, and select `ESOL_Chunking_Pilot.ipynb`.

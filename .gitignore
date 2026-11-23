@@ -3,3 +3,4 @@ __pycache__/
 esol-learning-curves.csv
 /two-stage-results.csv
 /two-stage-results.tmp
+/reconstruction-run/
