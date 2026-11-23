@@ -52,4 +52,17 @@ The reference target is the best validation RMSE of the full-sequence encoder at
 
 The CSV is updated atomically after each completed job. Download it before ending a Colab session and upload it into the next runtime's working directory to resume on the same accelerator type and dependency versions. `PROFILE = "verify"` provides a 24-job CPU check of the full data and model paths. That check completed with the public datasets and validated CSV resume, matched compression, and gradients through both learned stages.
 
+### Completed T4 sweep
+
+The [Colab export](results/colab-t4-two-stage.csv) contains all 144 unique jobs, 12 validation checkpoints per job and a test RMSE for each validation-selected checkpoint. All jobs report a Tesla T4 and the same dependency versions. Summed job wall time was 927 seconds, excluding session setup and data preparation.
+
+| Encoder | Matched the full-data Transformer with 50% data | Matched with 25% data |
+| --- | ---: | ---: |
+| Full sequence | 4/12 | 0/12 |
+| Two-stage fixed pooling | 2/12 | 0/12 |
+| One-stage learned chunking | 1/12 | 1/12 |
+| Two-stage learned chunking | 3/12 | 0/12 |
+
+All three half-data matches for two-stage learned chunking came from FreeSolv. It reached the full-data validation target faster in those three cases, with worse held-out test RMSE each time. The half-data full-sequence encoder also reached the target in all three cases and had lower held-out RMSE than the two-stage learned encoder in each. At matched data fractions and final compression, two-stage learned chunking beat two-stage fixed pooling in 3 of 36 validation comparisons and 5 of 36 test comparisons. This sweep gives no evidence of a general sample-efficiency advantage for the two-stage router on the three tasks tested.
+
 Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
