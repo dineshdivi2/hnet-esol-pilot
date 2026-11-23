@@ -139,6 +139,8 @@ def train_variant(name, records, args, length, corpus_digest):
     signature = dict(version=1, corpus=corpus_digest, variant=name, batch_size=args.batch_size,
                      width=args.width, length=length, seed=args.seed,
                      learning_rate=args.learning_rate, budget_weight=args.budget_weight)
+    if args.bucket:
+        signature["bucket"] = args.bucket
     checkpoint = args.output / f"{name}.npz"
     history = []
     if checkpoint.exists():
@@ -162,7 +164,11 @@ def train_variant(name, records, args, length, corpus_digest):
     for epoch in range(len(history) + 1, args.epochs + 1):
         started = time.perf_counter()
         for texts in batches(records["train"], args.batch_size, seed=args.seed + epoch):
-            state = train_step(state, *encode(texts, args.batch_size, length))
+            padded_length = length
+            if args.bucket:
+                longest = max(len(text.encode("utf-8")) for text in texts)
+                padded_length = min(length, (longest + args.bucket) // args.bucket * args.bucket)
+            state = train_step(state, *encode(texts, args.batch_size, padded_length))
         jax.block_until_ready(state)
         seconds = time.perf_counter() - started
         valid = evaluate(eval_step, state[0], records["validation"], args.batch_size, length, len(ratios))
@@ -192,6 +198,7 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--width", type=int, default=48)
+    parser.add_argument("--bucket", type=int, default=0, help="Optional training padding multiple.")
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--learning-rate", type=float, default=6e-4)
     parser.add_argument("--budget-weight", type=float, default=2.0)
@@ -200,7 +207,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--test", action="store_true")
     args = parser.parse_args()
-    if min(args.epochs, args.batch_size, args.width) < 1 or args.width % 4 or args.limit < 0:
+    if min(args.epochs, args.batch_size, args.width) < 1 or args.width % 4 or min(args.limit, args.bucket) < 0:
         parser.error("Expected positive epochs, batch size and width divisible by four, and nonnegative limit.")
     print(f"JAX {jax.__version__}, devices {jax.devices()}", flush=True)
     if args.require_tpu and jax.default_backend() != "tpu":

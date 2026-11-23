@@ -1,5 +1,7 @@
 # SMILES boundary audit
 
+[Follow-up prediction experiment](ROUTING_EXPERIMENT.md)
+
 The audit replays the previously selected Colab v5e-1 TPU checkpoints on all 556 validation molecules. It recovers each checkpoint's published validation BPB and records its hash. The byte Transformer has no chunk boundaries. The seven other configurations produce 5,560 molecule-stage records. Training and test scoring were outside this audit.
 
 ## Controls and measurements

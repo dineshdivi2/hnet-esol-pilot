@@ -1,0 +1,2488 @@
+{
+  "base_config": {
+    "version": 1,
+    "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+    "variant": "two_23",
+    "batch_size": 16,
+    "width": 48,
+    "length": 272,
+    "seed": 17,
+    "learning_rate": 0.0006,
+    "budget_weight": 2.0,
+    "bucket": 64
+  },
+  "base_epoch": 3,
+  "checkpoint_sha256": "9f161b4822a776045e1ef8f62351265a324c2634438592c426d4f3948f805c55",
+  "device": "TFRT_CPU_0",
+  "jax": "0.6.2",
+  "training_molecules": 1024,
+  "validation_molecules": 556,
+  "alternate_changed": 556,
+  "calibration_molecules": 256,
+  "target_stage_two_rate": 0.3380716934487021,
+  "causal_suffix_check": true,
+  "length": 272,
+  "epochs": 3,
+  "frozen": {
+    "learned": [
+      {
+        "bpb": 2.2823589772284385,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          25
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.1097983872448958
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.2346156113339166
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.5376822221769046
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.6423725328947367
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.402546153878266
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.802059521148731
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 2.844216465950012
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.6812148729960124
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "fixed": [
+      {
+        "bpb": 2.330997852915299,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          25
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.1311088138156467
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.3237743551713708
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.5891966329861993
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.802866544221577
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.3493165025171243
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.931916547286046
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 2.967368621092576
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.8551795535617404
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.04863887568686032,
+          "molecule_bootstrap_95": [
+            0.04180505098895791,
+            0.05475318551178099
+          ]
+        }
+      }
+    ],
+    "random": [
+      {
+        "bpb": 2.33716010908349,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          26
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.108464241027832
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.299345434147076
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.5994268982377773
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.7568033553006357
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.3447661602272178
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.9613290514264787
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 3.0026494081203756
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.834172428978814
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.054801131855051644,
+          "molecule_bootstrap_95": [
+            0.047687227062528446,
+            0.061734138397541216
+          ]
+        }
+      },
+      {
+        "bpb": 2.3391379478899728,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          28
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.1178125275505915
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.362430388039916
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.591429378888378
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.7578569127802264
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.3616173503533848
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.928358861378261
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 3.039499200307406
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.887758763631185
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.056778970661534256,
+          "molecule_bootstrap_95": [
+            0.049401712706790356,
+            0.06338568520596118
+          ]
+        }
+      },
+      {
+        "bpb": 2.343107986552627,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          23
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.1436150162308305
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.338783640060982
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.6008652497644293
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.7574411609716583
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.399616484372121
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.957249240441756
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 3.0194776700093198
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.910242568122016
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.060749009324188474,
+          "molecule_bootstrap_95": [
+            0.05436666978885044,
+            0.06688469473489908
+          ]
+        }
+      },
+      {
+        "bpb": 2.3389542171497735,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          25
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.1166335476769342
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.2908955246862703
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.60223290283386
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.76373389561971
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.362109418185252
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.8968321239793458
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 3.001075607079726
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.904658767912123
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.05659523992133497,
+          "molecule_bootstrap_95": [
+            0.0508100298699483,
+            0.06265223788928523
+          ]
+        }
+      },
+      {
+        "bpb": 2.3365922576882054,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          22
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.11925940601914
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.3150076274454157
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.585137080656339
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.7977141045687492
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.4002553516963743
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.92397453142451
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 3.021473031777602
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.8813678556018405
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.05423328045976694,
+          "molecule_bootstrap_95": [
+            0.04785435961286537,
+            0.06037752489016555
+          ]
+        }
+      }
+    ],
+    "atom": [
+      {
+        "bpb": 2.28275658548475,
+        "molecules": 556,
+        "bytes": 26069,
+        "groups": [
+          14675,
+          5296
+        ],
+        "mean_groups": [
+          26.39388489208633,
+          9.525179856115107
+        ],
+        "stage_two_rate": 0.33571782704157516,
+        "internal_cuts": [
+          84,
+          0
+        ],
+        "overflow": 0,
+        "motifs": {
+          "C(=O)O": {
+            "inside": {
+              "bytes": 216,
+              "bpb": 2.1069802354883262
+            },
+            "flank": {
+              "bytes": 137,
+              "bpb": 2.240836227027169
+            }
+          },
+          "[nH]": {
+            "inside": {
+              "bytes": 584,
+              "bpb": 2.537772880025106
+            },
+            "flank": {
+              "bytes": 570,
+              "bpb": 2.658345046796297
+            }
+          },
+          "c1ccccc1": {
+            "inside": {
+              "bytes": 424,
+              "bpb": 1.4068561410004239
+            },
+            "flank": {
+              "bytes": 154,
+              "bpb": 2.8059239333326165
+            }
+          },
+          "C(F)(F)F": {
+            "inside": {
+              "bytes": 208,
+              "bpb": 2.844216465950012
+            },
+            "flank": {
+              "bytes": 90,
+              "bpb": 1.6812148729960124
+            }
+          }
+        },
+        "paired": {
+          "bpb_delta": 0.0003976082563115213,
+          "molecule_bootstrap_95": [
+            -4.988849320164398e-06,
+            0.0009304248805262593
+          ]
+        }
+      }
+    ]
+  },
+  "trained": {
+    "learned": {
+      "17": {
+        "training_seconds": [
+          10.438759600001504,
+          4.346820699996897,
+          4.0842005999875255
+        ],
+        "train_parameter": 0.5,
+        "eval_parameter": 0.50390625,
+        "calibration_rate": 0.3372476308199423,
+        "canonical": {
+          "bpb": 2.1943814138159103,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5300
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.532374100719425
+          ],
+          "stage_two_rate": 0.33600113322473263,
+          "internal_cuts": [
+            84,
+            54
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.8214828658986975
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.2504588913743513
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.381248406351429
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.4732509086006567
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.272937977089072
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.584225892440065
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.5992845113460836
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.6383720027075874
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.6977956202540794,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5691
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.235611510791367
+          ],
+          "stage_two_rate": 0.34553529372182223,
+          "internal_cuts": [
+            128,
+            79
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.886065476735433
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.9071973639257838
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.8629716071363998
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.598009379533884
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.5792354160631206
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.6101704950202
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.982522325515747
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.188751990596453
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.503414206438169,
+          "molecule_bootstrap_95": [
+            0.47769640774675226,
+            0.5323947336747749
+          ]
+        },
+        "inference_seconds_per_batch": 0.09975956666554946,
+        "versus_learned": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 1.0,
+          "within_one_fraction": 1.0
+        }
+      },
+      "31": {
+        "training_seconds": [
+          3.6002620000072056,
+          4.59579350000422,
+          4.2431901000090875
+        ],
+        "train_parameter": 0.5,
+        "eval_parameter": 0.5,
+        "calibration_rate": 0.3372476308199423,
+        "canonical": {
+          "bpb": 2.1962434702169413,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5348
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.618705035971223
+          ],
+          "stage_two_rate": 0.339400807422622,
+          "internal_cuts": [
+            84,
+            48
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.9294672233087045
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.2538975451114402
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.3276335662358427
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.411175993869179
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.3803487566282164
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.633556383190217
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.523499525510348
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.5713481956058077
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.7085012361375598,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5720
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.287769784172662
+          ],
+          "stage_two_rate": 0.3474867101810107,
+          "internal_cuts": [
+            128,
+            73
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9904875818888346
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.9749891818239447
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.7041354750933713
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.6035437618105215
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.6872764254959536
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.705150390868862
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.918228921890259
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.1596421053012214
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.5122577659206184,
+          "molecule_bootstrap_95": [
+            0.48439951503228557,
+            0.5418162621919248
+          ]
+        },
+        "inference_seconds_per_batch": 0.12259941666707164,
+        "versus_learned": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 1.0,
+          "within_one_fraction": 1.0
+        }
+      },
+      "53": {
+        "training_seconds": [
+          4.714139799994882,
+          3.8312971999985166,
+          3.7545678000024054
+        ],
+        "train_parameter": 0.5,
+        "eval_parameter": 0.4970703125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.2052622364197396,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5313
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.555755395683454
+          ],
+          "stage_two_rate": 0.3369218783199943,
+          "internal_cuts": [
+            84,
+            51
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.872830037717466
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.179967460841158
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.258723549646874
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.470660276580275
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.363524948650936
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.688566828315908
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.5397415161132812
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.6249059544669258
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.7072789151434833,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5566
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.010791366906474
+          ],
+          "stage_two_rate": 0.33712401588049257,
+          "internal_cuts": [
+            128,
+            74
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.99084415435791
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.9235400262843356
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.6322549401897275
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.611392070742918
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.659434222839248
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.7211501282644055
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.9390469455718993
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.1711675077676773
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.5020166787237437,
+          "molecule_bootstrap_95": [
+            0.47493752313120186,
+            0.5312204799009175
+          ]
+        },
+        "inference_seconds_per_batch": 0.11789839999983087,
+        "versus_learned": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.0,
+          "molecule_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 1.0,
+          "within_one_fraction": 1.0
+        }
+      }
+    },
+    "fixed": {
+      "17": {
+        "training_seconds": [
+          6.906874499996775,
+          2.80015640000056,
+          2.849743999991915
+        ],
+        "train_parameter": 0.36328125,
+        "eval_parameter": 0.36328125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.211107350240812,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5375
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.667266187050359
+          ],
+          "stage_two_rate": 0.3413131241589348,
+          "internal_cuts": [
+            84,
+            28
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.888023888623273
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.240823077459405
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.46896911728872
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.4736188210939107
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.1681982098885302
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.66805995168624
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.624767074218163
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.7029703458150227
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.6934719462576164,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5657
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.174460431654676
+          ],
+          "stage_two_rate": 0.3432474261489806,
+          "internal_cuts": [
+            128,
+            45
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9051733716328938
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.8443403310990067
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.959086302208574
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.634208046834529
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.4771596948865433
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.705342928568522
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.874197311401367
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.192317063609759
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.48236459601680437,
+          "molecule_bootstrap_95": [
+            0.4560352060052309,
+            0.5108865490446073
+          ]
+        },
+        "inference_seconds_per_batch": 0.07185313333320664,
+        "versus_learned": {
+          "bpb_delta": 0.01672593642490172,
+          "molecule_bootstrap_95": [
+            0.011350698305950691,
+            0.022069995767620688
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": -0.00432367399646294,
+          "molecule_bootstrap_95": [
+            -0.01134063175353025,
+            0.002691372657968449
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.2158273381294964,
+          "within_one_fraction": 0.5683453237410072
+        }
+      },
+      "31": {
+        "training_seconds": [
+          3.518445800000336,
+          2.8904337999993004,
+          2.590475699995295
+        ],
+        "train_parameter": 0.36328125,
+        "eval_parameter": 0.36328125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.205925463733851,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5375
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.667266187050359
+          ],
+          "stage_two_rate": 0.3413131241589348,
+          "internal_cuts": [
+            84,
+            28
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.9789600990436695
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.2329475166153734
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.2565457175855768
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.5342949524260403
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.4084069234020304
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.683810081574824
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.5612063774695764
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.5801094346576268
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.7008497304026267,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5657
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.174460431654676
+          ],
+          "stage_two_rate": 0.3432474261489806,
+          "internal_cuts": [
+            128,
+            45
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.970790646870931
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.8842470712876054
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.712255548940946
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.653601333659182
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.6958885881262766
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.78814716208471
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.841426773071289
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.194264272848765
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.49492426666877565,
+          "molecule_bootstrap_95": [
+            0.46720189428334696,
+            0.5246980310118979
+          ]
+        },
+        "inference_seconds_per_batch": 0.08459423333260929,
+        "versus_learned": {
+          "bpb_delta": 0.009681993516909682,
+          "molecule_bootstrap_95": [
+            0.004217746846451253,
+            0.015375754396726149
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": -0.007651505734933117,
+          "molecule_bootstrap_95": [
+            -0.014357472733234334,
+            -0.0009650610907828817
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.23381294964028776,
+          "within_one_fraction": 0.5773381294964028
+        }
+      },
+      "53": {
+        "training_seconds": [
+          2.506864399998449,
+          2.7256465000100434,
+          2.8246958999952767
+        ],
+        "train_parameter": 0.36328125,
+        "eval_parameter": 0.36328125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.2114946404207267,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5375
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.667266187050359
+          ],
+          "stage_two_rate": 0.3413131241589348,
+          "internal_cuts": [
+            84,
+            28
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.93618314354508
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.2221678678136674
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.284954799364691
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.5228044785951314
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.4622438921118683
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.6622737336468387
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.486877386386578
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.6884075906541613
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.710192606031165,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5657
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.174460431654676
+          ],
+          "stage_two_rate": 0.3432474261489806,
+          "internal_cuts": [
+            128,
+            45
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9494778951009115
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.8587966347008607
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.708496490569964
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.6745018429226346
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.7538971397238718
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.7505312074809316
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.770140838623047
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.210336228211721
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.4986979656104382,
+          "molecule_bootstrap_95": [
+            0.47088411210481756,
+            0.5271708042897044
+          ]
+        },
+        "inference_seconds_per_batch": 0.07894639999964663,
+        "versus_learned": {
+          "bpb_delta": 0.006232404000987124,
+          "molecule_bootstrap_95": [
+            0.0010889450064503925,
+            0.011230924416661113
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.0029136908876816747,
+          "molecule_bootstrap_95": [
+            -0.0037862033325667733,
+            0.009585054713006113
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.24820143884892087,
+          "within_one_fraction": 0.5773381294964028
+        }
+      }
+    },
+    "random": {
+      "17": {
+        "training_seconds": [
+          6.661796200001845,
+          3.1461797000083607,
+          3.136871200011228
+        ],
+        "train_parameter": 0.3251953125,
+        "eval_parameter": 0.3251953125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.2151669208096836,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5089
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.152877697841726
+          ],
+          "stage_two_rate": 0.32105673206317725,
+          "internal_cuts": [
+            84,
+            32
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.8369912792135168
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.204930469067427
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.4089253814253087
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.5195643742879232
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.2306902869692389
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.68706030863059
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.6777726962016177
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.707458570268419
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.692637909996133,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5459
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            9.818345323741006
+          ],
+          "stage_two_rate": 0.32992396204831437,
+          "internal_cuts": [
+            128,
+            50
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9110916550954182
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.8540410359254045
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.886147773429139
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.634669028729948
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.5438126409557504
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.6599964899559545
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.9717360401153563
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.1342011044422784
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.4774709891864495,
+          "molecule_bootstrap_95": [
+            0.4514946354977463,
+            0.5056344086682468
+          ]
+        },
+        "inference_seconds_per_batch": 0.14209004999914518,
+        "versus_learned": {
+          "bpb_delta": 0.02078550699377324,
+          "molecule_bootstrap_95": [
+            0.016083752251495907,
+            0.025770451546407402
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": -0.005157710257946313,
+          "molecule_bootstrap_95": [
+            -0.010994809650803494,
+            0.000932610072599447
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.13489208633093525,
+          "within_one_fraction": 0.39568345323741005
+        }
+      },
+      "31": {
+        "training_seconds": [
+          4.1558454999903915,
+          3.8345297999912873,
+          4.133108599999105
+        ],
+        "train_parameter": 0.3251953125,
+        "eval_parameter": 0.3251953125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.209851832460985,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5089
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.152877697841726
+          ],
+          "stage_two_rate": 0.32105673206317725,
+          "internal_cuts": [
+            84,
+            32
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.9394800618842796
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.193246766598555
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.31649025009103
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.5378773923505817
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.389599361509647
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.650582843012624
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.566020103601309
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.5673214515050253
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.6858524117217017,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5459
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            9.818345323741006
+          ],
+          "stage_two_rate": 0.32992396204831437,
+          "internal_cuts": [
+            128,
+            50
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9675933456420898
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.831655246488164
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.7388040537703526
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.6537867857136606
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.685144411006444
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.716532535204604
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.891168785095215
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.1157221123576164
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.4760005792607167,
+          "molecule_bootstrap_95": [
+            0.4492859676300957,
+            0.5050787215739464
+          ]
+        },
+        "inference_seconds_per_batch": 0.13970770000014454,
+        "versus_learned": {
+          "bpb_delta": 0.013608362244043715,
+          "molecule_bootstrap_95": [
+            0.00765002422202421,
+            0.01900822639817895
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": -0.022648824415858027,
+          "molecule_bootstrap_95": [
+            -0.0288987273611385,
+            -0.01658437229514589
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.1510791366906475,
+          "within_one_fraction": 0.41007194244604317
+        }
+      },
+      "53": {
+        "training_seconds": [
+          4.355093399994075,
+          5.5887139000114985,
+          4.877230900005088
+        ],
+        "train_parameter": 0.3251953125,
+        "eval_parameter": 0.3251953125,
+        "calibration_rate": 0.33786567779151216,
+        "canonical": {
+          "bpb": 2.222341029927254,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5089
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.152877697841726
+          ],
+          "stage_two_rate": 0.32105673206317725,
+          "internal_cuts": [
+            84,
+            32
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.976971047895926
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.1936273261578414
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.2525481189766974
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.523313009529783
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.4637475373610012
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.715380654126019
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.5062107764757595
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.6862143278121948
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.7101801101636465,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5459
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            9.818345323741006
+          ],
+          "stage_two_rate": 0.32992396204831437,
+          "internal_cuts": [
+            128,
+            50
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 2.0638744036356607
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.8208610341790017
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.7338064778341007
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.6691627442623123
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.7823269434378182
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.731130282084147
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.814506521224976
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.1372777769962945
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.48783908023639233,
+          "molecule_bootstrap_95": [
+            0.4603292763116909,
+            0.5180074262717315
+          ]
+        },
+        "inference_seconds_per_batch": 0.14181208333320683,
+        "versus_learned": {
+          "bpb_delta": 0.01707879350751451,
+          "molecule_bootstrap_95": [
+            0.012014292830151495,
+            0.021956921890591063
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.002901195020163172,
+          "molecule_bootstrap_95": [
+            -0.003437323559610672,
+            0.009220373513823432
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.1510791366906475,
+          "within_one_fraction": 0.4064748201438849
+        }
+      }
+    },
+    "atom": {
+      "17": {
+        "training_seconds": [
+          10.983883000008063,
+          5.91366079999716,
+          5.4134503999957815
+        ],
+        "train_parameter": 0.5,
+        "eval_parameter": 0.501953125,
+        "calibration_rate": 0.3411619283065513,
+        "canonical": {
+          "bpb": 2.1923490564752455,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5387
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.68884892086331
+          ],
+          "stage_two_rate": 0.3421630427084071,
+          "internal_cuts": [
+            84,
+            0
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.8207178027541548
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.208285197724391
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.3701203228676158
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.467595592298006
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.2703413423502221
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.571465923414602
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.615806762988751
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.641920608944363
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.6957294430688328,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5695
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.242805755395683
+          ],
+          "stage_two_rate": 0.3458044546127448,
+          "internal_cuts": [
+            128,
+            0
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.8579944610595702
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.908217113339499
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.868855142430083
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.620171963954912
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.5789269645449142
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.5894740400793346
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.996789770126343
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.188393031557401
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.5033803865935873,
+          "molecule_bootstrap_95": [
+            0.47806170557537503,
+            0.53229520594482
+          ]
+        },
+        "inference_seconds_per_batch": 0.12099534999773216,
+        "versus_learned": {
+          "bpb_delta": -0.00203235734066487,
+          "molecule_bootstrap_95": [
+            -0.0036239583381355244,
+            -0.00041787010584104517
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": -0.002066177185246598,
+          "molecule_bootstrap_95": [
+            -0.004237351583590987,
+            0.00013183954067299547
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.6133093525179856,
+          "within_one_fraction": 0.9424460431654677
+        }
+      },
+      "31": {
+        "training_seconds": [
+          5.2571570000000065,
+          4.783210199995665,
+          5.008748799999012
+        ],
+        "train_parameter": 0.5,
+        "eval_parameter": 0.498046875,
+        "calibration_rate": 0.3407498969921714,
+        "canonical": {
+          "bpb": 2.1961995395931257,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5418
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.744604316546763
+          ],
+          "stage_two_rate": 0.3443586656278773,
+          "internal_cuts": [
+            84,
+            0
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.931165169786524
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.250308931308941
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.3289861425961536
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.416037414785017
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.384902614467549
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.630937070815594
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.516480748470013
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.5654440138075087
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.710208616977616,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5763
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.365107913669064
+          ],
+          "stage_two_rate": 0.3503801897584281,
+          "internal_cuts": [
+            128,
+            0
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9907615788777668
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.9621808823574796
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.7090256189646786
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.6107659220268222
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.6920017121543347
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.6943919756641126
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.907399768829346
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.158422037959099
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.5140090773844901,
+          "molecule_bootstrap_95": [
+            0.4865197937678729,
+            0.5433026669173978
+          ]
+        },
+        "inference_seconds_per_batch": 0.11795613333136619,
+        "versus_learned": {
+          "bpb_delta": -4.3930623815580105e-05,
+          "molecule_bootstrap_95": [
+            -0.0015778335998013703,
+            0.0014310587207315144
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.0017073808400560608,
+          "molecule_bootstrap_95": [
+            -0.0003282431747006931,
+            0.0034720474283768785
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.6402877697841727,
+          "within_one_fraction": 0.9334532374100719
+        }
+      },
+      "53": {
+        "training_seconds": [
+          4.378086700002314,
+          4.5574651999922935,
+          5.174452200008091
+        ],
+        "train_parameter": 0.5,
+        "eval_parameter": 0.49609375,
+        "calibration_rate": 0.34198599093531107,
+        "canonical": {
+          "bpb": 2.205891912791693,
+          "molecules": 556,
+          "bytes": 26069,
+          "groups": [
+            14675,
+            5385
+          ],
+          "mean_groups": [
+            26.39388489208633,
+            9.68525179856115
+          ],
+          "stage_two_rate": 0.3420213896168284,
+          "internal_cuts": [
+            84,
+            0
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 216,
+                "bpb": 1.8902910638738561
+              },
+              "flank": {
+                "bytes": 137,
+                "bpb": 2.1552930121874287
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.2609998502143442
+              },
+              "flank": {
+                "bytes": 570,
+                "bpb": 2.458961796342281
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 424,
+                "bpb": 1.3681485293046483
+              },
+              "flank": {
+                "bytes": 154,
+                "bpb": 2.695951329229714
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 208,
+                "bpb": 2.550933608641991
+              },
+              "flank": {
+                "bytes": 90,
+                "bpb": 1.656235557132297
+              }
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 2.711299576064657,
+          "molecules": 556,
+          "bytes": 27278,
+          "groups": [
+            15417,
+            5589
+          ],
+          "mean_groups": [
+            27.72841726618705,
+            10.052158273381295
+          ],
+          "stage_two_rate": 0.33867169100329725,
+          "internal_cuts": [
+            128,
+            0
+          ],
+          "overflow": 0,
+          "motifs": {
+            "C(=O)O": {
+              "inside": {
+                "bytes": 150,
+                "bpb": 1.9953310585021973
+              },
+              "flank": {
+                "bytes": 89,
+                "bpb": 2.9202974204267007
+              }
+            },
+            "[nH]": {
+              "inside": {
+                "bytes": 584,
+                "bpb": 2.6612491550510877
+              },
+              "flank": {
+                "bytes": 558,
+                "bpb": 2.618882579188193
+              }
+            },
+            "c1ccccc1": {
+              "inside": {
+                "bytes": 568,
+                "bpb": 1.6579634337358071
+              },
+              "flank": {
+                "bytes": 219,
+                "bpb": 3.7275968120522696
+              }
+            },
+            "C(F)(F)F": {
+              "inside": {
+                "bytes": 200,
+                "bpb": 2.9396595287323
+              },
+              "flank": {
+                "bytes": 96,
+                "bpb": 2.1445169672369957
+              }
+            }
+          }
+        },
+        "alternate_delta": {
+          "bpb_delta": 0.505407663272964,
+          "molecule_bootstrap_95": [
+            0.4789476781983257,
+            0.534151445522999
+          ]
+        },
+        "inference_seconds_per_batch": 0.14191559999987172,
+        "versus_learned": {
+          "bpb_delta": 0.000629676371953547,
+          "molecule_bootstrap_95": [
+            -0.0009810211769092248,
+            0.00247211417609372
+          ]
+        },
+        "alternate_versus_learned": {
+          "bpb_delta": 0.004020660921173924,
+          "molecule_bootstrap_95": [
+            0.0017611391016784327,
+            0.006481138016995314
+          ]
+        },
+        "chunk_count_comparison": {
+          "exact_fraction": 0.6636690647482014,
+          "within_one_fraction": 0.9406474820143885
+        }
+      }
+    }
+  },
+  "timing_batches": 6,
+  "training_pad_multiple": 64
+}

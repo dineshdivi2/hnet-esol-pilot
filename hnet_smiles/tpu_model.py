@@ -52,7 +52,7 @@ def block(x, valid, weights):
     return x + jax.nn.gelu(normalize(x) @ up) @ down
 
 
-def route(x, valid, starts, ratio, weights):
+def route(x, valid, starts, ratio, weights, select=None):
     """Keep causal boundary states in a bounded prefix of static slots."""
     length = x.shape[1]
     capacity = min(length, math.ceil(1.5 * length / ratio))
@@ -66,7 +66,11 @@ def route(x, valid, starts, ratio, weights):
         k = k * jax.lax.rsqrt(jnp.sum(k ** 2, axis=-1, keepdims=True) + 1e-6)
         similarity = jnp.sum(q[:, :-1] * k[:, 1:], axis=-1)
         probability = jnp.pad((1 - similarity) / 2, ((0, 0), (1, 0)))
-    proposal = valid & (first | (probability >= 0.5))
+    if select is None:
+        selected = probability >= 0.5
+    else:
+        probability, selected = select(probability, valid, starts)
+    proposal = valid & (first | selected)
     rank = jnp.cumsum(proposal, axis=1) - 1
     kept = proposal & (rank < capacity)
     slot = jnp.clip(rank, 0, capacity - 1)
@@ -91,7 +95,7 @@ def route(x, valid, starts, ratio, weights):
     return grouped, compressed_valid, compressed_starts, slot, gate, penalty, overflow
 
 
-def forward(params, inputs, ratios, learned):
+def forward(params, inputs, ratios, learned, stage_two_selection=None):
     valid = inputs != PAD
     starts = jnp.broadcast_to(jnp.arange(inputs.shape[1]), inputs.shape)
     x = params["embedding"][inputs]
@@ -105,8 +109,9 @@ def forward(params, inputs, ratios, learned):
     for stage, ratio in enumerate(ratios):
         x = block(x, valid, blocks[stage])
         weights = params["routers"][stage] if learned else None
+        selector = stage_two_selection if stage == 1 else None
         grouped, grouped_valid, starts, slot, gate, budget, overflow = route(
-            x, valid, starts, ratio, weights
+            x, valid, starts, ratio, weights, selector
         )
         skips.append((x, valid, slot, gate))
         offsets.append(starts)
