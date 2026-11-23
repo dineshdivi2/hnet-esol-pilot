@@ -65,4 +65,19 @@ The [Colab export](results/colab-t4-two-stage.csv) contains all 144 unique jobs,
 
 All three half-data matches for two-stage learned chunking came from FreeSolv. It reached the full-data validation target faster in those three cases, with worse held-out test RMSE each time. The half-data full-sequence encoder also reached the target in all three cases and had lower held-out RMSE than the two-stage learned encoder in each. At matched data fractions and final compression, two-stage learned chunking beat two-stage fixed pooling in 3 of 36 validation comparisons and 5 of 36 test comparisons. This sweep gives no evidence of a general sample-efficiency advantage for the two-stage router on the three tasks tested.
 
+### What the router cuts
+
+The notebook's optional **Inspect learned chunk boundaries** section replays one training job per input representation and traces the validation-selected router on held-out validation inputs. It prints the partitions and plots chunk sizes in original bytes, including for stage 2. Set `INSPECT_DATASET = "esol"` and run the setup and model-definition cells, then the inspection cell. The full sweep cells can be skipped.
+
+The CPU replay inspected the same 112 ESOL validation molecules in both representations, using seed 17 and 12 epochs. The original T4 sweep exported metrics without model checkpoints.
+
+| Format | Stage | Mean bytes/chunk, both routers | Fixed p90 / max | Learned p90 / max | Cuts inside syntax tokens, fixed / learned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SMILES | 1 | 1.97 | 2 / 2 | 4 / 11 | 3.2% / 6.1% |
+| SMILES | 2 | 3.83 | 4 / 4 | 8 / 19 | 3.5% / 6.5% |
+| SELFIES | 1 | 1.99 | 2 / 2 | 3 / 12 | 80.4% / 90.0% |
+| SELFIES | 2 | 3.96 | 4 / 4 | 9 / 31 | 81.2% / 86.1% |
+
+The parameter-free lexical reference averages 1.04 bytes per SMILES token and 4.77 bytes per SELFIES symbol. On SELFIES, the main encoder therefore receives 4,089 byte chunks compared with 3,396 positions with symbol tokenization. The learned router changes where the cuts fall while retaining the same chunk count as fixed pooling. This diagnostic measures lexical alignment and does not establish whether a chunk captures a meaningful molecular substructure.
+
 Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
