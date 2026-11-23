@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
     "hnet_smiles/__init__.py", "hnet_smiles/corpus.py",
     "hnet_smiles/tpu_model.py", "hnet_smiles/tpu_train.py",
+    "hnet_smiles/boundary_audit.py", "hnet_smiles/bond_audit.py",
     "mol_reconstruction/__init__.py", "mol_reconstruction/data.py", "profile_entities.py",
 )
 

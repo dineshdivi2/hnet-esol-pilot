@@ -161,6 +161,11 @@ def train_variant(name, records, args, length, corpus_digest):
         return objective(params, inputs, targets, ratios, learned, 0)[1]
 
     best = args.output / f"{name}-best.npz"
+    diagnostic_rows = None
+    if args.bond_audit_every and ratios:
+        diagnostic_rows = random.Random(991).sample(
+            records["validation"], min(args.bond_audit_size, len(records["validation"]))
+        )
     for epoch in range(len(history) + 1, args.epochs + 1):
         started = time.perf_counter()
         for texts in batches(records["train"], args.batch_size, seed=args.seed + epoch):
@@ -174,6 +179,17 @@ def train_variant(name, records, args, length, corpus_digest):
         valid = evaluate(eval_step, state[0], records["validation"], args.batch_size, length, len(ratios))
         improved = not history or valid["bits_per_byte"] < min(row["validation_bpb"] for row in history)
         history.append({"epoch": epoch, "train_seconds": seconds, "validation_bpb": valid["bits_per_byte"]})
+        if diagnostic_rows and (epoch % args.bond_audit_every == 0 or epoch == args.epochs):
+            from .bond_audit import audit, rows_from_examples
+
+            sampled = evaluate(eval_step, state[0], diagnostic_rows, args.batch_size,
+                               length, len(ratios), example_limit=None)
+            diagnostic = audit(rows_from_examples(name, sampled["examples"]), draws=4)
+            diagnostic.update(epoch=epoch, corpus=corpus_digest,
+                              validation_bpb=valid["bits_per_byte"],
+                              sample_bpb=sampled["bits_per_byte"], stages=sampled["stages"],
+                              sample_sha256=hashlib.sha256(json.dumps(diagnostic_rows).encode()).hexdigest())
+            write_json(args.output / f"{name}-bond-audit-epoch-{epoch:04d}.json", diagnostic)
         metadata = dict(signature=signature, history=history)
         if improved:
             save_checkpoint(best, state, metadata)
@@ -199,6 +215,10 @@ def main():
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--width", type=int, default=48)
     parser.add_argument("--bucket", type=int, default=0, help="Optional training padding multiple.")
+    parser.add_argument("--bond-audit-every", type=int, default=0,
+                        help="Run a sampled bond audit at this epoch interval and the final epoch.")
+    parser.add_argument("--bond-audit-size", type=int, default=64,
+                        help="Number of validation molecules in the fixed diagnostic sample.")
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--learning-rate", type=float, default=6e-4)
     parser.add_argument("--budget-weight", type=float, default=2.0)
@@ -209,6 +229,8 @@ def main():
     args = parser.parse_args()
     if min(args.epochs, args.batch_size, args.width) < 1 or args.width % 4 or min(args.limit, args.bucket) < 0:
         parser.error("Expected positive epochs, batch size and width divisible by four, and nonnegative limit.")
+    if args.bond_audit_every < 0 or args.bond_audit_size < 1:
+        parser.error("Bond audit interval must be nonnegative and sample size must be positive.")
     print(f"JAX {jax.__version__}, devices {jax.devices()}", flush=True)
     if args.require_tpu and jax.default_backend() != "tpu":
         parser.error("Select a TPU runtime and confirm JAX sees it.")
