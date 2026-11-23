@@ -42,4 +42,14 @@ The notebook completed a timing-only run and a 20-epoch training run on a Tesla 
 
 The step-time ranking reversed between the two measurements on the T4. The full-sequence model reached the best validation RMSE, and neither compressed model matched it in the 20-epoch run. These measurements provide a single-seed baseline for repeated timing and validation runs.
 
+## Two-stage benchmark
+
+Open `Two_Stage_Chunking_Benchmark.ipynb` in a Colab GPU runtime and use `PROFILE = "full"`. The frozen grid has 144 jobs across three datasets (ESOL, FreeSolv, and Lipophilicity), two byte representations (canonical SMILES and SELFIES), three nested labeled training fractions (25%, 50%, and 100%), two seeds, and four encoder variants. Each job trains for 12 epochs. The session budget is 110 minutes, checked at epoch boundaries.
+
+Canonical duplicates are averaged before the scaffold split. The representations share the same molecules and splits. The full encoder keeps the input length. Fixed pooling and two-stage learned chunking both compress by 2 then 2. One-stage learned chunking compresses by 4 in one step. All compressed variants have the same final length per input. This benchmark uses the pilot's hard-boundary supervised regression router with two local mixers. Cartesia's H-Net informs the design.
+
+The reference target is the best validation RMSE of the full-sequence encoder at 100% of the labeled training data for the same dataset, representation, and seed. Report whether each smaller fraction reaches that target and its elapsed time through the first matching validation checkpoint. The CSV also holds validation curves and held-out test scores from each job's best validation checkpoint. Treat the two seeds as paired observations and review each dataset in its own units.
+
+The CSV is updated atomically after each completed job. Download it before ending a Colab session and upload it into the next runtime's working directory to resume on the same accelerator type and dependency versions. `PROFILE = "verify"` provides a 24-job CPU check of the full data and model paths. That check completed with the public datasets and validated CSV resume, matched compression, and gradients through both learned stages.
+
 Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
