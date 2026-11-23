@@ -96,4 +96,18 @@ On the separate 112-molecule ESOL validation replay (SMILES, seed 17, 12 epochs)
 
 The median BRICS fragment rendering is 7, 6, and 6 SMILES bytes respectively. Ordinary BRICS cuts split 401/986, 132/371, and 4,611/7,701 of the conjugated groups. Disallowing cuts on conjugated bonds preserves them by construction. That rule produces median fragment counts of 1, 1, and 3 per molecule. A graph-aware comparison should retain atom-level features, preserve bond types between fragments, and assess held-out error at a matched number of Transformer positions.
 
-Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
+## H-Net across MAMMAL's modalities
+
+The hypothesis is that a model can spend fewer Transformer positions on redundant detail while retaining the information needed for prediction. A useful unit depends on what the input represents. Byte length is directly comparable only within the same serialization. [MAMMAL input representations](https://arxiv.org/html/2410.22367v3) · [H-Net architecture](https://arxiv.org/abs/2507.07955)
+
+| Modality | Fine units | Candidate higher-level units | What to measure |
+| --- | --- | --- | --- |
+| Small molecules | Atoms and typed bonds, or intact SMILES or SELFIES syntax tokens | Connected fragments, rings, or conjugated groups. Preserve the bond types between groups. | Group coverage and purity, held-out solubility or hydration-energy error, and GPU time at matched Transformer positions. |
+| Proteins, including antibodies | Amino-acid residues with explicit chain boundaries | Existing annotated domains or structural regions for descriptive analysis. Spatial groups can span distant sequence positions. | Compare boundaries with existing annotations and report coverage, group size, and information lost under aggregation. |
+| Gene expression | A gene ID with its measured value or expression rank | Pathways or groups of related genes, which can overlap and can be far apart in expression-ranked inputs. | Held-out cell-type macro-F1, rare-class performance, and GPU time at matched positions. Keep numerical expression values available. |
+
+For the next molecular experiment, use atoms and typed bonds at the first level and allow the second level to choose how many connected groups to send to the Transformer per molecule. Give the learned router and the deterministic graph baseline the same average position budget. Keep the same atom encoder and readout in both. Include the full-resolution encoder and syntax-token baseline to show how much compression the task can tolerate. Retain fine features for any readout that needs them.
+
+Report held-out predictive performance, total GPU time, peak memory, and the distribution of positions per example. Compare data efficiency at the same score, and parameter efficiency across model sizes. The current evidence covers byte chunking and structural diagnostics on small molecules. The graph-group predictor and the other modality comparisons remain research proposals.
+
+Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
