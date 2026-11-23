@@ -1,5 +1,7 @@
 # Does stage-two routing help next-byte prediction?
 
+[Independent training and SMILES augmentation pilot](SERIALIZATION_PILOT.md)
+
 This experiment isolates the second stage of learned 2×→3× routing. It reuses the first-stage embedding, encoder block, and router across all comparisons. The same first-stage cuts are available to each policy. The existing default H-Net-inspired forward path is still used when no selector is supplied.
 
 ## Two comparisons

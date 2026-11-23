@@ -1,0 +1,3283 @@
+{
+  "data": {
+    "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+    "train_identities": "460ca1d7a6b066efa26669f7e2af54975dfbaaaae79a102bda28ac2c2674a27b",
+    "alternate_validation_sha256": "8758ea8ce35a22a378f1e9f8e62d84b131fdba8e41cf93bea423a7d6bf339804",
+    "validation_molecules": 556,
+    "train_molecules": 768,
+    "alternate_changed": 556,
+    "test_molecules": 557
+  },
+  "runs": {
+    "canonical-17-learned": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "learned",
+        "regime": "canonical",
+        "seed": 17,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.3333333333333333
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 13.396564900001977,
+          "raw_bytes": 30349,
+          "schedule_sha256": "f39bdabc6bb996748d462cee8373f9b575dd3c1d18da7448084628e3fdaf7798",
+          "changed_strings": 0,
+          "canonical_bpb": 5.0970838226946995,
+          "alternate_bpb": 5.094828432938634
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.615702600000077,
+          "raw_bytes": 30349,
+          "schedule_sha256": "0fa2bb6e66c6a11a8e1ad7b4533271b1c1859865844054d7bb8f79874003bc3b",
+          "changed_strings": 0,
+          "canonical_bpb": 4.2413017187784705,
+          "alternate_bpb": 4.228706737605836
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.232452399999602,
+          "raw_bytes": 30349,
+          "schedule_sha256": "752e82344822ececa21e21f40242cd92c021855c8a463cb88e29caac18551480",
+          "changed_strings": 0,
+          "canonical_bpb": 3.9057789553459688,
+          "alternate_bpb": 3.8849457934017293
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.9057789553459688,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 23.719424460431654,
+            "stage_2": 8.431654676258994
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13188,
+            "stage_2": 4688
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.7712796532140893
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.384741492730461
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.54228347083824
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.8767788463168675
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.208998839060466
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.059293829161545
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8849457934017293,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 25.303956834532375,
+            "stage_2": 9.404676258992806
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14069,
+            "stage_2": 5229
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.803510119712615
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.149176382128522
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.6356220169872597
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.967249139149984
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.320632457733154
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.082650760124469
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 61600,
+      "latency_seconds_per_batch": 0.024462800000037532,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 755588,
+        "output_size_in_bytes": 739836,
+        "temp_size_in_bytes": 49653888,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null,
+      "fixed_calibration": [
+        [
+          0.4838,
+          0.3612
+        ],
+        [
+          {
+            "learned": 15050,
+            "fixed": 15049
+          },
+          {
+            "learned": 5550,
+            "fixed": 5550
+          }
+        ]
+      ]
+    },
+    "canonical-17-fixed": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "fixed",
+        "regime": "canonical",
+        "seed": 17,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.4838,
+          0.3612
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 10.88955100000021,
+          "raw_bytes": 30349,
+          "schedule_sha256": "f39bdabc6bb996748d462cee8373f9b575dd3c1d18da7448084628e3fdaf7798",
+          "changed_strings": 0,
+          "canonical_bpb": 5.023812031891327,
+          "alternate_bpb": 5.028780415774691
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.9912891999993008,
+          "raw_bytes": 30349,
+          "schedule_sha256": "0fa2bb6e66c6a11a8e1ad7b4533271b1c1859865844054d7bb8f79874003bc3b",
+          "changed_strings": 0,
+          "canonical_bpb": 4.209491395955805,
+          "alternate_bpb": 4.2073460142441546
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.358394599999883,
+          "raw_bytes": 30349,
+          "schedule_sha256": "752e82344822ececa21e21f40242cd92c021855c8a463cb88e29caac18551480",
+          "changed_strings": 0,
+          "canonical_bpb": 3.8855388649698277,
+          "alternate_bpb": 3.870970080493594
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.8855388649698277,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 23.178057553956833,
+            "stage_2": 8.54136690647482
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 12887,
+            "stage_2": 4749
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.766806518814473
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.3325478079745245
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.5317009596208155
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.8773260328504775
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.131493591126942
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.009107211540485
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.870970080493594,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 24.27158273381295,
+            "stage_2": 8.95863309352518
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 13495,
+            "stage_2": 4981
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8176786612607425
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.1205420503447705
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.61034860585799
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.917491594950358
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.276442686716716
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.057062214818494
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.03653659999933249,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706444,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 47341696,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "canonical-17-byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "byte",
+        "regime": "canonical",
+        "seed": 17,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.4838,
+          0.3612
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 9.914768300004653,
+          "raw_bytes": 30349,
+          "schedule_sha256": "f39bdabc6bb996748d462cee8373f9b575dd3c1d18da7448084628e3fdaf7798",
+          "changed_strings": 0,
+          "canonical_bpb": 4.898774140412224,
+          "alternate_bpb": 4.910191753891526
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 5.700448399991728,
+          "raw_bytes": 30349,
+          "schedule_sha256": "0fa2bb6e66c6a11a8e1ad7b4533271b1c1859865844054d7bb8f79874003bc3b",
+          "changed_strings": 0,
+          "canonical_bpb": 4.131835558210602,
+          "alternate_bpb": 4.147234307601571
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 5.840087599994149,
+          "raw_bytes": 30349,
+          "schedule_sha256": "752e82344822ececa21e21f40242cd92c021855c8a463cb88e29caac18551480",
+          "changed_strings": 0,
+          "canonical_bpb": 3.773437214362305,
+          "alternate_bpb": 3.796892050623296
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.773437214362305,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.634341875185891
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.172752575227928
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4151701260367924
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.7984541257222495
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.9686494214194163
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.074380447124613
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.796892050623296,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.7589757616679473
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.944359994824603
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4756342603537527
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.776875156826443
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.08854197320484
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.121751538638411
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.040250483332783915,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706436,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 65331268,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "canonical-31-learned": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "learned",
+        "regime": "canonical",
+        "seed": 31,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.3333333333333333
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.106386100000236,
+          "raw_bytes": 30349,
+          "schedule_sha256": "79f4fc5700f386f40784d63225be2789f4ffa53f88018e94468f09f05a0d879a",
+          "changed_strings": 0,
+          "canonical_bpb": 5.016909330092135,
+          "alternate_bpb": 5.000665380807558
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 4.188527000005706,
+          "raw_bytes": 30349,
+          "schedule_sha256": "1a62a4a6bb0dd36ca4642d7de0ecdbca09ec2fd0fc00b46c5094d80114e3f725",
+          "changed_strings": 0,
+          "canonical_bpb": 4.1836252872110435,
+          "alternate_bpb": 4.1639000388738125
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 3.276834099990083,
+          "raw_bytes": 30349,
+          "schedule_sha256": "6eca7fc430cb08d8e467860f2a01889e2e8c73d019105b4d07b8bbd7fcfbd0f6",
+          "changed_strings": 0,
+          "canonical_bpb": 3.853559852016823,
+          "alternate_bpb": 3.8420121407942465
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.853559852016823,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 23.593525179856115,
+            "stage_2": 8.672661870503598
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13118,
+            "stage_2": 4822
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.805477684455776
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.103569472936844
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.550690666037688
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.9110289997524683
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.202968733651297
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.181528321627913
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8420121407942465,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 24.26798561151079,
+            "stage_2": 8.93884892086331
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 13493,
+            "stage_2": 4970
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8389128844882894
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.797935987970918
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.7229394233321136
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 4.069800069597032
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.265589305332729
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.106630144448116
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 61600,
+      "latency_seconds_per_batch": 0.038643316666518025,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 755588,
+        "output_size_in_bytes": 739836,
+        "temp_size_in_bytes": 49653888,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null,
+      "fixed_calibration": [
+        [
+          0.482,
+          0.3415
+        ],
+        [
+          {
+            "learned": 15007,
+            "fixed": 15004
+          },
+          {
+            "learned": 5255,
+            "fixed": 5255
+          }
+        ]
+      ]
+    },
+    "canonical-31-fixed": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "fixed",
+        "regime": "canonical",
+        "seed": 31,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.482,
+          0.3415
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.649425800002064,
+          "raw_bytes": 30349,
+          "schedule_sha256": "79f4fc5700f386f40784d63225be2789f4ffa53f88018e94468f09f05a0d879a",
+          "changed_strings": 0,
+          "canonical_bpb": 5.004797996835022,
+          "alternate_bpb": 4.997599127508393
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.9255869000044186,
+          "raw_bytes": 30349,
+          "schedule_sha256": "1a62a4a6bb0dd36ca4642d7de0ecdbca09ec2fd0fc00b46c5094d80114e3f725",
+          "changed_strings": 0,
+          "canonical_bpb": 4.179998044365134,
+          "alternate_bpb": 4.173685676132751
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 3.774499899998773,
+          "raw_bytes": 30349,
+          "schedule_sha256": "6eca7fc430cb08d8e467860f2a01889e2e8c73d019105b4d07b8bbd7fcfbd0f6",
+          "changed_strings": 0,
+          "canonical_bpb": 3.8427745425900977,
+          "alternate_bpb": 3.840924796146554
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.8427745425900977,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 23.086330935251798,
+            "stage_2": 8.030575539568344
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 12836,
+            "stage_2": 4465
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.7830110316751244
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.037388095218681
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.508908213914856
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.888166989220513
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.249999954586937
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.235814653593918
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.840924796146554,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 24.18525179856115,
+            "stage_2": 8.393884892086332
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 13447,
+            "stage_2": 4667
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.7984904976820206
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.77297930539474
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.761569780535937
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 4.089002174801297
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.333854993184407
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.221426388313031
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.021969316665490624,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706444,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 47341696,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "canonical-31-byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "byte",
+        "regime": "canonical",
+        "seed": 31,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.482,
+          0.3415
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.981816899991827,
+          "raw_bytes": 30349,
+          "schedule_sha256": "79f4fc5700f386f40784d63225be2789f4ffa53f88018e94468f09f05a0d879a",
+          "changed_strings": 0,
+          "canonical_bpb": 4.981417156115441,
+          "alternate_bpb": 4.976177594575077
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.881253299987293,
+          "raw_bytes": 30349,
+          "schedule_sha256": "1a62a4a6bb0dd36ca4642d7de0ecdbca09ec2fd0fc00b46c5094d80114e3f725",
+          "changed_strings": 0,
+          "canonical_bpb": 4.113407464400366,
+          "alternate_bpb": 4.137611645176359
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.38830649999727,
+          "raw_bytes": 30349,
+          "schedule_sha256": "6eca7fc430cb08d8e467860f2a01889e2e8c73d019105b4d07b8bbd7fcfbd0f6",
+          "changed_strings": 0,
+          "canonical_bpb": 3.542950539426318,
+          "alternate_bpb": 3.6294129219799216
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.542950539426318,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.6055982638882473
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.1287395649668275
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 2.9256493183427876
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.3531554539998374
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.951300961630685
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.906932058005498
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.6294129219799216,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.7518301346139102
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.804927533642482
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.1278377044798518
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.6096532927619087
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.182463010152181
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.907433657810606
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.02509709999867482,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706436,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 65331268,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "canonical-53-learned": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "learned",
+        "regime": "canonical",
+        "seed": 53,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.3333333333333333
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 2.428573299999698,
+          "raw_bytes": 30349,
+          "schedule_sha256": "a14b3838abe16354a82d511ce7a6571bad43e76ca9b83b6828b34f7de9f6189f",
+          "changed_strings": 0,
+          "canonical_bpb": 5.085633234981564,
+          "alternate_bpb": 5.109341452664146
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 2.302548300009221,
+          "raw_bytes": 30349,
+          "schedule_sha256": "55fdc336427f978691b67be24cbdfd0e942a8cbbf3218987bb590fdc81a0bc6a",
+          "changed_strings": 0,
+          "canonical_bpb": 4.207889375873583,
+          "alternate_bpb": 4.202221464377035
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 2.901467899995623,
+          "raw_bytes": 30349,
+          "schedule_sha256": "0880407c6a37cf0226b04e1b6b7546824d09af196e3ad48bc4b6d79c05f26861",
+          "changed_strings": 0,
+          "canonical_bpb": 3.8866918251353377,
+          "alternate_bpb": 3.8664623012997104
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.8866918251353377,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 26.383093525179856,
+            "stage_2": 8.893884892086332
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 14669,
+            "stage_2": 4945
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.014688906305421
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.989899213749674
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4549313648394984
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.786478402879503
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.716393198285784
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.928704952371532
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8664623012997104,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 27.946043165467625,
+            "stage_2": 9.85431654676259
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 15538,
+            "stage_2": 5479
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.0194479779279324
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.723822198354425
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.620111684371425
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 4.018215825822618
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.9186727546510243
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.03782528844373
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 61600,
+      "latency_seconds_per_batch": 0.01899506666813977,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 755588,
+        "output_size_in_bytes": 739836,
+        "temp_size_in_bytes": 49653888,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null,
+      "fixed_calibration": [
+        [
+          0.5228,
+          0.328
+        ],
+        [
+          {
+            "learned": 16246,
+            "fixed": 16246
+          },
+          {
+            "learned": 5517,
+            "fixed": 5428
+          }
+        ]
+      ]
+    },
+    "canonical-53-fixed": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "fixed",
+        "regime": "canonical",
+        "seed": 53,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5228,
+          0.328
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 3.2710599999991246,
+          "raw_bytes": 30349,
+          "schedule_sha256": "a14b3838abe16354a82d511ce7a6571bad43e76ca9b83b6828b34f7de9f6189f",
+          "changed_strings": 0,
+          "canonical_bpb": 5.074693212941197,
+          "alternate_bpb": 5.10279689901471
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.3482416000042576,
+          "raw_bytes": 30349,
+          "schedule_sha256": "55fdc336427f978691b67be24cbdfd0e942a8cbbf3218987bb590fdc81a0bc6a",
+          "changed_strings": 0,
+          "canonical_bpb": 4.195978461943843,
+          "alternate_bpb": 4.203052397490063
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 3.2905813999968814,
+          "raw_bytes": 30349,
+          "schedule_sha256": "0880407c6a37cf0226b04e1b6b7546824d09af196e3ad48bc4b6d79c05f26861",
+          "changed_strings": 0,
+          "canonical_bpb": 3.8689583179120195,
+          "alternate_bpb": 3.8760733807366567
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.8689583179120195,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 25.028776978417266,
+            "stage_2": 8.332733812949641
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13916,
+            "stage_2": 4633
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.0427525363145467
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.9860960617515095
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.436519081800154
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.8306864314609106
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.6432722296033586
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.936308219515044
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8760733807366567,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 26.2068345323741,
+            "stage_2": 8.717625899280575
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14571,
+            "stage_2": 4847
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.0755566885409893
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.7777001956122795
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.6223671216134345
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 4.08062186770969
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.875822521391369
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.027097817124991
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.028166233331527717,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706444,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 47341696,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "canonical-53-byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "byte",
+        "regime": "canonical",
+        "seed": 53,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5228,
+          0.328
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.67655589999049,
+          "raw_bytes": 30349,
+          "schedule_sha256": "a14b3838abe16354a82d511ce7a6571bad43e76ca9b83b6828b34f7de9f6189f",
+          "changed_strings": 0,
+          "canonical_bpb": 5.003667808081138,
+          "alternate_bpb": 5.018376716873136
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 4.6967198999918764,
+          "raw_bytes": 30349,
+          "schedule_sha256": "55fdc336427f978691b67be24cbdfd0e942a8cbbf3218987bb590fdc81a0bc6a",
+          "changed_strings": 0,
+          "canonical_bpb": 4.171340749811498,
+          "alternate_bpb": 4.174624644174889
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 5.04018179999548,
+          "raw_bytes": 30349,
+          "schedule_sha256": "0880407c6a37cf0226b04e1b6b7546824d09af196e3ad48bc4b6d79c05f26861",
+          "changed_strings": 0,
+          "canonical_bpb": 3.7552734337539317,
+          "alternate_bpb": 3.806349585110136
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.7552734337539317,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.6848205508676144
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.038580746453965
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.3596521141032114
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.7495641390482586
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.6412649608793712
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.866369970913591
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.806349585110136,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.788348955870182
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.821165118564089
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.575728439089491
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 4.055074999067519
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.8051403136480424
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.123252852209683
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.033762766666768584,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706436,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 65331268,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "augmented-17-learned": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "learned",
+        "regime": "augmented",
+        "seed": 17,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.3333333333333333
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.198461199994199,
+          "raw_bytes": 31124,
+          "schedule_sha256": "02541b8e58422ac6a3a082b7ae27930d3c0a1c0019b5707be90390a6afbd3bbb",
+          "changed_strings": 383,
+          "canonical_bpb": 5.100983666918203,
+          "alternate_bpb": 5.066485789795235
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.4526511000003666,
+          "raw_bytes": 31080,
+          "schedule_sha256": "fa1936d55a2079ff4149ef0451e403d79e7cf743fa429d608c200e273e59e3df",
+          "changed_strings": 383,
+          "canonical_bpb": 4.26837358851899,
+          "alternate_bpb": 4.202251554237796
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.453230599989183,
+          "raw_bytes": 31116,
+          "schedule_sha256": "465b9125d23edc26a738825a96b208cdc7a1781ace1fc881251e9e480831aca1",
+          "changed_strings": 383,
+          "canonical_bpb": 3.931208768901161,
+          "alternate_bpb": 3.852874308040411
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.931208768901161,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 24.39388489208633,
+            "stage_2": 9.377697841726619
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13563,
+            "stage_2": 5214
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.81246884378256
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.53684971327866
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.6255895896448624
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.9215368058946396
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.466941651843843
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.051311196952031
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.852874308040411,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 25.8794964028777,
+            "stage_2": 9.467625899280575
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14389,
+            "stage_2": 5264
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.837950639054972
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.174251069254398
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.5966698664159447
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.8215652253892687
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.49012717746553
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.097440061898067
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 61600,
+      "latency_seconds_per_batch": 0.035543833332970586,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 755588,
+        "output_size_in_bytes": 739836,
+        "temp_size_in_bytes": 49653888,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null,
+      "fixed_calibration": [
+        [
+          0.5,
+          0.375
+        ],
+        [
+          {
+            "learned": 16131,
+            "fixed": 16141
+          },
+          {
+            "learned": 6176,
+            "fixed": 6215
+          }
+        ]
+      ]
+    },
+    "augmented-17-fixed": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "fixed",
+        "regime": "augmented",
+        "seed": 17,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.375
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.468793400010327,
+          "raw_bytes": 31124,
+          "schedule_sha256": "02541b8e58422ac6a3a082b7ae27930d3c0a1c0019b5707be90390a6afbd3bbb",
+          "changed_strings": 383,
+          "canonical_bpb": 5.0321355096315905,
+          "alternate_bpb": 4.997808282416429
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.5899456000042846,
+          "raw_bytes": 31080,
+          "schedule_sha256": "fa1936d55a2079ff4149ef0451e403d79e7cf743fa429d608c200e273e59e3df",
+          "changed_strings": 383,
+          "canonical_bpb": 4.233670425458938,
+          "alternate_bpb": 4.174712559636531
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.247292100000777,
+          "raw_bytes": 31116,
+          "schedule_sha256": "465b9125d23edc26a738825a96b208cdc7a1781ace1fc881251e9e480831aca1",
+          "changed_strings": 383,
+          "canonical_bpb": 3.9122257700192877,
+          "alternate_bpb": 3.8414342957514545
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.9122257700192877,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 24.18884892086331,
+            "stage_2": 9.258992805755396
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13449,
+            "stage_2": 5148
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.796730515973228
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.490956971593831
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.6508657057870346
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.9557988378736706
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.280285154070173
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.069807118382947
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8414342957514545,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 25.327338129496404,
+            "stage_2": 9.681654676258994
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14082,
+            "stage_2": 5383
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.817261020013643
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.156297462628258
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.613087525782925
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.8393850220574275
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.327748968487694
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.12228692811111
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.03206288333361348,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706444,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 47341696,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "augmented-17-byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "byte",
+        "regime": "augmented",
+        "seed": 17,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.375
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 6.087675899994792,
+          "raw_bytes": 31124,
+          "schedule_sha256": "02541b8e58422ac6a3a082b7ae27930d3c0a1c0019b5707be90390a6afbd3bbb",
+          "changed_strings": 383,
+          "canonical_bpb": 4.906155444557892,
+          "alternate_bpb": 4.8693181355235895
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 5.487931499999831,
+          "raw_bytes": 31080,
+          "schedule_sha256": "fa1936d55a2079ff4149ef0451e403d79e7cf743fa429d608c200e273e59e3df",
+          "changed_strings": 383,
+          "canonical_bpb": 4.149750731007734,
+          "alternate_bpb": 4.085417699442172
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 6.4479484999901615,
+          "raw_bytes": 31116,
+          "schedule_sha256": "465b9125d23edc26a738825a96b208cdc7a1781ace1fc881251e9e480831aca1",
+          "changed_strings": 383,
+          "canonical_bpb": 3.824480188094576,
+          "alternate_bpb": 3.755573262235495
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.824480188094576,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8117811627409424
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.319255150605747
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4432594631466826
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.7950757768419052
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.120860667455764
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.021504615915233
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.755573262235495,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8486053510094456
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.896001722114728
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.411386182880653
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.665901035732693
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.154975641341436
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.085140244714145
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.04912860000088889,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706436,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 65331268,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "augmented-31-learned": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "learned",
+        "regime": "augmented",
+        "seed": 31,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.3333333333333333
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.505793899996206,
+          "raw_bytes": 31100,
+          "schedule_sha256": "6c5696ff4b35f5637dc9dc4deb9298b331a5600184ca9bfd13d3e03fd369965b",
+          "changed_strings": 384,
+          "canonical_bpb": 5.023522498285799,
+          "alternate_bpb": 4.961689183674228
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.8422518000006676,
+          "raw_bytes": 31118,
+          "schedule_sha256": "9804a640bd826999d6393f421b26aedbbb85d347fc40c838ef8d75771ee409b4",
+          "changed_strings": 383,
+          "canonical_bpb": 4.199081793749281,
+          "alternate_bpb": 4.12630781898969
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.623935200012056,
+          "raw_bytes": 31136,
+          "schedule_sha256": "a2bf91dc1e4b94403b0a7dd55c29601ae2de6b01386b6753036c11a0cf95a692",
+          "changed_strings": 383,
+          "canonical_bpb": 3.8755195609188595,
+          "alternate_bpb": 3.80306618986745
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.8755195609188595,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 24.989208633093526,
+            "stage_2": 9.26978417266187
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13894,
+            "stage_2": 5154
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8839341310441116
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.195934902708282
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.621664220865295
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.9288244671291777
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.217793782552083
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.1092658042907715
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.80306618986745,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 25.97841726618705,
+            "stage_2": 9.332733812949641
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14444,
+            "stage_2": 5189
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.884571114226869
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.7987221790905785
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.662243931148801
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.928566794925266
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.219239439283099
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.08614785095741
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 61600,
+      "latency_seconds_per_batch": 0.036045649998413865,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 755588,
+        "output_size_in_bytes": 739836,
+        "temp_size_in_bytes": 49653888,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null,
+      "fixed_calibration": [
+        [
+          0.5069,
+          0.3436
+        ],
+        [
+          {
+            "learned": 16159,
+            "fixed": 16159
+          },
+          {
+            "learned": 5662,
+            "fixed": 5655
+          }
+        ]
+      ]
+    },
+    "augmented-31-fixed": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "fixed",
+        "regime": "augmented",
+        "seed": 31,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5069,
+          0.3436
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.431812899987563,
+          "raw_bytes": 31100,
+          "schedule_sha256": "6c5696ff4b35f5637dc9dc4deb9298b331a5600184ca9bfd13d3e03fd369965b",
+          "changed_strings": 384,
+          "canonical_bpb": 5.0238482844656245,
+          "alternate_bpb": 4.967542479057171
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 3.864773699999205,
+          "raw_bytes": 31118,
+          "schedule_sha256": "9804a640bd826999d6393f421b26aedbbb85d347fc40c838ef8d75771ee409b4",
+          "changed_strings": 383,
+          "canonical_bpb": 4.211118388264677,
+          "alternate_bpb": 4.147334279555819
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.574640199993155,
+          "raw_bytes": 31136,
+          "schedule_sha256": "a2bf91dc1e4b94403b0a7dd55c29601ae2de6b01386b6753036c11a0cf95a692",
+          "changed_strings": 383,
+          "canonical_bpb": 3.869121168858666,
+          "alternate_bpb": 3.8039535057332263
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.869121168858666,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 24.2068345323741,
+            "stage_2": 8.429856115107913
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13459,
+            "stage_2": 4687
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8542155448244264
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.178481688433874
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.6056331418120453
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.920007430182563
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.309544018336704
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.116151119100636
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8039535057332263,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 25.357913669064747,
+            "stage_2": 8.821942446043165
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14099,
+            "stage_2": 4905
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.845973698798013
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.787991626791963
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.704324475693514
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.979756556616889
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.321666535877046
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.123503898752147
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.03644150000036461,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706444,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 47341696,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "augmented-31-byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "byte",
+        "regime": "augmented",
+        "seed": 31,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5069,
+          0.3436
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 6.687832499999786,
+          "raw_bytes": 31100,
+          "schedule_sha256": "6c5696ff4b35f5637dc9dc4deb9298b331a5600184ca9bfd13d3e03fd369965b",
+          "changed_strings": 384,
+          "canonical_bpb": 4.990877617040654,
+          "alternate_bpb": 4.9286316791271565
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 5.594134400002076,
+          "raw_bytes": 31118,
+          "schedule_sha256": "9804a640bd826999d6393f421b26aedbbb85d347fc40c838ef8d75771ee409b4",
+          "changed_strings": 383,
+          "canonical_bpb": 4.1259492677111105,
+          "alternate_bpb": 4.067908482724846
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 5.219413700004225,
+          "raw_bytes": 31136,
+          "schedule_sha256": "a2bf91dc1e4b94403b0a7dd55c29601ae2de6b01386b6753036c11a0cf95a692",
+          "changed_strings": 383,
+          "canonical_bpb": 3.5991580721249976,
+          "alternate_bpb": 3.550692995044679
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.5991580721249976,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.6866782985136113
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.284247212887747
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.120249179548198
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.4494960890875923
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.050455150150118
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.770226379920697
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.550692995044679,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.742364190210544
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.7865696740290975
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.1959136243231376
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.5513735347323947
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 4.034413167408535
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.738631906180546
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.03374288333240353,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706436,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 65331268,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "augmented-53-learned": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "learned",
+        "regime": "augmented",
+        "seed": 53,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.5,
+          0.3333333333333333
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.422122000003583,
+          "raw_bytes": 31134,
+          "schedule_sha256": "b755bf875456694fa668408cee95d662224b0072258468edf7d1d6c01018b690",
+          "changed_strings": 383,
+          "canonical_bpb": 5.102330963732966,
+          "alternate_bpb": 5.09564599178754
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 4.303972599998815,
+          "raw_bytes": 31100,
+          "schedule_sha256": "2607459db475a6d3790415b07fa376fec809a8be899228efe671d6491c64063b",
+          "changed_strings": 384,
+          "canonical_bpb": 4.2221125128939665,
+          "alternate_bpb": 4.1816064880172314
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 4.181726399998297,
+          "raw_bytes": 31141,
+          "schedule_sha256": "7d4a4ba3af6f52893a07ca452425fd77d006a5d2f37107b7f2d73e79174df979",
+          "changed_strings": 384,
+          "canonical_bpb": 3.896744398953858,
+          "alternate_bpb": 3.8382910041894234
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.896744398953858,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 24.3705035971223,
+            "stage_2": 7.453237410071942
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13550,
+            "stage_2": 4144
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.0853199790797636
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.081132832585243
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4740686995372925
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.845532597435845
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.7311723799932572
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.959112183801059
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8382910041894234,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 26.56294964028777,
+            "stage_2": 8.93705035971223
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 14769,
+            "stage_2": 4969
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.0621686183580357
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.716566861495522
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.577899263527903
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.9148402214050293
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.8244350297110423
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.069382782640128
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 61600,
+      "latency_seconds_per_batch": 0.033871466665004846,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 755588,
+        "output_size_in_bytes": 739836,
+        "temp_size_in_bytes": 49653888,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null,
+      "fixed_calibration": [
+        [
+          0.496,
+          0.328
+        ],
+        [
+          {
+            "learned": 15779,
+            "fixed": 15755
+          },
+          {
+            "learned": 5363,
+            "fixed": 5261
+          }
+        ]
+      ]
+    },
+    "augmented-53-fixed": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "fixed",
+        "regime": "augmented",
+        "seed": 53,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.496,
+          0.328
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 4.2167783999902895,
+          "raw_bytes": 31134,
+          "schedule_sha256": "b755bf875456694fa668408cee95d662224b0072258468edf7d1d6c01018b690",
+          "changed_strings": 383,
+          "canonical_bpb": 5.084174937485615,
+          "alternate_bpb": 5.078053487443451
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 4.880693700004485,
+          "raw_bytes": 31100,
+          "schedule_sha256": "2607459db475a6d3790415b07fa376fec809a8be899228efe671d6491c64063b",
+          "changed_strings": 384,
+          "canonical_bpb": 4.214437058113804,
+          "alternate_bpb": 4.1768725702973475
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 5.049025000000256,
+          "raw_bytes": 31141,
+          "schedule_sha256": "7d4a4ba3af6f52893a07ca452425fd77d006a5d2f37107b7f2d73e79174df979",
+          "changed_strings": 384,
+          "canonical_bpb": 3.898959907930636,
+          "alternate_bpb": 3.8424854307181313
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.898959907930636,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201,
+            "stage_1": 23.697841726618705,
+            "stage_2": 7.919064748201439
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625,
+            "stage_1": 13176,
+            "stage_2": 4403
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.1002697893901763
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.106956613087233
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4793405859954754
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.796273019578722
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.720754873184931
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.957289399771855
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.8424854307181313,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957,
+            "stage_1": 24.81654676258993,
+            "stage_2": 8.284172661870503
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883,
+            "stage_1": 13798,
+            "stage_2": 4606
+          },
+          "padded_shapes": {
+            "64": [
+              64,
+              48,
+              24
+            ],
+            "128": [
+              128,
+              96,
+              48
+            ],
+            "256": [
+              256,
+              192,
+              96
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 3.107864242773807
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.763934163541363
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.562225334248002
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.9310206837124295
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.8521480673835393
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.005991968615302
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.03886456666562784,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706444,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 47341696,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    },
+    "augmented-53-byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "policy": "byte",
+        "regime": "augmented",
+        "seed": 53,
+        "width": 32,
+        "batch_size": 16,
+        "train_limit": 768,
+        "learning_rate": 0.0006,
+        "rates": [
+          0.496,
+          0.328
+        ],
+        "jax": "0.6.2",
+        "device": "TFRT_CPU_0",
+        "rdkit": "2026.09.2"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_seconds": 6.62741040000401,
+          "raw_bytes": 31134,
+          "schedule_sha256": "b755bf875456694fa668408cee95d662224b0072258468edf7d1d6c01018b690",
+          "changed_strings": 383,
+          "canonical_bpb": 5.018972139966891,
+          "alternate_bpb": 5.000208676936672
+        },
+        {
+          "epoch": 2,
+          "training_seconds": 6.354495599996881,
+          "raw_bytes": 31100,
+          "schedule_sha256": "2607459db475a6d3790415b07fa376fec809a8be899228efe671d6491c64063b",
+          "changed_strings": 384,
+          "canonical_bpb": 4.191732841584473,
+          "alternate_bpb": 4.141179004545927
+        },
+        {
+          "epoch": 3,
+          "training_seconds": 7.318297000005259,
+          "raw_bytes": 31141,
+          "schedule_sha256": "7d4a4ba3af6f52893a07ca452425fd77d006a5d2f37107b7f2d73e79174df979",
+          "changed_strings": 384,
+          "canonical_bpb": 3.8018685650041717,
+          "alternate_bpb": 3.7538546469608813
+        }
+      ],
+      "validation": {
+        "canonical": {
+          "bpb": 3.8018685650041717,
+          "bytes": 26069,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 47.88669064748201
+          },
+          "group_totals": {
+            "bytes_and_bos": 26625
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.8897674805899833
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 5.118905204218357
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.379133838462326
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.7472427474127876
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.665580976577032
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 5.958826541900635
+            }
+          }
+        },
+        "alternate": {
+          "bpb": 3.7538546469608813,
+          "bytes": 27327,
+          "molecules": 556,
+          "mean_groups": {
+            "bytes_and_bos": 50.14928057553957
+          },
+          "group_totals": {
+            "bytes_and_bos": 27883
+          },
+          "padded_shapes": {
+            "64": [
+              64
+            ],
+            "128": [
+              128
+            ],
+            "256": [
+              256
+            ]
+          },
+          "overflow": 0,
+          "strata": {
+            "aromatic_atom": {
+              "bytes": 8458,
+              "bpb": 2.9030424827490893
+            },
+            "ring_label": {
+              "bytes": 4072,
+              "bpb": 4.725804514407175
+            },
+            "carbonyl": {
+              "bytes": 758,
+              "bpb": 3.4984177989506784
+            },
+            "carboxyl": {
+              "bytes": 90,
+              "bpb": 3.901962396833632
+            },
+            "nitrile": {
+              "bytes": 42,
+              "bpb": 3.737087817419143
+            },
+            "trifluoromethyl": {
+              "bytes": 116,
+              "bpb": 6.140691198151687
+            }
+          }
+        }
+      },
+      "causal_prefix_check": true,
+      "parameters": 57504,
+      "latency_seconds_per_batch": 0.05149161666728711,
+      "max_training_shape": [
+        16,
+        128
+      ],
+      "xla_training_memory_plan": {
+        "argument_size_in_bytes": 706436,
+        "output_size_in_bytes": 690588,
+        "temp_size_in_bytes": 65331268,
+        "alias_size_in_bytes": 0
+      },
+      "process_device_peak_bytes": null
+    }
+  }
+}

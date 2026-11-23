@@ -95,7 +95,7 @@ def route(x, valid, starts, ratio, weights, select=None):
     return grouped, compressed_valid, compressed_starts, slot, gate, penalty, overflow
 
 
-def forward(params, inputs, ratios, learned, stage_two_selection=None):
+def forward(params, inputs, ratios, learned, stage_two_selection=None, *, stage_one_selection=None):
     valid = inputs != PAD
     starts = jnp.broadcast_to(jnp.arange(inputs.shape[1]), inputs.shape)
     x = params["embedding"][inputs]
@@ -109,7 +109,8 @@ def forward(params, inputs, ratios, learned, stage_two_selection=None):
     for stage, ratio in enumerate(ratios):
         x = block(x, valid, blocks[stage])
         weights = params["routers"][stage] if learned else None
-        selector = stage_two_selection if stage == 1 else None
+        selector = (stage_one_selection if stage == 0 else
+                    stage_two_selection if stage == 1 else None)
         grouped, grouped_valid, starts, slot, gate, budget, overflow = route(
             x, valid, starts, ratio, weights, selector
         )
