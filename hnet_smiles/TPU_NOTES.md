@@ -1,5 +1,7 @@
 # Learned SMILES chunking on TPU
 
+[Full-validation boundary audit](BOUNDARY_AUDIT.md)
+
 This JAX experiment tests causal learned chunking on the scaffold splits used by the original H-Net SMILES experiment. It uses lightweight Transformer blocks and omits the upstream Mamba and FlashAttention kernels. It does not modify MAMMAL.
 
 ## Model and comparison

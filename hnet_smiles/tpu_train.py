@@ -59,7 +59,7 @@ def load_checkpoint(path, template, signature):
     return state, metadata["history"]
 
 
-def evaluate(step, params, strings, batch_size, length, stage_count):
+def evaluate(step, params, strings, batch_size, length, stage_count, example_limit=8):
     nats, bytes_seen = 0.0, 0
     spans = [[] for _ in range(stage_count)]
     counts = [[] for _ in range(stage_count)]
@@ -87,7 +87,7 @@ def evaluate(step, params, strings, batch_size, length, stage_count):
                 # Model position 0 is BOS. Translate starts to byte offsets.
                 byte_starts = np.maximum(valid - 1, 0)
                 spans[stage].extend(np.diff(np.append(byte_starts, raw_length)).tolist())
-            if stage_count and len(examples) < 8:
+            if stage_count and (example_limit is None or len(examples) < example_limit):
                 examples.append({"smiles": text, "starts_including_bos": row_offsets})
     return {
         "bits_per_byte": nats / (bytes_seen * math.log(2)),

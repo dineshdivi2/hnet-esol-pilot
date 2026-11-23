@@ -1,0 +1,3511 @@
+{
+  "method": "checkpoint replay",
+  "seed": 31,
+  "repetitions": 64,
+  "audit": {
+    "fixed_2": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 12893,
+              "atom_internal_cuts": 738,
+              "chunks": 13449,
+              "syntax_only": 1332,
+              "multi_atom_intact": 3075,
+              "small_chunks": 13449,
+              "small_intact_atom": 10957,
+              "small_syntax_only": 1332,
+              "small_split_atom": 1160
+            },
+            "lengths": {
+              "1": 829,
+              "2": 12620
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 12893,
+              "atom_internal_cuts": 753,
+              "chunks": 13449,
+              "syntax_only": 1253,
+              "multi_atom_intact": 3005,
+              "small_chunks": 13449,
+              "small_intact_atom": 11029,
+              "small_syntax_only": 1253,
+              "small_split_atom": 1167
+            },
+            "lengths": {
+              "1": 829,
+              "2": 12620
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 12893,
+              "atom_internal_cuts": 716.328125,
+              "chunks": 13449,
+              "syntax_only": 2947.921875,
+              "multi_atom_intact": 3088.90625,
+              "small_chunks": 12750.953125,
+              "small_intact_atom": 8779.515625,
+              "small_syntax_only": 2947.921875,
+              "small_split_atom": 1023.515625
+            },
+            "lengths": {
+              "1": 6796.625,
+              "2": 3438.296875,
+              "3": 1697.171875,
+              "4": 818.859375,
+              "5": 388.390625,
+              "6": 173.90625,
+              "7": 79.40625,
+              "8": 33.734375,
+              "9": 13.6875,
+              "10": 5.5625,
+              "11": 2.125,
+              "12": 0.78125,
+              "13": 0.25,
+              "14": 0.140625,
+              "15": 0.0625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 0.796875,
+                "exact": 0.21875,
+                "molecules": 35,
+                "molecules_contained": 0.796875,
+                "molecules_exact": 0.21875
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0.09375,
+                "exact": 0.046875,
+                "molecules": 26,
+                "molecules_contained": 0.09375,
+                "molecules_exact": 0.046875
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 16.265625,
+                "exact": 4.6875,
+                "molecules": 119,
+                "molecules_contained": 15.984375,
+                "molecules_exact": 4.640625
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0.234375,
+                "exact": 0.078125,
+                "molecules": 46,
+                "molecules_contained": 0.234375,
+                "molecules_exact": 0.078125
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 719.3316014287382,
+        "recurrent_chunks": []
+      }
+    ],
+    "fixed_23": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 12893,
+              "atom_internal_cuts": 738,
+              "chunks": 13449,
+              "syntax_only": 1332,
+              "multi_atom_intact": 3075,
+              "small_chunks": 13449,
+              "small_intact_atom": 10957,
+              "small_syntax_only": 1332,
+              "small_split_atom": 1160
+            },
+            "lengths": {
+              "1": 829,
+              "2": 12620
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 12893,
+              "atom_internal_cuts": 753,
+              "chunks": 13449,
+              "syntax_only": 1253,
+              "multi_atom_intact": 3005,
+              "small_chunks": 13449,
+              "small_intact_atom": 11029,
+              "small_syntax_only": 1253,
+              "small_split_atom": 1167
+            },
+            "lengths": {
+              "1": 829,
+              "2": 12620
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 12893,
+              "atom_internal_cuts": 718.1875,
+              "chunks": 13449,
+              "syntax_only": 2953.234375,
+              "multi_atom_intact": 3088.140625,
+              "small_chunks": 12753.265625,
+              "small_intact_atom": 8777.140625,
+              "small_syntax_only": 2953.234375,
+              "small_split_atom": 1022.890625
+            },
+            "lengths": {
+              "1": 6804.46875,
+              "2": 3424.140625,
+              "3": 1703.4375,
+              "4": 821.21875,
+              "5": 383.09375,
+              "6": 178.40625,
+              "7": 76.984375,
+              "8": 33.96875,
+              "9": 13.90625,
+              "10": 5.890625,
+              "11": 2.140625,
+              "12": 0.8125,
+              "13": 0.375,
+              "14": 0.078125,
+              "15": 0.0625,
+              "16": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 0.828125,
+                "exact": 0.234375,
+                "molecules": 35,
+                "molecules_contained": 0.828125,
+                "molecules_exact": 0.234375
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0.0625,
+                "exact": 0.046875,
+                "molecules": 26,
+                "molecules_contained": 0.0625,
+                "molecules_exact": 0.046875
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 16.59375,
+                "exact": 4.8125,
+                "molecules": 119,
+                "molecules_contained": 16.28125,
+                "molecules_exact": 4.78125
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0.140625,
+                "exact": 0.0625,
+                "molecules": 46,
+                "molecules_contained": 0.140625,
+                "molecules_exact": 0.0625
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 719.3316014287382,
+        "recurrent_chunks": []
+      },
+      {
+        "stage": 2,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 4113,
+              "atom_internal_cuts": 258,
+              "chunks": 4669,
+              "syntax_only": 89,
+              "multi_atom_intact": 3868,
+              "small_chunks": 374,
+              "small_intact_atom": 277,
+              "small_split_atom": 8,
+              "small_syntax_only": 89
+            },
+            "lengths": {
+              "1": 90,
+              "2": 94,
+              "3": 81,
+              "4": 109,
+              "5": 658,
+              "6": 3637
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 2,
+                "exact": 2,
+                "molecules": 35,
+                "molecules_contained": 2,
+                "molecules_exact": 2
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 54,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 51,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 4113,
+              "atom_internal_cuts": 251,
+              "chunks": 4669,
+              "syntax_only": 0,
+              "multi_atom_intact": 4086,
+              "small_chunks": 558,
+              "small_intact_atom": 530,
+              "small_split_atom": 28
+            },
+            "lengths": {
+              "3": 374,
+              "4": 184,
+              "5": 455,
+              "6": 3656
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 3,
+                "exact": 3,
+                "molecules": 35,
+                "molecules_contained": 3,
+                "molecules_exact": 3
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 73,
+                "exact": 1,
+                "molecules": 119,
+                "molecules_contained": 69,
+                "molecules_exact": 1
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 4113,
+              "atom_internal_cuts": 236.265625,
+              "chunks": 4669,
+              "syntax_only": 186.21875,
+              "multi_atom_intact": 2992,
+              "small_chunks": 2548.546875,
+              "small_intact_atom": 2145.4375,
+              "small_syntax_only": 186.21875,
+              "small_split_atom": 216.890625
+            },
+            "lengths": {
+              "1": 264.875,
+              "2": 1229.828125,
+              "3": 187.609375,
+              "4": 866.234375,
+              "5": 132.40625,
+              "6": 607.890625,
+              "7": 90.3125,
+              "8": 414.328125,
+              "9": 61.21875,
+              "10": 280.375,
+              "11": 38.78125,
+              "12": 179.515625,
+              "13": 24.234375,
+              "14": 111.578125,
+              "15": 14.359375,
+              "16": 67.921875,
+              "17": 7.28125,
+              "18": 38.671875,
+              "19": 4.203125,
+              "20": 20.578125,
+              "21": 2.046875,
+              "22": 11.578125,
+              "23": 0.90625,
+              "24": 5.984375,
+              "25": 0.390625,
+              "26": 3.03125,
+              "27": 0.296875,
+              "28": 1.40625,
+              "29": 0.046875,
+              "30": 0.640625,
+              "31": 0.03125,
+              "32": 0.21875,
+              "34": 0.15625,
+              "36": 0.015625,
+              "38": 0.03125,
+              "44": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 13.203125,
+                "exact": 0.859375,
+                "molecules": 35,
+                "molecules_contained": 13.0625,
+                "molecules_exact": 0.859375
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 6.140625,
+                "exact": 1.046875,
+                "molecules": 26,
+                "molecules_contained": 6.140625,
+                "molecules_exact": 1.046875
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 80.734375,
+                "exact": 3.890625,
+                "molecules": 119,
+                "molecules_contained": 72.9375,
+                "molecules_exact": 3.890625
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 11.796875,
+                "exact": 1.28125,
+                "molecules": 46,
+                "molecules_contained": 11.578125,
+                "molecules_exact": 1.28125
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 237.10496855675007,
+        "recurrent_chunks": [
+          [
+            "Cc1cc",
+            46
+          ],
+          [
+            "COc1c",
+            45
+          ],
+          [
+            "O=c1[",
+            35
+          ],
+          [
+            "CC(C)",
+            28
+          ],
+          [
+            "O=S(=",
+            28
+          ],
+          [
+            "O=C1C",
+            26
+          ],
+          [
+            "O=C1N",
+            24
+          ],
+          [
+            "c2cccc",
+            23
+          ],
+          [
+            "O=c1c",
+            23
+          ],
+          [
+            "O)(=O)",
+            21
+          ],
+          [
+            "c2ccc(",
+            21
+          ],
+          [
+            "cccc3)",
+            20
+          ],
+          [
+            "(-c2cc",
+            19
+          ],
+          [
+            "nH]c2c",
+            19
+          ],
+          [
+            "(O)ccc",
+            18
+          ],
+          [
+            "2ccccc",
+            17
+          ],
+          [
+            "C(=O)C",
+            17
+          ],
+          [
+            "CC(=O",
+            17
+          ],
+          [
+            "2ccc(-",
+            16
+          ],
+          [
+            "c(=O)n",
+            16
+          ]
+        ]
+      }
+    ],
+    "one_2": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 14379,
+              "atom_internal_cuts": 592,
+              "chunks": 14935,
+              "syntax_only": 4202,
+              "multi_atom_intact": 1888,
+              "small_chunks": 13926,
+              "small_intact_atom": 8963,
+              "small_syntax_only": 4202,
+              "small_split_atom": 761
+            },
+            "lengths": {
+              "1": 11202,
+              "2": 1374,
+              "3": 837,
+              "4": 513,
+              "5": 340,
+              "6": 274,
+              "7": 134,
+              "8": 54,
+              "9": 38,
+              "10": 38,
+              "11": 35,
+              "12": 20,
+              "13": 9,
+              "14": 11,
+              "15": 10,
+              "16": 6,
+              "17": 7,
+              "18": 3,
+              "19": 6,
+              "20": 7,
+              "21": 3,
+              "22": 3,
+              "23": 3,
+              "26": 1,
+              "27": 1,
+              "28": 1,
+              "29": 1,
+              "31": 1,
+              "34": 1,
+              "46": 1,
+              "132": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 10,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 10,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 5,
+                "exact": 1,
+                "molecules": 26,
+                "molecules_contained": 5,
+                "molecules_exact": 1
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 1,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 1,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 14379,
+              "atom_internal_cuts": 725,
+              "chunks": 14935,
+              "syntax_only": 2724,
+              "multi_atom_intact": 2689,
+              "small_chunks": 14838,
+              "small_intact_atom": 11001,
+              "small_split_atom": 1113,
+              "small_syntax_only": 2724
+            },
+            "lengths": {
+              "1": 5535,
+              "2": 8238,
+              "3": 926,
+              "4": 139,
+              "5": 44,
+              "6": 8,
+              "7": 2,
+              "8": 4,
+              "9": 6,
+              "10": 24,
+              "11": 3,
+              "12": 4,
+              "17": 1,
+              "18": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 2,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 1,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 14379,
+              "atom_internal_cuts": 718.75,
+              "chunks": 14935,
+              "syntax_only": 3767.390625,
+              "multi_atom_intact": 2583.125,
+              "small_chunks": 14335.890625,
+              "small_intact_atom": 9558.15625,
+              "small_syntax_only": 3767.390625,
+              "small_split_atom": 1010.34375
+            },
+            "lengths": {
+              "1": 9074.390625,
+              "2": 3335.0625,
+              "3": 1338.5,
+              "4": 587.9375,
+              "5": 274.921875,
+              "6": 136.46875,
+              "7": 70.171875,
+              "8": 42.578125,
+              "9": 23.015625,
+              "10": 14.265625,
+              "11": 9.234375,
+              "12": 6.359375,
+              "13": 3.921875,
+              "14": 3.640625,
+              "15": 2.828125,
+              "16": 1.703125,
+              "17": 1.5625,
+              "18": 1.1875,
+              "19": 1,
+              "20": 0.796875,
+              "21": 0.71875,
+              "22": 0.390625,
+              "23": 0.5625,
+              "24": 0.671875,
+              "25": 0.3125,
+              "26": 0.53125,
+              "27": 0.34375,
+              "28": 0.25,
+              "29": 0.265625,
+              "30": 0.125,
+              "31": 0.203125,
+              "32": 0.203125,
+              "33": 0.234375,
+              "34": 0.125,
+              "35": 0.046875,
+              "36": 0.03125,
+              "37": 0.0625,
+              "38": 0.03125,
+              "39": 0.015625,
+              "40": 0.015625,
+              "41": 0.046875,
+              "43": 0.046875,
+              "45": 0.03125,
+              "46": 0.015625,
+              "47": 0.03125,
+              "48": 0.03125,
+              "53": 0.015625,
+              "55": 0.03125,
+              "59": 0.03125,
+              "60": 0.015625,
+              "67": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 2.84375,
+                "exact": 0.296875,
+                "molecules": 35,
+                "molecules_contained": 2.453125,
+                "molecules_exact": 0.296875
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0.34375,
+                "exact": 0.09375,
+                "molecules": 26,
+                "molecules_contained": 0.34375,
+                "molecules_exact": 0.09375
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 10.171875,
+                "exact": 3.25,
+                "molecules": 119,
+                "molecules_contained": 10.09375,
+                "molecules_exact": 3.25
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0.15625,
+                "exact": 0.015625,
+                "molecules": 46,
+                "molecules_contained": 0.15625,
+                "molecules_exact": 0.015625
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 719.0417822327098,
+        "recurrent_chunks": [
+          [
+            "C(=O)",
+            59
+          ],
+          [
+            "(=O)c",
+            29
+          ],
+          [
+            "O=S(=O)",
+            28
+          ],
+          [
+            "(=O)n",
+            28
+          ],
+          [
+            "CC(C)",
+            28
+          ],
+          [
+            "CC(=O)",
+            22
+          ],
+          [
+            "CCOCC2",
+            17
+          ],
+          [
+            "(C(=O)",
+            16
+          ],
+          [
+            "(S(=O)",
+            16
+          ],
+          [
+            "S(=O)",
+            14
+          ],
+          [
+            "(S(=O)(=O)",
+            12
+          ],
+          [
+            "(NS(=O)",
+            12
+          ],
+          [
+            "C(=O)c",
+            12
+          ],
+          [
+            "NC(=O)",
+            12
+          ],
+          [
+            "CCC(NCc",
+            11
+          ],
+          [
+            "CCOCC3",
+            10
+          ],
+          [
+            "CCCC2",
+            10
+          ],
+          [
+            "]1CN(c",
+            9
+          ],
+          [
+            "CCN(c",
+            9
+          ],
+          [
+            "(C#N)",
+            8
+          ]
+        ]
+      }
+    ],
+    "one_3": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 9187,
+              "atom_internal_cuts": 121,
+              "chunks": 9743,
+              "syntax_only": 3354,
+              "multi_atom_intact": 3040,
+              "small_chunks": 8371,
+              "small_intact_atom": 4854,
+              "small_syntax_only": 3354,
+              "small_split_atom": 163
+            },
+            "lengths": {
+              "1": 5166,
+              "2": 1555,
+              "3": 1187,
+              "4": 463,
+              "5": 498,
+              "6": 154,
+              "7": 115,
+              "8": 94,
+              "9": 83,
+              "10": 72,
+              "11": 79,
+              "12": 55,
+              "13": 42,
+              "14": 29,
+              "15": 12,
+              "16": 22,
+              "17": 16,
+              "18": 7,
+              "19": 17,
+              "20": 8,
+              "21": 14,
+              "22": 6,
+              "23": 7,
+              "24": 2,
+              "25": 5,
+              "26": 6,
+              "28": 3,
+              "29": 2,
+              "30": 3,
+              "31": 2,
+              "32": 3,
+              "34": 4,
+              "35": 5,
+              "37": 1,
+              "39": 2,
+              "41": 1,
+              "66": 1,
+              "72": 1,
+              "137": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 33,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 32,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 2,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 2,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 81,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 72,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 9187,
+              "atom_internal_cuts": 462,
+              "chunks": 9743,
+              "syntax_only": 494,
+              "multi_atom_intact": 4152,
+              "small_chunks": 9382,
+              "small_intact_atom": 8142,
+              "small_split_atom": 746,
+              "small_syntax_only": 494
+            },
+            "lengths": {
+              "1": 308,
+              "2": 4827,
+              "3": 3539,
+              "4": 708,
+              "5": 184,
+              "6": 69,
+              "7": 33,
+              "8": 11,
+              "9": 19,
+              "10": 5,
+              "12": 5,
+              "13": 10,
+              "14": 1,
+              "15": 2,
+              "16": 2,
+              "17": 3,
+              "21": 1,
+              "24": 2,
+              "25": 9,
+              "34": 2,
+              "35": 3
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 4,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 3,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 5,
+                "exact": 4,
+                "molecules": 119,
+                "molecules_contained": 5,
+                "molecules_exact": 4
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 9187,
+              "atom_internal_cuts": 442.796875,
+              "chunks": 9743,
+              "syntax_only": 1702.75,
+              "multi_atom_intact": 3288.703125,
+              "small_chunks": 8335.40625,
+              "small_syntax_only": 1702.75,
+              "small_intact_atom": 6054.59375,
+              "small_split_atom": 578.0625
+            },
+            "lengths": {
+              "1": 3876.3125,
+              "2": 2280.109375,
+              "3": 1364.578125,
+              "4": 814.40625,
+              "5": 498.921875,
+              "6": 310.734375,
+              "7": 195.75,
+              "8": 124.296875,
+              "9": 82.828125,
+              "10": 53.734375,
+              "11": 35.875,
+              "12": 23.875,
+              "13": 17.640625,
+              "14": 12.015625,
+              "15": 8.796875,
+              "16": 6.859375,
+              "17": 4.90625,
+              "18": 3.71875,
+              "19": 2.78125,
+              "20": 2.53125,
+              "21": 3.078125,
+              "22": 1.734375,
+              "23": 1.3125,
+              "24": 1.15625,
+              "25": 1.921875,
+              "26": 0.609375,
+              "27": 0.53125,
+              "28": 0.6875,
+              "29": 0.65625,
+              "30": 0.390625,
+              "31": 0.46875,
+              "32": 0.40625,
+              "33": 0.21875,
+              "34": 2.3125,
+              "35": 3.296875,
+              "36": 0.21875,
+              "37": 0.265625,
+              "38": 0.1875,
+              "39": 0.125,
+              "40": 0.234375,
+              "41": 0.109375,
+              "42": 0.140625,
+              "43": 0.140625,
+              "44": 0.09375,
+              "45": 0.15625,
+              "46": 0.125,
+              "47": 0.125,
+              "48": 0.109375,
+              "49": 0.0625,
+              "50": 0.09375,
+              "51": 0.09375,
+              "52": 0.078125,
+              "53": 0.09375,
+              "54": 0.078125,
+              "55": 0.03125,
+              "56": 0.125,
+              "57": 0.03125,
+              "58": 0.03125,
+              "59": 0.046875,
+              "60": 0.078125,
+              "62": 0.015625,
+              "63": 0.0625,
+              "64": 0.046875,
+              "65": 0.03125,
+              "66": 0.015625,
+              "67": 0.015625,
+              "68": 0.015625,
+              "70": 0.078125,
+              "72": 0.03125,
+              "74": 0.015625,
+              "75": 0.015625,
+              "76": 0.015625,
+              "77": 0.03125,
+              "81": 0.015625,
+              "83": 0.046875,
+              "84": 0.03125,
+              "86": 0.015625,
+              "87": 0.03125,
+              "92": 0.015625,
+              "95": 0.015625,
+              "96": 0.015625,
+              "97": 0.015625,
+              "99": 0.015625,
+              "100": 0.015625,
+              "101": 0.015625,
+              "132": 0.015625,
+              "154": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 8.5625,
+                "exact": 0.4375,
+                "molecules": 35,
+                "molecules_contained": 7.765625,
+                "molecules_exact": 0.4375
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 2.546875,
+                "exact": 0.34375,
+                "molecules": 26,
+                "molecules_contained": 2.546875,
+                "molecules_exact": 0.34375
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 33.578125,
+                "exact": 4.96875,
+                "molecules": 119,
+                "molecules_contained": 32.1875,
+                "molecules_exact": 4.84375
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 2.453125,
+                "exact": 0.390625,
+                "molecules": 46,
+                "molecules_contained": 2.375,
+                "molecules_exact": 0.390625
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 447.7131072810035,
+        "recurrent_chunks": [
+          [
+            "ccccc",
+            212
+          ],
+          [
+            "[nH]c",
+            21
+          ],
+          [
+            "cccnc",
+            20
+          ],
+          [
+            "ccncc",
+            20
+          ],
+          [
+            "ccccn",
+            17
+          ],
+          [
+            ")CCC1",
+            15
+          ],
+          [
+            "(S(=O)(=O)N",
+            13
+          ],
+          [
+            "NS(=O)(=O)",
+            12
+          ],
+          [
+            "O=S(=O)(N",
+            12
+          ],
+          [
+            "(C(=O)O)",
+            12
+          ],
+          [
+            ")[nH]c",
+            11
+          ],
+          [
+            "(NS(=O)(=O)",
+            9
+          ],
+          [
+            "(N2CCOCC2",
+            9
+          ],
+          [
+            "(C#N)",
+            9
+          ],
+          [
+            "C[C@@H]",
+            8
+          ],
+          [
+            "2[nH]c",
+            8
+          ],
+          [
+            "([C@@H](O)CNCC",
+            7
+          ],
+          [
+            "CC(=O)NC[C@H]",
+            7
+          ],
+          [
+            "(C(=O)N[C@@H",
+            7
+          ],
+          [
+            "(C)C(C)(C)C)",
+            7
+          ]
+        ]
+      }
+    ],
+    "one_4": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 7115,
+              "atom_internal_cuts": 94,
+              "chunks": 7671,
+              "syntax_only": 1999,
+              "multi_atom_intact": 2949,
+              "small_chunks": 6082,
+              "small_intact_atom": 3966,
+              "small_syntax_only": 1999,
+              "small_split_atom": 117
+            },
+            "lengths": {
+              "1": 3475,
+              "2": 1075,
+              "3": 1048,
+              "4": 484,
+              "5": 528,
+              "6": 166,
+              "7": 119,
+              "8": 112,
+              "9": 78,
+              "10": 80,
+              "11": 97,
+              "12": 110,
+              "13": 54,
+              "14": 42,
+              "15": 22,
+              "16": 26,
+              "17": 22,
+              "18": 18,
+              "19": 12,
+              "20": 8,
+              "21": 17,
+              "22": 7,
+              "23": 9,
+              "24": 5,
+              "25": 7,
+              "26": 10,
+              "27": 3,
+              "28": 2,
+              "29": 4,
+              "30": 2,
+              "31": 2,
+              "32": 1,
+              "34": 2,
+              "35": 5,
+              "36": 3,
+              "39": 2,
+              "40": 2,
+              "42": 1,
+              "44": 1,
+              "46": 1,
+              "49": 1,
+              "50": 2,
+              "53": 1,
+              "61": 1,
+              "83": 1,
+              "90": 1,
+              "91": 1,
+              "140": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 36,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 35,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 25,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 25,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 87,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 75,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 7115,
+              "atom_internal_cuts": 338,
+              "chunks": 7671,
+              "syntax_only": 111,
+              "multi_atom_intact": 4602,
+              "small_chunks": 6885,
+              "small_intact_atom": 6239,
+              "small_split_atom": 535,
+              "small_syntax_only": 111
+            },
+            "lengths": {
+              "1": 17,
+              "2": 1523,
+              "3": 3763,
+              "4": 1582,
+              "5": 509,
+              "6": 113,
+              "7": 58,
+              "8": 31,
+              "9": 24,
+              "10": 11,
+              "13": 2,
+              "14": 10,
+              "15": 2,
+              "17": 1,
+              "21": 2,
+              "22": 1,
+              "24": 1,
+              "25": 2,
+              "26": 1,
+              "27": 1,
+              "28": 1,
+              "29": 1,
+              "34": 2,
+              "35": 3,
+              "38": 1,
+              "39": 2,
+              "44": 1,
+              "61": 1,
+              "62": 4,
+              "83": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 4,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 3,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 1,
+                "exact": 1,
+                "molecules": 26,
+                "molecules_contained": 1,
+                "molecules_exact": 1
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 23,
+                "exact": 13,
+                "molecules": 119,
+                "molecules_contained": 20,
+                "molecules_exact": 12
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 7115,
+              "atom_internal_cuts": 342.234375,
+              "chunks": 7671,
+              "syntax_only": 1072.0625,
+              "multi_atom_intact": 3292.53125,
+              "small_chunks": 5909.859375,
+              "small_intact_atom": 4429.640625,
+              "small_syntax_only": 1072.0625,
+              "small_split_atom": 408.15625
+            },
+            "lengths": {
+              "1": 2393.328125,
+              "2": 1630.984375,
+              "3": 1119.296875,
+              "4": 766.25,
+              "5": 525.234375,
+              "6": 358.5,
+              "7": 246.65625,
+              "8": 173.703125,
+              "9": 123.65625,
+              "10": 85.90625,
+              "11": 58.890625,
+              "12": 42.765625,
+              "13": 31.859375,
+              "14": 21.953125,
+              "15": 15.953125,
+              "16": 12.140625,
+              "17": 9.671875,
+              "18": 7.140625,
+              "19": 5.28125,
+              "20": 3.640625,
+              "21": 4.921875,
+              "22": 3.59375,
+              "23": 1.671875,
+              "24": 2.59375,
+              "25": 3.234375,
+              "26": 1.875,
+              "27": 1.921875,
+              "28": 1.9375,
+              "29": 1.5,
+              "30": 0.46875,
+              "31": 0.4375,
+              "32": 0.40625,
+              "33": 0.28125,
+              "34": 2.171875,
+              "35": 3.28125,
+              "36": 0.203125,
+              "37": 0.140625,
+              "38": 0.25,
+              "39": 0.15625,
+              "40": 0.078125,
+              "41": 0.0625,
+              "42": 0.109375,
+              "43": 0.140625,
+              "44": 1.0625,
+              "45": 0.09375,
+              "46": 0.078125,
+              "47": 0.0625,
+              "48": 0.125,
+              "49": 0.125,
+              "50": 0.0625,
+              "51": 0.09375,
+              "52": 0.078125,
+              "53": 0.046875,
+              "54": 0.015625,
+              "55": 0.09375,
+              "56": 0.0625,
+              "57": 0.046875,
+              "58": 0.078125,
+              "59": 0.0625,
+              "60": 0.03125,
+              "61": 1.046875,
+              "62": 0.0625,
+              "63": 0.03125,
+              "64": 0.03125,
+              "65": 0.0625,
+              "66": 0.109375,
+              "67": 0.03125,
+              "68": 0.078125,
+              "69": 0.015625,
+              "70": 0.046875,
+              "71": 0.015625,
+              "72": 0.046875,
+              "73": 0.03125,
+              "74": 0.046875,
+              "75": 0.03125,
+              "76": 0.09375,
+              "77": 0.0625,
+              "78": 0.09375,
+              "79": 0.03125,
+              "80": 0.046875,
+              "81": 0.078125,
+              "82": 0.09375,
+              "83": 1.015625,
+              "84": 0.03125,
+              "86": 0.03125,
+              "87": 0.03125,
+              "89": 0.015625,
+              "90": 0.015625,
+              "91": 0.0625,
+              "92": 0.046875,
+              "93": 0.0625,
+              "94": 0.046875,
+              "95": 0.03125,
+              "96": 0.015625,
+              "97": 0.03125,
+              "98": 0.015625,
+              "99": 0.015625,
+              "100": 0.109375,
+              "101": 0.03125,
+              "102": 0.015625,
+              "103": 0.03125,
+              "104": 0.03125,
+              "107": 0.015625,
+              "108": 0.03125,
+              "109": 0.015625,
+              "111": 0.015625,
+              "112": 0.015625,
+              "115": 0.015625,
+              "117": 0.03125,
+              "118": 0.015625,
+              "120": 0.015625,
+              "121": 0.015625,
+              "126": 0.03125,
+              "132": 0.03125,
+              "134": 0.03125,
+              "136": 0.015625,
+              "138": 0.015625,
+              "141": 0.015625,
+              "143": 0.015625,
+              "144": 0.015625,
+              "145": 0.015625,
+              "148": 0.03125,
+              "156": 0.015625,
+              "158": 0.015625,
+              "159": 0.015625,
+              "161": 0.015625,
+              "165": 0.015625,
+              "171": 0.015625,
+              "172": 0.03125,
+              "174": 0.015625,
+              "190": 0.015625,
+              "193": 0.015625,
+              "198": 0.015625,
+              "202": 0.03125,
+              "204": 0.015625,
+              "219": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 10.5,
+                "exact": 0.59375,
+                "molecules": 35,
+                "molecules_contained": 9.625,
+                "molecules_exact": 0.59375
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 4.5,
+                "exact": 0.40625,
+                "molecules": 26,
+                "molecules_contained": 4.5,
+                "molecules_exact": 0.40625
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 49.40625,
+                "exact": 4.703125,
+                "molecules": 119,
+                "molecules_contained": 45.65625,
+                "molecules_exact": 4.703125
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 4.296875,
+                "exact": 0.625,
+                "molecules": 46,
+                "molecules_contained": 4.234375,
+                "molecules_exact": 0.625
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 343.9024285964986,
+        "recurrent_chunks": [
+          [
+            "ccccc",
+            214
+          ],
+          [
+            "1[nH]c",
+            24
+          ],
+          [
+            "(=O)n",
+            19
+          ],
+          [
+            "cccnc",
+            18
+          ],
+          [
+            "2)CCC1",
+            14
+          ],
+          [
+            "(NS(=O)(=O)",
+            13
+          ],
+          [
+            "(S(=O)(=O)N",
+            13
+          ],
+          [
+            "(C(=O)O)",
+            13
+          ],
+          [
+            "O=S(=O)(N",
+            12
+          ],
+          [
+            "2)CC1",
+            12
+          ],
+          [
+            "3)ccc",
+            12
+          ],
+          [
+            "(=O)[nH",
+            11
+          ],
+          [
+            "(O)sc",
+            11
+          ],
+          [
+            "ccncc",
+            11
+          ],
+          [
+            "1NS(=O)(=O)",
+            8
+          ],
+          [
+            "(=O)[nH]c",
+            8
+          ],
+          [
+            "2n[nH]c",
+            8
+          ],
+          [
+            "(=O)c",
+            8
+          ],
+          [
+            "([C@@H](O)CNCC",
+            7
+          ],
+          [
+            "(C(=O)N[C@@H",
+            7
+          ]
+        ]
+      }
+    ],
+    "two_23": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 13466,
+              "atom_internal_cuts": 34,
+              "chunks": 14022,
+              "syntax_only": 4124,
+              "multi_atom_intact": 2464,
+              "small_chunks": 13003,
+              "small_intact_atom": 8820,
+              "small_syntax_only": 4124,
+              "small_split_atom": 59
+            },
+            "lengths": {
+              "1": 9718,
+              "2": 1598,
+              "3": 1217,
+              "4": 470,
+              "5": 378,
+              "6": 208,
+              "7": 115,
+              "8": 84,
+              "9": 64,
+              "10": 40,
+              "11": 31,
+              "12": 23,
+              "13": 22,
+              "14": 9,
+              "15": 11,
+              "16": 5,
+              "17": 6,
+              "18": 2,
+              "19": 5,
+              "20": 2,
+              "21": 1,
+              "22": 1,
+              "23": 1,
+              "24": 3,
+              "27": 2,
+              "29": 1,
+              "30": 1,
+              "31": 1,
+              "44": 1,
+              "52": 1,
+              "108": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 2,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 2,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 135,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 109,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 13466,
+              "atom_internal_cuts": 632,
+              "chunks": 14022,
+              "syntax_only": 2192,
+              "multi_atom_intact": 2863,
+              "small_chunks": 13869,
+              "small_intact_atom": 10699,
+              "small_split_atom": 978,
+              "small_syntax_only": 2192
+            },
+            "lengths": {
+              "1": 3979,
+              "2": 8712,
+              "3": 1073,
+              "4": 105,
+              "5": 82,
+              "6": 29,
+              "7": 10,
+              "8": 1,
+              "9": 3,
+              "10": 1,
+              "11": 4,
+              "12": 15,
+              "13": 8
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 1,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 1,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 1,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 1,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 13466,
+              "atom_internal_cuts": 612.921875,
+              "chunks": 14022,
+              "syntax_only": 3361.78125,
+              "multi_atom_intact": 2768.6875,
+              "small_chunks": 13334.1875,
+              "small_intact_atom": 9116.34375,
+              "small_syntax_only": 3361.78125,
+              "small_split_atom": 856.0625
+            },
+            "lengths": {
+              "1": 7911.328125,
+              "2": 3319.375,
+              "3": 1446.328125,
+              "4": 657.15625,
+              "5": 312.65625,
+              "6": 159.21875,
+              "7": 83.546875,
+              "8": 45.859375,
+              "9": 25.953125,
+              "10": 16.671875,
+              "11": 10.75,
+              "12": 6.859375,
+              "13": 5.375,
+              "14": 3.84375,
+              "15": 3.09375,
+              "16": 2.5,
+              "17": 2.109375,
+              "18": 1.546875,
+              "19": 1.0625,
+              "20": 1.015625,
+              "21": 0.859375,
+              "22": 0.734375,
+              "23": 0.4375,
+              "24": 0.375,
+              "25": 0.40625,
+              "26": 0.40625,
+              "27": 0.28125,
+              "28": 0.296875,
+              "29": 0.21875,
+              "30": 0.109375,
+              "31": 0.28125,
+              "32": 0.09375,
+              "33": 0.09375,
+              "34": 0.09375,
+              "35": 0.125,
+              "36": 0.015625,
+              "37": 0.078125,
+              "38": 0.0625,
+              "39": 0.078125,
+              "40": 0.046875,
+              "41": 0.03125,
+              "42": 0.078125,
+              "43": 0.0625,
+              "44": 0.046875,
+              "46": 0.03125,
+              "47": 0.0625,
+              "48": 0.03125,
+              "49": 0.03125,
+              "50": 0.046875,
+              "51": 0.015625,
+              "52": 0.03125,
+              "54": 0.046875,
+              "56": 0.015625,
+              "58": 0.015625,
+              "61": 0.03125,
+              "62": 0.03125,
+              "65": 0.015625,
+              "68": 0.015625,
+              "96": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 3.265625,
+                "exact": 0.28125,
+                "molecules": 35,
+                "molecules_contained": 2.796875,
+                "molecules_exact": 0.28125
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 0.296875,
+                "exact": 0.09375,
+                "molecules": 26,
+                "molecules_contained": 0.296875,
+                "molecules_exact": 0.09375
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 19.25,
+                "exact": 4.1875,
+                "molecules": 119,
+                "molecules_contained": 18.046875,
+                "molecules_exact": 4.15625
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0.234375,
+                "exact": 0.078125,
+                "molecules": 46,
+                "molecules_contained": 0.234375,
+                "molecules_exact": 0.078125
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 612.6714640882828,
+        "recurrent_chunks": [
+          [
+            "[nH]c",
+            78
+          ],
+          [
+            "(S(=O",
+            31
+          ],
+          [
+            "(C(=O",
+            29
+          ],
+          [
+            "NC(=O",
+            24
+          ],
+          [
+            "CC(=O)",
+            17
+          ],
+          [
+            "(NS(=O",
+            16
+          ],
+          [
+            "([C@@H](O",
+            15
+          ],
+          [
+            ")C(=O",
+            15
+          ],
+          [
+            "NC1(c",
+            14
+          ],
+          [
+            "NS(=O",
+            14
+          ],
+          [
+            "O=S(=O)(Nc",
+            12
+          ],
+          [
+            "C(C)(C)",
+            12
+          ],
+          [
+            "CCN(c",
+            12
+          ],
+          [
+            "CCC(NCc",
+            11
+          ],
+          [
+            ")[nH]c",
+            11
+          ],
+          [
+            "CCCC2",
+            11
+          ],
+          [
+            "[nH]n",
+            10
+          ],
+          [
+            "(C#N)",
+            8
+          ],
+          [
+            "(CCN3",
+            8
+          ],
+          [
+            ")N[C@@H](C)",
+            7
+          ]
+        ]
+      },
+      {
+        "stage": 2,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 4319,
+              "atom_internal_cuts": 19,
+              "chunks": 4875,
+              "syntax_only": 307,
+              "multi_atom_intact": 2688,
+              "small_chunks": 3050,
+              "small_intact_atom": 2730,
+              "small_syntax_only": 307,
+              "small_split_atom": 13
+            },
+            "lengths": {
+              "1": 1296,
+              "2": 924,
+              "3": 442,
+              "4": 388,
+              "5": 297,
+              "6": 292,
+              "7": 234,
+              "8": 106,
+              "9": 94,
+              "10": 100,
+              "11": 72,
+              "12": 84,
+              "13": 79,
+              "14": 94,
+              "15": 62,
+              "16": 32,
+              "17": 36,
+              "18": 29,
+              "19": 25,
+              "20": 26,
+              "21": 22,
+              "22": 15,
+              "23": 15,
+              "24": 15,
+              "25": 17,
+              "26": 15,
+              "27": 8,
+              "28": 5,
+              "29": 4,
+              "30": 4,
+              "31": 5,
+              "32": 1,
+              "33": 5,
+              "34": 2,
+              "35": 2,
+              "36": 5,
+              "37": 1,
+              "38": 2,
+              "39": 2,
+              "40": 1,
+              "41": 2,
+              "42": 1,
+              "43": 1,
+              "44": 1,
+              "45": 1,
+              "47": 2,
+              "49": 1,
+              "52": 1,
+              "53": 1,
+              "55": 1,
+              "56": 1,
+              "60": 1,
+              "79": 1,
+              "80": 1,
+              "125": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 35,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 34,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 25,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 25,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 137,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 111,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 4319,
+              "atom_internal_cuts": 13,
+              "chunks": 4875,
+              "syntax_only": 88,
+              "multi_atom_intact": 3871,
+              "small_chunks": 2845,
+              "small_intact_atom": 2751,
+              "small_syntax_only": 88,
+              "small_split_atom": 6
+            },
+            "lengths": {
+              "1": 61,
+              "2": 910,
+              "3": 1070,
+              "4": 804,
+              "5": 500,
+              "6": 347,
+              "7": 239,
+              "8": 202,
+              "9": 194,
+              "10": 111,
+              "11": 78,
+              "12": 64,
+              "13": 72,
+              "14": 45,
+              "15": 28,
+              "16": 26,
+              "17": 22,
+              "18": 18,
+              "19": 10,
+              "20": 11,
+              "21": 9,
+              "22": 9,
+              "23": 7,
+              "24": 7,
+              "25": 4,
+              "26": 1,
+              "27": 4,
+              "28": 2,
+              "29": 2,
+              "30": 3,
+              "31": 2,
+              "35": 4,
+              "36": 2,
+              "37": 1,
+              "40": 1,
+              "44": 1,
+              "55": 1,
+              "73": 1,
+              "81": 1,
+              "141": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 27,
+                "exact": 1,
+                "molecules": 35,
+                "molecules_contained": 26,
+                "molecules_exact": 1
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 4,
+                "exact": 1,
+                "molecules": 26,
+                "molecules_contained": 4,
+                "molecules_exact": 1
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 139,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 113,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 4319,
+              "atom_internal_cuts": 10.328125,
+              "chunks": 4875,
+              "syntax_only": 558.09375,
+              "multi_atom_intact": 2962.625,
+              "small_chunks": 2981.171875,
+              "small_intact_atom": 2413.75,
+              "small_syntax_only": 558.09375,
+              "small_split_atom": 9.328125
+            },
+            "lengths": {
+              "1": 1132.625,
+              "2": 795.109375,
+              "3": 598.734375,
+              "4": 454.703125,
+              "5": 334.765625,
+              "6": 268.84375,
+              "7": 205.5,
+              "8": 168.8125,
+              "9": 154.65625,
+              "10": 117.90625,
+              "11": 94.90625,
+              "12": 81.3125,
+              "13": 74.890625,
+              "14": 59.859375,
+              "15": 51.125,
+              "16": 43.0625,
+              "17": 32.90625,
+              "18": 28.59375,
+              "19": 24.40625,
+              "20": 20.890625,
+              "21": 17.3125,
+              "22": 14.65625,
+              "23": 12.859375,
+              "24": 11.390625,
+              "25": 10.375,
+              "26": 7.671875,
+              "27": 6.578125,
+              "28": 5.71875,
+              "29": 6.109375,
+              "30": 4.703125,
+              "31": 5.203125,
+              "32": 2.71875,
+              "33": 2.015625,
+              "34": 2.265625,
+              "35": 3.671875,
+              "36": 2.203125,
+              "37": 1.5625,
+              "38": 1.1875,
+              "39": 1.375,
+              "40": 0.96875,
+              "41": 0.75,
+              "42": 0.953125,
+              "43": 0.390625,
+              "44": 1.1875,
+              "45": 0.375,
+              "46": 0.390625,
+              "47": 0.25,
+              "48": 0.703125,
+              "49": 0.265625,
+              "50": 0.34375,
+              "51": 0.125,
+              "52": 0.328125,
+              "53": 0.171875,
+              "54": 0.375,
+              "55": 0.171875,
+              "56": 0.09375,
+              "57": 0.140625,
+              "58": 0.078125,
+              "59": 0.125,
+              "60": 0.21875,
+              "62": 0.140625,
+              "63": 0.0625,
+              "64": 0.09375,
+              "66": 0.09375,
+              "67": 0.140625,
+              "68": 0.28125,
+              "69": 0.015625,
+              "72": 0.015625,
+              "73": 0.28125,
+              "74": 0.03125,
+              "75": 0.09375,
+              "76": 0.046875,
+              "77": 0.078125,
+              "79": 0.125,
+              "80": 0.078125,
+              "81": 0.0625,
+              "85": 0.109375,
+              "86": 0.078125,
+              "87": 0.0625,
+              "90": 0.03125,
+              "91": 0.046875,
+              "92": 0.046875,
+              "95": 0.03125,
+              "97": 0.078125,
+              "98": 0.015625,
+              "99": 0.0625,
+              "100": 0.046875,
+              "103": 0.109375,
+              "107": 0.046875,
+              "108": 0.03125,
+              "110": 0.046875,
+              "123": 0.015625,
+              "125": 0.046875,
+              "126": 0.09375,
+              "127": 0.03125,
+              "128": 0.015625,
+              "132": 0.078125,
+              "134": 0.015625,
+              "138": 0.015625,
+              "139": 0.03125,
+              "141": 0.1875,
+              "143": 0.015625,
+              "144": 0.046875,
+              "145": 0.09375,
+              "146": 0.09375,
+              "150": 0.0625,
+              "155": 0.03125,
+              "156": 0.03125,
+              "157": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 25.53125,
+                "exact": 0.21875,
+                "molecules": 35,
+                "molecules_contained": 24.640625,
+                "molecules_exact": 0.21875
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 9.109375,
+                "exact": 0.640625,
+                "molecules": 26,
+                "molecules_contained": 9.109375,
+                "molecules_exact": 0.640625
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 141.265625,
+                "exact": 0.140625,
+                "molecules": 119,
+                "molecules_contained": 114.59375,
+                "molecules_exact": 0.140625
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 1.796875,
+                "exact": 0.09375,
+                "molecules": 46,
+                "molecules_contained": 1.796875,
+                "molecules_exact": 0.09375
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 10.211004799042458,
+        "recurrent_chunks": [
+          [
+            "ccc(-c3",
+            23
+          ],
+          [
+            "c1[nH]c",
+            18
+          ],
+          [
+            "c(=O)",
+            18
+          ],
+          [
+            "CC(=O)",
+            17
+          ],
+          [
+            "c(O)c",
+            16
+          ],
+          [
+            "NC1(c2",
+            14
+          ],
+          [
+            "c(-c2",
+            14
+          ],
+          [
+            "c(-c3",
+            14
+          ],
+          [
+            "O=S(=O)(Nc",
+            12
+          ],
+          [
+            "ccccc2",
+            11
+          ],
+          [
+            "ccccc3",
+            10
+          ],
+          [
+            "ccc(S(=O)(=O)Nc2",
+            8
+          ],
+          [
+            "c2)CC1",
+            8
+          ],
+          [
+            "cc(-c3",
+            8
+          ],
+          [
+            "ccccc4",
+            8
+          ],
+          [
+            "nc(Nc3",
+            8
+          ],
+          [
+            "c(-c4",
+            8
+          ],
+          [
+            "c(Cl)",
+            8
+          ],
+          [
+            "cc(N2",
+            8
+          ],
+          [
+            "c(C(=O)N[C@@H](C)C(C)(C)C)",
+            7
+          ]
+        ]
+      }
+    ],
+    "two_32": [
+      {
+        "stage": 1,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 9144,
+              "atom_internal_cuts": 344,
+              "chunks": 9700,
+              "syntax_only": 3232,
+              "multi_atom_intact": 2940,
+              "small_chunks": 8312,
+              "small_intact_atom": 4614,
+              "small_syntax_only": 3232,
+              "small_split_atom": 466
+            },
+            "lengths": {
+              "1": 4996,
+              "2": 1711,
+              "3": 1128,
+              "4": 477,
+              "5": 512,
+              "6": 144,
+              "7": 112,
+              "8": 88,
+              "9": 88,
+              "10": 72,
+              "11": 69,
+              "12": 85,
+              "13": 41,
+              "14": 21,
+              "15": 34,
+              "16": 23,
+              "17": 11,
+              "18": 9,
+              "19": 12,
+              "20": 8,
+              "21": 10,
+              "22": 3,
+              "23": 8,
+              "24": 3,
+              "25": 5,
+              "26": 7,
+              "27": 1,
+              "28": 3,
+              "29": 1,
+              "30": 2,
+              "32": 1,
+              "34": 3,
+              "35": 2,
+              "39": 3,
+              "41": 1,
+              "44": 1,
+              "45": 1,
+              "49": 1,
+              "54": 1,
+              "56": 1,
+              "65": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 35,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 34,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 11,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 11,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 1,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 1,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 9144,
+              "atom_internal_cuts": 467,
+              "chunks": 9700,
+              "syntax_only": 499,
+              "multi_atom_intact": 4140,
+              "small_chunks": 9329,
+              "small_intact_atom": 8070,
+              "small_split_atom": 760,
+              "small_syntax_only": 499
+            },
+            "lengths": {
+              "1": 324,
+              "2": 4924,
+              "3": 3271,
+              "4": 810,
+              "5": 165,
+              "6": 73,
+              "7": 34,
+              "8": 32,
+              "9": 20,
+              "10": 2,
+              "13": 2,
+              "14": 12,
+              "15": 10,
+              "17": 2,
+              "18": 1,
+              "20": 2,
+              "21": 3,
+              "22": 1,
+              "24": 1,
+              "25": 2,
+              "26": 1,
+              "27": 1,
+              "28": 1,
+              "29": 1,
+              "34": 2,
+              "35": 2,
+              "44": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 3,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 2,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 1,
+                "exact": 1,
+                "molecules": 26,
+                "molecules_contained": 1,
+                "molecules_exact": 1
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 5,
+                "exact": 4,
+                "molecules": 119,
+                "molecules_contained": 5,
+                "molecules_exact": 4
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 9144,
+              "atom_internal_cuts": 465.09375,
+              "chunks": 9700,
+              "syntax_only": 1695.359375,
+              "multi_atom_intact": 3262.859375,
+              "small_chunks": 8300.96875,
+              "small_intact_atom": 5993.65625,
+              "small_syntax_only": 1695.359375,
+              "small_split_atom": 611.953125
+            },
+            "lengths": {
+              "1": 3876.671875,
+              "2": 2267.84375,
+              "3": 1347.5,
+              "4": 808.953125,
+              "5": 492.078125,
+              "6": 302.3125,
+              "7": 193.984375,
+              "8": 121,
+              "9": 81.453125,
+              "10": 54.484375,
+              "11": 36.109375,
+              "12": 25,
+              "13": 18.828125,
+              "14": 12.59375,
+              "15": 9.125,
+              "16": 6.453125,
+              "17": 6.359375,
+              "18": 4.0625,
+              "19": 3.109375,
+              "20": 2.453125,
+              "21": 4.25,
+              "22": 2.53125,
+              "23": 1.109375,
+              "24": 2.25,
+              "25": 2.890625,
+              "26": 1.875,
+              "27": 1.6875,
+              "28": 1.71875,
+              "29": 1.578125,
+              "30": 0.484375,
+              "31": 0.390625,
+              "32": 0.28125,
+              "33": 0.296875,
+              "34": 2.328125,
+              "35": 2.296875,
+              "36": 0.265625,
+              "37": 0.1875,
+              "38": 0.1875,
+              "39": 0.125,
+              "40": 0.234375,
+              "41": 0.25,
+              "42": 0.125,
+              "43": 0.09375,
+              "44": 1.140625,
+              "45": 0.125,
+              "46": 0.140625,
+              "47": 0.09375,
+              "48": 0.0625,
+              "49": 0.0625,
+              "50": 0.046875,
+              "51": 0.09375,
+              "52": 0.078125,
+              "53": 0.03125,
+              "55": 0.046875,
+              "56": 0.03125,
+              "57": 0.015625,
+              "58": 0.03125,
+              "59": 0.015625,
+              "60": 0.015625,
+              "61": 0.015625,
+              "62": 0.015625,
+              "66": 0.015625,
+              "67": 0.015625,
+              "69": 0.015625,
+              "70": 0.015625,
+              "71": 0.046875,
+              "75": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 7.671875,
+                "exact": 0.40625,
+                "molecules": 35,
+                "molecules_contained": 7.140625,
+                "molecules_exact": 0.40625
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 3.109375,
+                "exact": 0.34375,
+                "molecules": 26,
+                "molecules_contained": 3.109375,
+                "molecules_exact": 0.34375
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 29.28125,
+                "exact": 4.9375,
+                "molecules": 119,
+                "molecules_contained": 28.59375,
+                "molecules_exact": 4.90625
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 2.546875,
+                "exact": 0.375,
+                "molecules": 46,
+                "molecules_contained": 2.5,
+                "molecules_exact": 0.375
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 465.87165803487756,
+        "recurrent_chunks": [
+          [
+            "ccccc",
+            213
+          ],
+          [
+            "cccnc",
+            20
+          ],
+          [
+            "ccncc",
+            20
+          ],
+          [
+            "ccccn",
+            19
+          ],
+          [
+            "([C@@H",
+            16
+          ],
+          [
+            ")CCC1",
+            14
+          ],
+          [
+            "O=S(=O)(N",
+            12
+          ],
+          [
+            "(=O)(=O)N",
+            11
+          ],
+          [
+            "(=O)n",
+            11
+          ],
+          [
+            "(C(=O)O)",
+            9
+          ],
+          [
+            "(=O)c",
+            9
+          ],
+          [
+            "(NS(=O)(=O)",
+            8
+          ],
+          [
+            "(=O)[O",
+            8
+          ],
+          [
+            "([C@H",
+            8
+          ],
+          [
+            "(C(=O)N[C@@H",
+            7
+          ],
+          [
+            "(C)C(C)(C)C)",
+            7
+          ],
+          [
+            "CC(=O)NC[C@H",
+            7
+          ],
+          [
+            "(O)CNCCc",
+            7
+          ],
+          [
+            "(=O)[nH",
+            7
+          ],
+          [
+            "O=C1CCO",
+            7
+          ]
+        ]
+      },
+      {
+        "stage": 2,
+        "molecules": 556,
+        "methods": {
+          "observed": {
+            "counts": {
+              "cuts": 4724,
+              "atom_internal_cuts": 328,
+              "chunks": 5280,
+              "syntax_only": 539,
+              "multi_atom_intact": 2584,
+              "small_chunks": 3278,
+              "small_intact_atom": 2512,
+              "small_syntax_only": 539,
+              "small_split_atom": 227
+            },
+            "lengths": {
+              "1": 706,
+              "2": 1292,
+              "3": 692,
+              "4": 588,
+              "5": 432,
+              "6": 418,
+              "7": 236,
+              "8": 141,
+              "9": 150,
+              "10": 85,
+              "11": 73,
+              "12": 96,
+              "13": 86,
+              "14": 64,
+              "15": 37,
+              "16": 35,
+              "17": 21,
+              "18": 16,
+              "19": 15,
+              "20": 16,
+              "21": 14,
+              "22": 9,
+              "23": 5,
+              "24": 5,
+              "25": 5,
+              "26": 7,
+              "27": 7,
+              "28": 4,
+              "29": 2,
+              "30": 2,
+              "31": 1,
+              "32": 1,
+              "34": 3,
+              "35": 2,
+              "36": 1,
+              "37": 1,
+              "39": 4,
+              "43": 1,
+              "44": 1,
+              "45": 1,
+              "50": 1,
+              "64": 1,
+              "65": 2,
+              "76": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 36,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 35,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 20,
+                "exact": 1,
+                "molecules": 26,
+                "molecules_contained": 20,
+                "molecules_exact": 1
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 1,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 1,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_fixed": {
+            "counts": {
+              "cuts": 4724,
+              "atom_internal_cuts": 208,
+              "chunks": 5280,
+              "syntax_only": 245,
+              "multi_atom_intact": 2924,
+              "small_chunks": 3329,
+              "small_intact_atom": 2906,
+              "small_syntax_only": 245,
+              "small_split_atom": 178
+            },
+            "lengths": {
+              "1": 345,
+              "2": 1313,
+              "3": 883,
+              "4": 788,
+              "5": 469,
+              "6": 477,
+              "7": 191,
+              "8": 125,
+              "9": 119,
+              "10": 79,
+              "11": 85,
+              "12": 92,
+              "13": 75,
+              "14": 42,
+              "15": 26,
+              "16": 32,
+              "17": 19,
+              "18": 20,
+              "19": 9,
+              "20": 11,
+              "21": 9,
+              "22": 12,
+              "23": 3,
+              "24": 11,
+              "25": 5,
+              "26": 5,
+              "27": 5,
+              "28": 2,
+              "29": 4,
+              "30": 1,
+              "31": 3,
+              "33": 1,
+              "34": 3,
+              "35": 3,
+              "36": 1,
+              "39": 2,
+              "40": 3,
+              "43": 1,
+              "44": 1,
+              "46": 1,
+              "50": 1,
+              "60": 2,
+              "66": 1
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 36,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 35,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 19,
+                "exact": 0,
+                "molecules": 26,
+                "molecules_contained": 19,
+                "molecules_exact": 0
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 37,
+                "exact": 0,
+                "molecules": 119,
+                "molecules_contained": 33,
+                "molecules_exact": 0
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 0,
+                "exact": 0,
+                "molecules": 46,
+                "molecules_contained": 0,
+                "molecules_exact": 0
+              }
+            }
+          },
+          "matched_random": {
+            "counts": {
+              "cuts": 4724,
+              "atom_internal_cuts": 177.25,
+              "chunks": 5280,
+              "syntax_only": 924.1875,
+              "multi_atom_intact": 2755.21875,
+              "small_chunks": 3316.28125,
+              "small_syntax_only": 924.1875,
+              "small_intact_atom": 2223.015625,
+              "small_split_atom": 169.078125
+            },
+            "lengths": {
+              "1": 1354.25,
+              "2": 834.390625,
+              "3": 661.328125,
+              "4": 466.3125,
+              "5": 403.671875,
+              "6": 317.578125,
+              "7": 227.21875,
+              "8": 157.625,
+              "9": 145.875,
+              "10": 109.328125,
+              "11": 94.09375,
+              "12": 88.265625,
+              "13": 77.703125,
+              "14": 55.609375,
+              "15": 47.796875,
+              "16": 40.921875,
+              "17": 30.34375,
+              "18": 24.21875,
+              "19": 18.171875,
+              "20": 14.765625,
+              "21": 17.421875,
+              "22": 10.953125,
+              "23": 8.953125,
+              "24": 8.890625,
+              "25": 9.109375,
+              "26": 8.765625,
+              "27": 6.390625,
+              "28": 5.5625,
+              "29": 4.8125,
+              "30": 2.875,
+              "31": 2.40625,
+              "32": 1.34375,
+              "33": 1.25,
+              "34": 3.5625,
+              "35": 2.796875,
+              "36": 1.125,
+              "37": 0.984375,
+              "38": 0.34375,
+              "39": 2.5625,
+              "40": 1.65625,
+              "41": 0.609375,
+              "42": 0.265625,
+              "43": 0.1875,
+              "44": 1.46875,
+              "45": 0.90625,
+              "46": 0.3125,
+              "47": 0.28125,
+              "48": 0.0625,
+              "49": 0.59375,
+              "50": 0.5,
+              "51": 0.0625,
+              "52": 0.015625,
+              "53": 0.125,
+              "54": 0.046875,
+              "56": 0.15625,
+              "58": 0.09375,
+              "59": 0.203125,
+              "60": 0.171875,
+              "61": 0.046875,
+              "63": 0.046875,
+              "64": 0.125,
+              "65": 0.4375,
+              "66": 0.15625,
+              "67": 0.078125,
+              "68": 0.046875,
+              "69": 0.015625,
+              "70": 0.03125,
+              "71": 0.015625,
+              "72": 0.359375,
+              "73": 0.328125,
+              "74": 0.109375,
+              "76": 0.046875,
+              "77": 0.015625,
+              "78": 0.0625,
+              "79": 0.078125,
+              "80": 0.109375,
+              "85": 0.046875,
+              "87": 0.046875,
+              "92": 0.09375,
+              "93": 0.015625,
+              "96": 0.046875,
+              "114": 0.0625,
+              "119": 0.015625,
+              "120": 0.046875,
+              "121": 0.015625,
+              "125": 0.015625,
+              "132": 0.078125,
+              "134": 0.046875,
+              "139": 0.03125,
+              "141": 0.015625,
+              "150": 0.015625
+            },
+            "motifs": {
+              "C(=O)O": {
+                "occurrences": 36,
+                "contained": 35.5,
+                "exact": 0,
+                "molecules": 35,
+                "molecules_contained": 34.5,
+                "molecules_exact": 0
+              },
+              "C(F)(F)F": {
+                "occurrences": 26,
+                "contained": 16.484375,
+                "exact": 0.140625,
+                "molecules": 26,
+                "molecules_contained": 16.484375,
+                "molecules_exact": 0.140625
+              },
+              "[nH]": {
+                "occurrences": 146,
+                "contained": 53.421875,
+                "exact": 0.265625,
+                "molecules": 119,
+                "molecules_contained": 50.109375,
+                "molecules_exact": 0.265625
+              },
+              "c1ccccc1": {
+                "occurrences": 53,
+                "contained": 4.59375,
+                "exact": 1.28125,
+                "molecules": 46,
+                "molecules_contained": 4.59375,
+                "molecules_exact": 1.28125
+              }
+            }
+          }
+        },
+        "random_atom_cuts_expected": 177.1156958005642,
+        "recurrent_chunks": [
+          [
+            "ccccc2",
+            59
+          ],
+          [
+            "ccccc1",
+            37
+          ],
+          [
+            "c(=O)",
+            36
+          ],
+          [
+            "ccccc3",
+            32
+          ],
+          [
+            "ccc(Cl",
+            18
+          ],
+          [
+            "ccc([C@@H",
+            16
+          ],
+          [
+            "ccc(Cl)",
+            15
+          ],
+          [
+            "O=S(=O)(N",
+            12
+          ],
+          [
+            "ccc(F",
+            12
+          ],
+          [
+            "nc(O)",
+            12
+          ],
+          [
+            "ccc(O)",
+            11
+          ],
+          [
+            "ccccc4",
+            11
+          ],
+          [
+            "ccc(S(=O)(=O)N",
+            10
+          ],
+          [
+            ")cc2)CCC1",
+            10
+          ],
+          [
+            "ccc(O",
+            10
+          ],
+          [
+            "]c(=O)",
+            9
+          ],
+          [
+            "ccc(C)",
+            9
+          ],
+          [
+            "c(Cl)",
+            9
+          ],
+          [
+            "cccc4",
+            9
+          ],
+          [
+            "ccccc3)",
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  "runs": {
+    "byte": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "byte",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "705e7ae6fbd6f60da054b17a548a56d6a5f7f4ade4b23d6bd131d9d578a743aa",
+      "validation_bpb": 2.1375844964640947
+    },
+    "fixed_2": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "fixed_2",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "0912622f5904e9e3ecc501319c754ea678848b613347c6d0834db0e8d7589200",
+      "validation_bpb": 2.2315443732178406
+    },
+    "one_2": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "one_2",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "2c5dac42de3048b9c5620d7b176c9de32b017d91b4ccfb7cd3fcbe0341270588",
+      "validation_bpb": 2.2267183995140707
+    },
+    "one_3": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "one_3",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "238c456753fa525316620c6dffd6ce3d4d31af26319640c0d469304c711640ab",
+      "validation_bpb": 2.244955651608372
+    },
+    "one_4": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "one_4",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "f913433d4a89938b51dbc15fdf427d95b977f679e9f439f0785bbb974eccb976",
+      "validation_bpb": 2.2460039732981967
+    },
+    "fixed_23": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "fixed_23",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "743c1f5df5280059473bb10e98e6032e1cd9380d79a6fdf31ea91c98d12bb56e",
+      "validation_bpb": 2.290992318668422
+    },
+    "two_23": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "two_23",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "da42f8d51c88d015c0c2c550c358c0674683ab6cf59660cbc7918bf36373eb79",
+      "validation_bpb": 2.2694732375936604
+    },
+    "two_32": {
+      "config": {
+        "version": 1,
+        "corpus": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "variant": "two_32",
+        "batch_size": 16,
+        "width": 48,
+        "length": 272,
+        "seed": 17,
+        "learning_rate": 0.0006,
+        "budget_weight": 2
+      },
+      "checkpoint_epoch": 3,
+      "checkpoint_sha256": "e8e47f314ddd7637509c0132e1b296248313623d994b257ce0d0bc8e933a8934",
+      "validation_bpb": 2.305917456685743
+    }
+  },
+  "boundaries_sha256": "acdf8417ed8c79235651506d6922586ef9088763a7f007727910888fe1ae20dc"
+}
