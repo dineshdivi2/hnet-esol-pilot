@@ -28,6 +28,18 @@ The notebook schema, padding invariance, equal chunk counts, nonzero router grad
 | Fixed pooling | 74.47 | 0.8466 | 45.3 |
 | Learned chunking | 63.71 | 0.8543 | 30.3 |
 
-Both compression methods reduced CPU step time. The full-sequence model achieved the lowest validation error. GPU timing and repeated-seed comparisons are pending.
+Both compression methods reduced CPU step time. The full-sequence model achieved the lowest validation error.
+
+## Colab T4 pilot, 23 November 2026
+
+The notebook completed a timing-only run and a 20-epoch training run on a Tesla T4 with PyTorch 2.14.1+cu130. The dataset fingerprint, split sizes, and seed matched the local pilot. Test scoring stayed disabled.
+
+| Variant | Timing-only median ms/step | Training-run median ms/step | Best validation RMSE | Training seconds at best RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Full sequence | 14.94 | 26.10 | 0.7968 | 7.5 |
+| Fixed pooling | 16.50 | 24.34 | 0.8480 | 9.1 |
+| Learned chunking | 16.83 | 23.00 | 0.8999 | 6.4 |
+
+The step-time ranking reversed between the two measurements on the T4. The full-sequence model reached the best validation RMSE, and neither compressed model matched it in the 20-epoch run. These measurements provide a single-seed baseline for repeated timing and validation runs.
 
 Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
