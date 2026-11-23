@@ -4,6 +4,8 @@ The pilot asks whether an encoder with learned SMILES boundaries reaches compara
 
 The [masked graph reconstruction prototype](mol_reconstruction/README.md) is a separate experiment with its own [Colab notebook](Molecular_Graph_Reconstruction.ipynb), graph encoder and decoder, and held-out results.
 
+The [original H-Net SMILES experiment](hnet_smiles/REPLICATION_NOTES.md) compares learned byte boundaries with the upstream uncompressed backbone. It uses a separate [Colab notebook](Original_HNet_SMILES.ipynb) and records fidelity and execution status separately from the property and graph benchmarks.
+
 ## Run in Colab
 
 1. Open [Google Colab](https://colab.research.google.com/), choose **File > Upload notebook**, and select `ESOL_Chunking_Pilot.ipynb`.
