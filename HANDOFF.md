@@ -7,3 +7,9 @@ Colab browser access was denied by the saved site permission. When access is res
 ## Original H-Net SMILES replication
 
 Colab access is restored and the original-H-Net notebook is uploaded. The current Colab account exposes a T4 with the L4 and A100 disabled. The data pipeline, upstream CPU router/downsampler checks, and notebook validation passed. Resume the GPU experiment when an Ampere-or-newer runtime is available. Start with the one-stage smoke and resume check before running the configured ratios. [Fidelity notes and notebook](hnet_smiles/REPLICATION_NOTES.md)
+
+## TPU SMILES chunking experiment
+
+The [TPU protocol](hnet_smiles/TPU_NOTES.md) uses the same molecular splits with a JAX byte Transformer. The CPU and TPU smoke tests, causal prefix check, next-byte gradients at both routers, and checkpoint resume passed. Colab initially rejected a fresh TPU allocation due to its usage limit. Reattaching the earlier v5e-1 session let the smoke and all eight sweep variants finish from an uploaded copy of the notebook using the runtime terminal. [Measured results](results/hnet-smiles-tpu-v5e.json)
+
+The checkpoint archive is `/content/hnet-smiles-tpu-results.zip` on the original notebook's active TPU runtime. The browser download was unverified, so the archive is still session-local. The tracked JSON contains the measured metrics and boundary examples. A follow-up comparison should match realized compression rates across methods and repeat across seeds.

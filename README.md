@@ -6,6 +6,8 @@ The [masked graph reconstruction prototype](mol_reconstruction/README.md) is a s
 
 The [original H-Net SMILES experiment](hnet_smiles/REPLICATION_NOTES.md) compares learned byte boundaries with the upstream uncompressed backbone. It uses a separate [Colab notebook](Original_HNet_SMILES.ipynb) and records fidelity and execution status separately from the property and graph benchmarks.
 
+The [TPU chunking experiment](hnet_smiles/TPU_NOTES.md) compares fixed and learned boundaries on the same SMILES scaffold splits using JAX. It has a separate [Colab notebook](HNet_SMILES_TPU.ipynb).
+
 ## Run in Colab
 
 1. Open [Google Colab](https://colab.research.google.com/), choose **File > Upload notebook**, and select `ESOL_Chunking_Pilot.ipynb`.
