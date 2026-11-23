@@ -80,4 +80,20 @@ The CPU replay inspected the same 112 ESOL validation molecules in both represen
 
 The parameter-free lexical reference averages 1.04 bytes per SMILES token and 4.77 bytes per SELFIES symbol. On SELFIES, the main encoder therefore receives 4,089 byte chunks compared with 3,396 positions with symbol tokenization. The learned router changes where the cuts fall while retaining the same chunk count as fixed pooling. This diagnostic measures lexical alignment and does not establish whether a chunk captures a meaningful molecular substructure.
 
+### How much space a molecular group needs
+
+`python profile_entities.py` profiles the three public molecule datasets with RDKit and SELFIES, the same Python dependencies as the benchmark. Pass `--data-dir` to reuse the downloaded CSVs. The script canonicalizes identities and uses the benchmark's paired-format eligibility. It profiles structures without reading the target labels or training any predictor. The full sample contains 1,117 ESOL, 642 FreeSolv, and 4,200 Lipophilicity molecules.
+
+A conjugated group here is a connected component of RDKit conjugated bonds with at least two atoms. The SMILES span runs from its first to its last atom lexeme and can contain other atoms and punctuation. A span contained in one byte chunk establishes coverage, while entity purity would require a separate check.
+
+| Dataset | Conjugated group atoms, p50 / p90 | SMILES span bytes, p50 / p90 | Groups consecutive in atom order | Covered by fixed 4 / 9 / 16-byte chunks |
+| --- | ---: | ---: | ---: | ---: |
+| ESOL | 8 / 14 | 15 / 32 | 58.4% | 0.3% / 15.5% / 42.9% |
+| FreeSolv | 7 / 12 | 11 / 26 | 65.2% | 0.0% / 26.1% / 62.3% |
+| Lipophilicity | 8 / 19 | 19 / 51 | 44.3% | 0.1% / 12.3% / 25.6% |
+
+On the separate 112-molecule ESOL validation replay (SMILES, seed 17, 12 epochs), the learned stage-2 router covered 6 of 122 conjugated groups in one chunk at the same per-molecule chunk count. Fixed pooling covered 1 of 122. Coverage does not require the chunk to contain only group atoms.
+
+The median BRICS fragment rendering is 7, 6, and 6 SMILES bytes respectively. Ordinary BRICS cuts split 401/986, 132/371, and 4,611/7,701 of the conjugated groups. Disallowing cuts on conjugated bonds preserves them by construction. That rule produces median fragment counts of 1, 1, and 3 per molecule. A graph-aware comparison should retain atom-level features, preserve bond types between fragments, and assess held-out error at a matched number of Transformer positions.
+
 Sources: [DeepChem ESOL loader](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/delaney_datasets.py), [H-Net architecture](https://arxiv.org/abs/2507.07955), [Cartesia's scaling results](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-1).
