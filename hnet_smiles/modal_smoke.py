@@ -27,6 +27,9 @@ VOLUME_NAME = "original-hnet-smiles-smoke"
 TWO_STAGE_TIMEOUT = 7200
 CONTROL_TIMEOUT = 1800
 CHEMBL_TIMEOUT = 6600
+REPLAY_HNET_TIMEOUT = 5400
+REPLAY_BYTE_TIMEOUT = 2700
+TRANSFER_TIMEOUT = 1800
 
 
 def install_cuda_toolchain():
@@ -104,6 +107,12 @@ image = image.env({"PYTHONPATH": str(REMOTE)}).run_commands(
 app = modal.App("original-hnet-smiles-smoke")
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 chembl_image = image.add_local_file(ROOT / "hnet_smiles/scale.py", str(REMOTE / "hnet_smiles/scale.py"), copy=True)
+replay_image = chembl_image.add_local_file(
+    ROOT / "hnet_smiles/continuation.py", str(REMOTE / "hnet_smiles/continuation.py"), copy=True
+)
+transfer_image = replay_image.add_local_file(
+    ROOT / "hnet_smiles/downstream.py", str(REMOTE / "hnet_smiles/downstream.py"), copy=True
+)
 
 
 def valid_run_id(run_id):
@@ -192,9 +201,24 @@ def comparison_controls(run_id: str):
 
 
 @app.local_entrypoint()
-def main(run_id: str, full_two_stage: bool = False, controls: bool = False, chembl: bool = False):
-    if sum((full_two_stage, controls, chembl)) > 1:
+def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
+         chembl: bool = False, replay: str = "", transfer: str = ""):
+    if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer))) > 1:
         raise ValueError("Select one training mode.")
+    if transfer:
+        if transfer not in ("common", "best"):
+            raise ValueError("Select common or best transfer checkpoints.")
+        print(json.dumps(transfer_checkpoints.remote(valid_run_id(run_id), transfer), indent=2))
+        return
+    if replay:
+        if replay == "uncompressed":
+            result = replay_byte.remote(valid_run_id(run_id))
+        elif replay in ("learned", "fixed"):
+            result = replay_hnet.remote(valid_run_id(run_id), replay)
+        else:
+            raise ValueError("Replay learned, fixed or uncompressed.")
+        print(json.dumps(result, indent=2))
+        return
     if chembl:
         task = chembl_comparison
     elif controls:
@@ -219,3 +243,53 @@ def chembl_comparison(run_id: str):
     directory.mkdir(exist_ok=False)
     volume.commit()
     return compare(manifest, directory, deadline, volume.commit)
+
+
+def replay_one(run_id, name, timeout):
+    from hnet_smiles.continuation import replay
+
+    deadline = time.monotonic() + timeout - 120
+    root = Path(RUNS)
+    directory = root / valid_run_id(run_id)
+    directory.mkdir(exist_ok=True)
+    with (directory / f"{name}-started.txt").open("x", encoding="utf-8") as marker:
+        marker.write(REVISION + "\n")
+    volume.commit()
+    return replay(name, root / "chembl36-nested-v1" / "manifest.json", directory, deadline, volume.commit)
+
+
+@app.function(image=replay_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=REPLAY_HNET_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def replay_hnet(run_id: str, name: str):
+    return replay_one(run_id, name, REPLAY_HNET_TIMEOUT)
+
+
+@app.function(image=replay_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=REPLAY_BYTE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def replay_byte(run_id: str):
+    return replay_one(run_id, "uncompressed", REPLAY_BYTE_TIMEOUT)
+
+
+@app.function(image=transfer_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=TRANSFER_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def transfer_checkpoints(run_id: str, selection: str):
+    from hnet_smiles.downstream import evaluate
+
+    root = Path(RUNS)
+    directory = root / valid_run_id(run_id)
+    manifest = root / "chembl36-transfer-v1.json"
+    label = {"common": "a", "best": "best"}[selection]
+    checkpoints = [f"{name}-{label}" for name in ("learned", "fixed", "uncompressed")]
+    if not manifest.is_file() or not all((directory / f"{name}.pt").is_file() for name in checkpoints):
+        raise FileNotFoundError("The transfer manifest and the three selected checkpoints are required.")
+    with (directory / f"downstream-{selection}-started.txt").open("x", encoding="utf-8") as marker:
+        marker.write(REVISION + "\n")
+    volume.commit()
+    output = directory / "downstream.json"
+    evaluate(manifest, directory, output, commit=volume.commit, deadline=time.monotonic() + TRANSFER_TIMEOUT - 90,
+             checkpoint_selection=checkpoints)
+    volume.commit()
+    return {"output": str(output)}
