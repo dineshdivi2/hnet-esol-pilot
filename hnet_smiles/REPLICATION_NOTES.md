@@ -29,7 +29,7 @@ The manifest was generated from all three existing public CSVs. Checks passed fo
 
 ## Modal status
 
-The original CUDA model passed end-to-end causal prefix, packed record isolation, language-model router gradients, and checkpoint resumption on an NVIDIA L40S. The one-stage smoke used a 2× target but realized 34.66× compression after two epochs. Calibrate the realized budget before running the matched baseline comparison. Two-stage CUDA training and a faithful baseline comparison remain pending. [Run and interpretation](MODAL_SMOKE.md#observed-run)
+The original CUDA model passed end-to-end causal prefix, packed record isolation, language-model router gradients, and checkpoint resumption on an NVIDIA L40S. The one-stage smoke used a 2× target but realized 34.66× compression after two epochs. The subsequent two-stage run trained on the full training split and realized 2.12× then 3.06× after five epochs. Use those measured position counts to design the matched baseline comparison. [Full-dataset results](MODAL_SMOKE.md#full-dataset-two-stage-run)
 
 ## Colab status
 

@@ -46,4 +46,34 @@ The startup check measures a next-byte-only gradient separately at each router. 
 python -m modal run hnet_smiles/modal_smoke.py --run-id two-stage-example --full-two-stage
 ```
 
+The `two-stage-full-01` run completed all five epochs on the NVIDIA L40S on November 24, 2026. The model had 2,171,232 parameters. The next-byte-only L1 gradient norms were 3.6831 and 7.3610 for the two routers. The causal-prefix and packed-isolation checks passed, and the final model and optimizer checkpoint loaded on CPU. [Modal run](https://modal.com/apps/dineshdivi377/main/ap-C5SbVuPYykP0QTMrYFhoGR) · [Measured training and compression](../results/original-hnet-modal-two-stage.json)
+
+| Epoch | Validation BPB | Training loop (s) | Stage 1 SMILES bytes/chunk | Stage 2 SMILES bytes/chunk | Stage 2 molecules with one retained position |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.6796 | 36.60 | 1.91 | 5.44 | 0 / 556 |
+| 2 | 1.5080 | 15.92 | 2.01 | 6.17 | 0 / 556 |
+| 3 | 1.4532 | 16.23 | 1.95 | 5.83 | 0 / 556 |
+| 4 | 1.4171 | 15.89 | 1.94 | 5.78 | 0 / 556 |
+| 5 | 1.4112 | 16.20 | 2.07 | 6.33 | 1 / 556 |
+
+At epoch 5 the two routers retained 12,579 and 4,116 positions from 26,625 byte and beginning-of-record positions. The realized stage compression was 2.12× followed by 3.06×, or 6.47× end to end. Stage 1 retained multiple positions in every validation molecule throughout training. The training loops totaled 100.84 seconds and peaked at 90.6 MiB of allocated CUDA memory. These timings exclude startup checks, validation, and checkpoint I/O. Workspace metered usage went from $0.27 before launch to $0.51 at retrieval, with $0.00 billed in both snapshots.
+
+The RDKit audit used all 556 validation molecules per stage and epoch. Fixed and random controls matched the number of cuts in each molecule. For stage 2, their candidate cuts were restricted to boundaries retained by stage 1. The random column averages 16 draws. [Full audit](../results/original-hnet-modal-two-stage-bond-audit.json) · [Boundary traces](../results/original-hnet-modal-two-stage-boundaries.jsonl.gz)
+
+| Epoch 5 measure | Learned | Matched fixed | Matched random |
+| --- | ---: | ---: | ---: |
+| Stage 1 atom-internal cuts | 279 | 641 | 637.8 |
+| Stage 2 atom-internal cuts | 33 | 80 | 79.6 |
+| Stage 2 carbonyl groups contained, out of 379 | 305 | 285 | 278.6 |
+| Stage 2 trifluoromethyl groups contained, out of 29 | 25 | 11 | 15.1 |
+| Stage 2 aromatic rings contained, out of 1,508 | 298 | 187 | 318.1 |
+
+Stage 2 preserved more of the tested carbonyl and trifluoromethyl groups than the matched controls. Whole-ring containment was below the matched random mean. The audit tests where boundaries fall and does not measure whether a ring's connectivity is available to the downstream network.
+
+```bash
+python -m hnet_smiles.bond_audit --boundaries results/original-hnet-modal-two-stage-boundaries.jsonl.gz --output hnet-smiles-run/two-stage-bond-audit.json
+```
+
+This run establishes that the jointly trained model can sustain distinct compression levels on this split. The validation curve comes from one initialization. A separately trained fixed-routing baseline and an uncompressed baseline are needed to attribute any prediction or efficiency advantage to learned routing.
+
 [Pinned upstream H-Net](https://github.com/goombalab/hnet/tree/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2) · [FlashAttention wheel and checksum](https://github.com/Dao-AILab/flash-attention/releases/expanded_assets/v2.8.0.post2) · [Modal GPU access](https://modal.com/docs/guide/gpu)
