@@ -1,0 +1,1930 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.6.0+cu126",
+  "manifest_sha256": "2fe0d30fbc7676b39683355c771c781fb58cef8eee603aaad51281fdcc584a7b",
+  "seed": 17,
+  "soft_ratios": [
+    2,
+    3
+  ],
+  "layouts": {
+    "shallow": [
+      "m1",
+      [
+        "T1m1",
+        [
+          "T2"
+        ],
+        "m1T1"
+      ],
+      "m1"
+    ],
+    "inner8": [
+      "m1",
+      [
+        "T1m1",
+        [
+          "T8"
+        ],
+        "m1T1"
+      ],
+      "m1"
+    ],
+    "deep": [
+      "m2",
+      [
+        "T1m2",
+        [
+          "T8"
+        ],
+        "m2T1"
+      ],
+      "m2"
+    ],
+    "byte": [
+      "T12"
+    ]
+  },
+  "parameters": {
+    "shallow": 18226208,
+    "inner8": 38139680,
+    "deep": 45691456,
+    "byte": 45433152
+  },
+  "timing": "fixed-seed shuffled prepacked batches; 2 warm and 3 measured passes",
+  "cases": [
+    {
+      "model": "shallow",
+      "batch_size": 256,
+      "parameters": 18226208,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 12,
+      "molecules": 3072,
+      "bytes_per_second": 43057.699070808805,
+      "synchronized_wall_total_ms": 3951.4187629999633,
+      "packing_and_device_transfer_wall_ms": 6.320717999999559,
+      "median_step_wall_ms": 68.65056099999833,
+      "median_phase_cuda_ms": {
+        "forward": 22.229023933410645,
+        "backward": 39.96731185913086,
+        "optimizer": 2.9731359481811523
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 22.25896600000965,
+        "backward": 39.98422049998851,
+        "optimizer": 2.690481499996622
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 21.775108999975146,
+        "backward": 37.005656999980374,
+        "optimizer": 2.903462999995554
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 21.743616104125977,
+        "backward": 36.982784271240234,
+        "optimizer": 2.8825600147247314
+      },
+      "peak_allocated_bytes": 1905153024,
+      "peak_reserved_bytes": 2422210560,
+      "batch_observations": [
+        {
+          "wall_ms": 59.297867999987375,
+          "cuda_ms": {
+            "forward": 21.580703735351562,
+            "backward": 34.79347229003906,
+            "optimizer": 2.68287992477417
+          },
+          "host_enqueue_ms": {
+            "forward": 21.613806000004843,
+            "backward": 34.810681999999815,
+            "optimizer": 2.3530080000000453
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 783.9540310000075,
+          "cuda_ms": {
+            "forward": 20.98182487487793,
+            "backward": 759.878662109375,
+            "optimizer": 2.861056089401245
+          },
+          "host_enqueue_ms": {
+            "forward": 21.005939999980683,
+            "backward": 759.9037049999993,
+            "optimizer": 2.534962999988011
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 59.65717699999118,
+          "cuda_ms": {
+            "forward": 21.60851287841797,
+            "backward": 35.08019256591797,
+            "optimizer": 2.732896089553833
+          },
+          "host_enqueue_ms": {
+            "forward": 21.63430600000993,
+            "backward": 35.09484899998938,
+            "optimizer": 2.42146000002208
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 58.65566299999614,
+          "cuda_ms": {
+            "forward": 21.357568740844727,
+            "backward": 34.345985412597656,
+            "optimizer": 2.702336072921753
+          },
+          "host_enqueue_ms": {
+            "forward": 21.381919000020844,
+            "backward": 34.36322099997824,
+            "optimizer": 2.365318999977717
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 284.41609299997594,
+          "cuda_ms": {
+            "forward": 21.44870376586914,
+            "backward": 259.6885070800781,
+            "optimizer": 3.037184000015259
+          },
+          "host_enqueue_ms": {
+            "forward": 21.472651999999925,
+            "backward": 259.7076210000182,
+            "optimizer": 2.7534179999975095
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 90.49492100001544,
+          "cuda_ms": {
+            "forward": 22.929407119750977,
+            "backward": 62.91641616821289,
+            "optimizer": 4.274176120758057
+          },
+          "host_enqueue_ms": {
+            "forward": 22.953558000011753,
+            "backward": 62.93439899999953,
+            "optimizer": 4.027789999980769
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 72.87025400000857,
+          "cuda_ms": {
+            "forward": 31.80031967163086,
+            "backward": 37.720191955566406,
+            "optimizer": 3.0618879795074463
+          },
+          "host_enqueue_ms": {
+            "forward": 31.825308000009045,
+            "backward": 37.73580499998275,
+            "optimizer": 2.8117889999919043
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 67.61100500000339,
+          "cuda_ms": {
+            "forward": 21.907520294189453,
+            "backward": 42.21443176269531,
+            "optimizer": 3.146752119064331
+          },
+          "host_enqueue_ms": {
+            "forward": 21.941753000021436,
+            "backward": 42.23263599999427,
+            "optimizer": 2.887161999979071
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 65.06836199997679,
+          "cuda_ms": {
+            "forward": 26.067968368530273,
+            "backward": 35.79296112060547,
+            "optimizer": 2.9409279823303223
+          },
+          "host_enqueue_ms": {
+            "forward": 26.093757000012374,
+            "backward": 35.81169699998554,
+            "optimizer": 2.6275449999957345
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 69.69011699999328,
+          "cuda_ms": {
+            "forward": 22.550527572631836,
+            "backward": 43.714561462402344,
+            "optimizer": 3.1303679943084717
+          },
+          "host_enqueue_ms": {
+            "forward": 22.576178999997865,
+            "backward": 43.73285299999452,
+            "optimizer": 2.874570999978232
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 2277.793408999997,
+          "cuda_ms": {
+            "forward": 392.3302307128906,
+            "backward": 1881.9798583984375,
+            "optimizer": 3.0053439140319824
+          },
+          "host_enqueue_ms": {
+            "forward": 392.35954000000106,
+            "backward": 1882.0200250000028,
+            "optimizer": 2.803268999997499
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 61.909863000011,
+          "cuda_ms": {
+            "forward": 23.1648006439209,
+            "backward": 35.67001724243164,
+            "optimizer": 2.6992640495300293
+          },
+          "host_enqueue_ms": {
+            "forward": 23.27117600000861,
+            "backward": 35.6874340000104,
+            "optimizer": 2.397078999990754
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        }
+      ]
+    },
+    {
+      "model": "inner8",
+      "batch_size": 256,
+      "parameters": 38139680,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 12,
+      "molecules": 3072,
+      "bytes_per_second": 53467.73227102646,
+      "synchronized_wall_total_ms": 3182.0874530000656,
+      "packing_and_device_transfer_wall_ms": 6.4031480000039664,
+      "median_step_wall_ms": 82.94458299999974,
+      "median_phase_cuda_ms": {
+        "forward": 30.115327835083008,
+        "backward": 46.252031326293945,
+        "optimizer": 5.595584154129028
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 30.141351499992197,
+        "backward": 46.2691704999969,
+        "optimizer": 2.7553280000063296
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 216.97392999999465,
+        "backward": 216.62984200000324,
+        "optimizer": 8.191212000014048
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 216.9385986328125,
+        "backward": 216.60263061523438,
+        "optimizer": 8.167424201965332
+      },
+      "peak_allocated_bytes": 2675098112,
+      "peak_reserved_bytes": 2923429888,
+      "batch_observations": [
+        {
+          "wall_ms": 2261.1083360000066,
+          "cuda_ms": {
+            "forward": 320.6994934082031,
+            "backward": 1933.9007568359375,
+            "optimizer": 6.098944187164307
+          },
+          "host_enqueue_ms": {
+            "forward": 320.7404719999829,
+            "backward": 1933.9388450000001,
+            "optimizer": 3.313292000001411
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 82.84260100001006,
+          "cuda_ms": {
+            "forward": 31.753215789794922,
+            "backward": 44.298240661621094,
+            "optimizer": 6.43174409866333
+          },
+          "host_enqueue_ms": {
+            "forward": 31.78355699998292,
+            "backward": 44.31449800000564,
+            "optimizer": 3.808055000007471
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 83.30332200000612,
+          "cuda_ms": {
+            "forward": 30.41484832763672,
+            "backward": 46.260223388671875,
+            "optimizer": 6.328320026397705
+          },
+          "host_enqueue_ms": {
+            "forward": 30.46123400000056,
+            "backward": 46.27664599999548,
+            "optimizer": 3.6330300000031457
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 94.47862900000814,
+          "cuda_ms": {
+            "forward": 29.808639526367188,
+            "backward": 58.75507354736328,
+            "optimizer": 5.62278413772583
+          },
+          "host_enqueue_ms": {
+            "forward": 29.83431900000255,
+            "backward": 58.7732850000009,
+            "optimizer": 2.785739000017884
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 93.81082299998411,
+          "cuda_ms": {
+            "forward": 38.597633361816406,
+            "backward": 49.43155288696289,
+            "optimizer": 5.516287803649902
+          },
+          "host_enqueue_ms": {
+            "forward": 38.62562599999819,
+            "backward": 49.44745500000636,
+            "optimizer": 2.638686000011603
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 86.14478300000883,
+          "cuda_ms": {
+            "forward": 29.131776809692383,
+            "backward": 51.20614242553711,
+            "optimizer": 5.505023956298828
+          },
+          "host_enqueue_ms": {
+            "forward": 29.171972000000324,
+            "backward": 51.22200799999632,
+            "optimizer": 2.624204999989388
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 78.90324300001339,
+          "cuda_ms": {
+            "forward": 29.9816951751709,
+            "backward": 43.14521789550781,
+            "optimizer": 5.5316481590271
+          },
+          "host_enqueue_ms": {
+            "forward": 30.008862999977737,
+            "backward": 43.12068699999827,
+            "optimizer": 2.6358660000198597
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 77.8771880000022,
+          "cuda_ms": {
+            "forward": 29.086719512939453,
+            "backward": 42.93939208984375,
+            "optimizer": 5.5357441902160645
+          },
+          "host_enqueue_ms": {
+            "forward": 29.11840100000518,
+            "backward": 42.951271999982055,
+            "optimizer": 2.6702760000034687
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 78.47607200000084,
+          "cuda_ms": {
+            "forward": 29.041536331176758,
+            "backward": 43.081729888916016,
+            "optimizer": 6.0405120849609375
+          },
+          "host_enqueue_ms": {
+            "forward": 29.071940000022778,
+            "backward": 43.09811699999955,
+            "optimizer": 3.4308650000127727
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 79.26049100001364,
+          "cuda_ms": {
+            "forward": 29.301664352416992,
+            "backward": 44.119041442871094,
+            "optimizer": 5.568384170532227
+          },
+          "host_enqueue_ms": {
+            "forward": 29.32986600001186,
+            "backward": 44.13507300000674,
+            "optimizer": 2.666395999995075
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 82.83540000002176,
+          "cuda_ms": {
+            "forward": 30.248960494995117,
+            "backward": 46.243839263916016,
+            "optimizer": 6.033408164978027
+          },
+          "host_enqueue_ms": {
+            "forward": 30.273840000006658,
+            "backward": 46.261694999998326,
+            "optimizer": 3.2966509999994287
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 83.04656499998941,
+          "cuda_ms": {
+            "forward": 30.846975326538086,
+            "backward": 46.360511779785156,
+            "optimizer": 5.537792205810547
+          },
+          "host_enqueue_ms": {
+            "forward": 30.887014000001045,
+            "backward": 46.376817000009396,
+            "optimizer": 2.7249169999947753
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        }
+      ]
+    },
+    {
+      "model": "deep",
+      "batch_size": 256,
+      "parameters": 45691456,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 12,
+      "molecules": 3072,
+      "bytes_per_second": 39464.6591373729,
+      "synchronized_wall_total_ms": 4311.173685999962,
+      "packing_and_device_transfer_wall_ms": 8.769217999997636,
+      "median_step_wall_ms": 103.88622799999325,
+      "median_phase_cuda_ms": {
+        "forward": 36.40012741088867,
+        "backward": 60.055070877075195,
+        "optimizer": 6.722559928894043
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 36.43106700000942,
+        "backward": 60.07277700000202,
+        "optimizer": 3.6526255000097763
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 37.808456000021806,
+        "backward": 61.290947999992795,
+        "optimizer": 6.74295700000016
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 37.77433776855469,
+        "backward": 61.247615814208984,
+        "optimizer": 6.719488143920898
+      },
+      "peak_allocated_bytes": 3321298944,
+      "peak_reserved_bytes": 3617587200,
+      "batch_observations": [
+        {
+          "wall_ms": 102.11167899998941,
+          "cuda_ms": {
+            "forward": 36.39807891845703,
+            "backward": 58.82886505126953,
+            "optimizer": 6.550528049468994
+          },
+          "host_enqueue_ms": {
+            "forward": 36.43112200001042,
+            "backward": 58.845137999981034,
+            "optimizer": 3.331473000002916
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 102.07365899998422,
+          "cuda_ms": {
+            "forward": 35.83488082885742,
+            "backward": 59.34182357788086,
+            "optimizer": 6.55679988861084
+          },
+          "host_enqueue_ms": {
+            "forward": 35.87615899999719,
+            "backward": 59.3582500000025,
+            "optimizer": 3.3068820000039523
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 103.35818099997596,
+          "cuda_ms": {
+            "forward": 35.674110412597656,
+            "backward": 59.35103988647461,
+            "optimizer": 7.984127998352051
+          },
+          "host_enqueue_ms": {
+            "forward": 35.712684999992916,
+            "backward": 59.36999100001117,
+            "optimizer": 5.148577999989357
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 109.6920379999915,
+          "cuda_ms": {
+            "forward": 38.84646224975586,
+            "backward": 62.7507209777832,
+            "optimizer": 7.498752117156982
+          },
+          "host_enqueue_ms": {
+            "forward": 38.91844400001787,
+            "backward": 62.78925499998422,
+            "optimizer": 4.666455999995378
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 3134.999768,
+          "cuda_ms": {
+            "forward": 320.3921813964844,
+            "backward": 2807.2509765625,
+            "optimizer": 6.825984001159668
+          },
+          "host_enqueue_ms": {
+            "forward": 320.4356770000061,
+            "backward": 2807.299451000006,
+            "optimizer": 3.8623359999974127
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 104.41427500001055,
+          "cuda_ms": {
+            "forward": 37.5807991027832,
+            "backward": 59.80364990234375,
+            "optimizer": 6.691840171813965
+          },
+          "host_enqueue_ms": {
+            "forward": 37.60687100000837,
+            "backward": 59.820982000019285,
+            "optimizer": 3.5635680000041248
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 103.12855300000479,
+          "cuda_ms": {
+            "forward": 35.955711364746094,
+            "backward": 60.1354866027832,
+            "optimizer": 6.703104019165039
+          },
+          "host_enqueue_ms": {
+            "forward": 35.981411000022945,
+            "backward": 60.1536279999948,
+            "optimizer": 3.5515080000152466
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 124.91997300000435,
+          "cuda_ms": {
+            "forward": 43.385887145996094,
+            "backward": 74.42227172851562,
+            "optimizer": 6.742015838623047
+          },
+          "host_enqueue_ms": {
+            "forward": 43.415405000018836,
+            "backward": 74.4424840000022,
+            "optimizer": 3.7416830000154278
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 103.34587899998837,
+          "cuda_ms": {
+            "forward": 36.40217590332031,
+            "backward": 59.97465515136719,
+            "optimizer": 6.627295970916748
+          },
+          "host_enqueue_ms": {
+            "forward": 36.43101200000842,
+            "backward": 59.991926000009244,
+            "optimizer": 3.3885840000209555
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 101.89936300000113,
+          "cuda_ms": {
+            "forward": 35.83283233642578,
+            "backward": 59.0274543762207,
+            "optimizer": 6.605823993682861
+          },
+          "host_enqueue_ms": {
+            "forward": 35.864398000001074,
+            "backward": 59.04490200001078,
+            "optimizer": 3.3100329999911082
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 112.95270700000515,
+          "cuda_ms": {
+            "forward": 35.43756866455078,
+            "backward": 70.14502716064453,
+            "optimizer": 7.0215678215026855
+          },
+          "host_enqueue_ms": {
+            "forward": 35.46377800000755,
+            "backward": 70.1630469999941,
+            "optimizer": 4.0280399999801375
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 108.27761100000544,
+          "cuda_ms": {
+            "forward": 37.32787322998047,
+            "backward": 63.0753288269043,
+            "optimizer": 7.48851203918457
+          },
+          "host_enqueue_ms": {
+            "forward": 37.359675999994124,
+            "backward": 63.095581999988326,
+            "optimizer": 4.579163000016706
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        }
+      ]
+    },
+    {
+      "model": "byte",
+      "batch_size": 256,
+      "parameters": 45433152,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 12,
+      "molecules": 3072,
+      "bytes_per_second": 229630.44045763646,
+      "synchronized_wall_total_ms": 740.9252869999534,
+      "packing_and_device_transfer_wall_ms": 6.489461000001029,
+      "median_step_wall_ms": 61.33423900000423,
+      "median_phase_cuda_ms": {
+        "forward": 18.959792137145996,
+        "backward": 34.77350425720215,
+        "optimizer": 6.820351839065552
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 18.61232049998307,
+        "backward": 21.210254999999734,
+        "optimizer": 15.472548000005304
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 18.92615899998873,
+        "backward": 35.33528500003058,
+        "optimizer": 7.217598000011094
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 18.895872116088867,
+        "backward": 35.30547332763672,
+        "optimizer": 7.185408115386963
+      },
+      "peak_allocated_bytes": 4439710720,
+      "peak_reserved_bytes": 5746196480,
+      "batch_observations": [
+        {
+          "wall_ms": 60.9342189999893,
+          "cuda_ms": {
+            "forward": 19.381248474121094,
+            "backward": 34.5610237121582,
+            "optimizer": 6.788095951080322
+          },
+          "host_enqueue_ms": {
+            "forward": 19.08919199999559,
+            "backward": 21.883841999994047,
+            "optimizer": 14.599981999992906
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 61.044382000005726,
+          "cuda_ms": {
+            "forward": 18.942848205566406,
+            "backward": 35.07097625732422,
+            "optimizer": 6.841343879699707
+          },
+          "host_enqueue_ms": {
+            "forward": 18.624220999981844,
+            "backward": 20.94519899998204,
+            "optimizer": 16.130259999982854
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 62.67796199998088,
+          "cuda_ms": {
+            "forward": 18.976736068725586,
+            "backward": 36.729854583740234,
+            "optimizer": 6.782976150512695
+          },
+          "host_enqueue_ms": {
+            "forward": 18.600419999984297,
+            "backward": 21.03317099999913,
+            "optimizer": 17.77457099998969
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 61.62409600000274,
+          "cuda_ms": {
+            "forward": 20.793376922607422,
+            "backward": 33.81248092651367,
+            "optimizer": 6.813695907592773
+          },
+          "host_enqueue_ms": {
+            "forward": 20.519027999995387,
+            "backward": 21.96146400001453,
+            "optimizer": 13.743259999984048
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 60.171089999982996,
+          "cuda_ms": {
+            "forward": 18.64703941345215,
+            "backward": 34.43404769897461,
+            "optimizer": 6.901760101318359
+          },
+          "host_enqueue_ms": {
+            "forward": 18.33755399999859,
+            "backward": 22.478635999988228,
+            "optimizer": 14.152590999998438
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 65.51396300000079,
+          "cuda_ms": {
+            "forward": 20.54751968383789,
+            "backward": 37.554176330566406,
+            "optimizer": 7.218175888061523
+          },
+          "host_enqueue_ms": {
+            "forward": 20.22253100000171,
+            "backward": 33.24811300001329,
+            "optimizer": 9.274970000006988
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 64.63973999998984,
+          "cuda_ms": {
+            "forward": 20.814847946166992,
+            "backward": 36.69401550292969,
+            "optimizer": 6.82700777053833
+          },
+          "host_enqueue_ms": {
+            "forward": 20.461546000007047,
+            "backward": 21.38733900000034,
+            "optimizer": 17.49834299999975
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 59.57220499999494,
+          "cuda_ms": {
+            "forward": 18.784223556518555,
+            "backward": 33.774593353271484,
+            "optimizer": 6.792191982269287
+          },
+          "host_enqueue_ms": {
+            "forward": 18.50522799998089,
+            "backward": 20.931818000008207,
+            "optimizer": 14.725135000020373
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        },
+        {
+          "wall_ms": 61.881061999997655,
+          "cuda_ms": {
+            "forward": 18.580480575561523,
+            "backward": 34.36441421508789,
+            "optimizer": 8.748031616210938
+          },
+          "host_enqueue_ms": {
+            "forward": 18.275372000005063,
+            "backward": 21.025790999999572,
+            "optimizer": 17.227915999995957
+          },
+          "source_bytes": 13972,
+          "packed_positions": 14228,
+          "longest_sequence": 204,
+          "shortest_sequence": 21
+        },
+        {
+          "wall_ms": 60.577459999990424,
+          "cuda_ms": {
+            "forward": 18.63270378112793,
+            "backward": 34.985984802246094,
+            "optimizer": 6.773759841918945
+          },
+          "host_enqueue_ms": {
+            "forward": 18.314153999995142,
+            "backward": 20.95606899999325,
+            "optimizer": 16.08817799998974
+          },
+          "source_bytes": 14147,
+          "packed_positions": 14403,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 63.02012099999388,
+          "cuda_ms": {
+            "forward": 19.24300765991211,
+            "backward": 36.76057434082031,
+            "optimizer": 6.811647891998291
+          },
+          "host_enqueue_ms": {
+            "forward": 18.877887000002147,
+            "backward": 21.49469299999396,
+            "optimizer": 17.26769700002251
+          },
+          "source_bytes": 14861,
+          "packed_positions": 15117,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 59.268987000024254,
+          "cuda_ms": {
+            "forward": 18.566144943237305,
+            "backward": 33.68755340576172,
+            "optimizer": 6.834176063537598
+          },
+          "host_enqueue_ms": {
+            "forward": 18.23368200001596,
+            "backward": 20.742933999997604,
+            "optimizer": 14.856918000020869
+          },
+          "source_bytes": 13733,
+          "packed_positions": 13989,
+          "longest_sequence": 174,
+          "shortest_sequence": 16
+        }
+      ]
+    },
+    {
+      "model": "shallow",
+      "batch_size": 512,
+      "parameters": 18226208,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 6,
+      "molecules": 3072,
+      "bytes_per_second": 420567.10403501726,
+      "synchronized_wall_total_ms": 404.54661900002975,
+      "packing_and_device_transfer_wall_ms": 6.0874609999928,
+      "median_step_wall_ms": 66.86159099999145,
+      "median_phase_cuda_ms": {
+        "forward": 23.38304042816162,
+        "backward": 40.992767333984375,
+        "optimizer": 1.9333119988441467
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 22.23916600001985,
+        "backward": 36.88866350000808,
+        "optimizer": 6.939611500001774
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 23.03665100004082,
+        "backward": 41.19428000001335,
+        "optimizer": 2.5964650000105394
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 23.007232666015625,
+        "backward": 41.16889572143555,
+        "optimizer": 2.562943935394287
+      },
+      "peak_allocated_bytes": 3404141056,
+      "peak_reserved_bytes": 4540334080,
+      "batch_observations": [
+        {
+          "wall_ms": 67.20761500002936,
+          "cuda_ms": {
+            "forward": 23.50387191772461,
+            "backward": 41.4310417175293,
+            "optimizer": 2.0736000537872314
+          },
+          "host_enqueue_ms": {
+            "forward": 22.490137000033883,
+            "backward": 37.247222000019065,
+            "optimizer": 6.9645620000073905
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 71.57957300000817,
+          "cuda_ms": {
+            "forward": 26.042367935180664,
+            "backward": 41.96761703491211,
+            "optimizer": 2.2169599533081055
+          },
+          "host_enqueue_ms": {
+            "forward": 25.17775299997993,
+            "backward": 37.83412600000702,
+            "optimizer": 6.914660999996158
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 67.30368700004874,
+          "cuda_ms": {
+            "forward": 24.28006362915039,
+            "backward": 40.787967681884766,
+            "optimizer": 1.9404799938201904
+          },
+          "host_enqueue_ms": {
+            "forward": 23.10661199999231,
+            "backward": 36.792620999960945,
+            "optimizer": 6.845870000006471
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 66.04463600001509,
+          "cuda_ms": {
+            "forward": 23.262208938598633,
+            "backward": 40.66099166870117,
+            "optimizer": 1.926144003868103
+          },
+          "host_enqueue_ms": {
+            "forward": 21.988195000005817,
+            "backward": 36.50118399997382,
+            "optimizer": 7.009562999996888
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 65.89554099997486,
+          "cuda_ms": {
+            "forward": 23.11782455444336,
+            "backward": 40.660160064697266,
+            "optimizer": 1.9251199960708618
+          },
+          "host_enqueue_ms": {
+            "forward": 21.884800999998788,
+            "backward": 36.55410599998277,
+            "optimizer": 6.912631000034253
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 66.51556699995353,
+          "cuda_ms": {
+            "forward": 23.251840591430664,
+            "backward": 41.197566986083984,
+            "optimizer": 1.879040002822876
+          },
+          "host_enqueue_ms": {
+            "forward": 21.95810400002074,
+            "backward": 36.98470600005521,
+            "optimizer": 7.039133999967362
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "inner8",
+      "batch_size": 512,
+      "parameters": 38139680,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 6,
+      "molecules": 3072,
+      "bytes_per_second": 148271.05474229308,
+      "synchronized_wall_total_ms": 1147.4862729999131,
+      "packing_and_device_transfer_wall_ms": 6.1953229999858195,
+      "median_step_wall_ms": 118.50997349998238,
+      "median_phase_cuda_ms": {
+        "forward": 37.03603172302246,
+        "backward": 69.41030311584473,
+        "optimizer": 5.025279998779297
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 36.210171500016486,
+        "backward": 67.36022699999467,
+        "optimizer": 7.132576499998322
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 33.81104700002879,
+        "backward": 225.80056200001764,
+        "optimizer": 6.215754000038487
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 33.77971267700195,
+        "backward": 225.76947021484375,
+        "optimizer": 6.187039852142334
+      },
+      "peak_allocated_bytes": 4747577856,
+      "peak_reserved_bytes": 5391777792,
+      "batch_observations": [
+        {
+          "wall_ms": 579.9319849999733,
+          "cuda_ms": {
+            "forward": 41.00096130371094,
+            "backward": 533.5961303710938,
+            "optimizer": 5.093376159667969
+          },
+          "host_enqueue_ms": {
+            "forward": 40.26060699999334,
+            "backward": 529.2055389999746,
+            "optimizer": 7.454874000018208
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 88.47283000000061,
+          "cuda_ms": {
+            "forward": 32.691200256347656,
+            "backward": 50.57535934448242,
+            "optimizer": 4.932608127593994
+          },
+          "host_enqueue_ms": {
+            "forward": 31.397616999981892,
+            "backward": 46.554872000001524,
+            "optimizer": 7.457924999982879
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 87.22157900001548,
+          "cuda_ms": {
+            "forward": 31.631359100341797,
+            "backward": 50.37363052368164,
+            "optimizer": 4.957183837890625
+          },
+          "host_enqueue_ms": {
+            "forward": 30.380722000018068,
+            "backward": 46.95875199996635,
+            "optimizer": 6.810278999978436
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 154.83993199995894,
+          "cuda_ms": {
+            "forward": 51.787776947021484,
+            "backward": 90.8769302368164,
+            "optimizer": 7.812096118927002
+          },
+          "host_enqueue_ms": {
+            "forward": 51.054554000018015,
+            "backward": 91.6474989999756,
+            "optimizer": 5.020503999958237
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 146.41108399996483,
+          "cuda_ms": {
+            "forward": 53.29100799560547,
+            "backward": 86.5239028930664,
+            "optimizer": 6.290431976318359
+          },
+          "host_enqueue_ms": {
+            "forward": 52.949290000015026,
+            "backward": 86.90956099997038,
+            "optimizer": 3.5971089999975447
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 90.60886299999993,
+          "cuda_ms": {
+            "forward": 33.071102142333984,
+            "backward": 52.29670333862305,
+            "optimizer": 4.951039791107178
+          },
+          "host_enqueue_ms": {
+            "forward": 32.15973600003963,
+            "backward": 47.81089300001895,
+            "optimizer": 7.580128000029163
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "deep",
+      "batch_size": 512,
+      "parameters": 45691456,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 6,
+      "molecules": 3072,
+      "bytes_per_second": 225819.70256523803,
+      "synchronized_wall_total_ms": 753.4285010000303,
+      "packing_and_device_transfer_wall_ms": 7.552577000012661,
+      "median_step_wall_ms": 121.36139399999024,
+      "median_phase_cuda_ms": {
+        "forward": 41.95071983337402,
+        "backward": 72.96358489990234,
+        "optimizer": 5.851696014404297
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 39.52484850000815,
+        "backward": 67.04207949999841,
+        "optimizer": 11.219252500012544
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 41.67762099996253,
+        "backward": 75.96024099996157,
+        "optimizer": 6.845978999990621
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 41.6459846496582,
+        "backward": 75.9326400756836,
+        "optimizer": 6.815743923187256
+      },
+      "peak_allocated_bytes": 5388914176,
+      "peak_reserved_bytes": 6025117696,
+      "batch_observations": [
+        {
+          "wall_ms": 117.97050100000206,
+          "cuda_ms": {
+            "forward": 40.62412643432617,
+            "backward": 71.2652816772461,
+            "optimizer": 5.793791770935059
+          },
+          "host_enqueue_ms": {
+            "forward": 38.42494100001659,
+            "backward": 64.92387700001245,
+            "optimizer": 11.166596999999001
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 121.1677499999837,
+          "cuda_ms": {
+            "forward": 41.90924835205078,
+            "backward": 73.09414672851562,
+            "optimizer": 5.858399868011475
+          },
+          "host_enqueue_ms": {
+            "forward": 39.477907999980744,
+            "backward": 66.73397200000863,
+            "optimizer": 11.585617000037018
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 120.40169099998366,
+          "cuda_ms": {
+            "forward": 40.41215896606445,
+            "backward": 71.82643127441406,
+            "optimizer": 7.829504013061523
+          },
+          "host_enqueue_ms": {
+            "forward": 38.147565000031136,
+            "backward": 65.59829399998307,
+            "optimizer": 13.40116199997965
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 143.38629900004207,
+          "cuda_ms": {
+            "forward": 51.08531188964844,
+            "backward": 85.60537719726562,
+            "optimizer": 6.370304107666016
+          },
+          "host_enqueue_ms": {
+            "forward": 49.19290800000908,
+            "backward": 83.2840909999959,
+            "optimizer": 8.992333000037434
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 128.94722200002207,
+          "cuda_ms": {
+            "forward": 49.99168014526367,
+            "backward": 72.83302307128906,
+            "optimizer": 5.77945613861084
+          },
+          "host_enqueue_ms": {
+            "forward": 47.70563099998526,
+            "backward": 67.35373700001901,
+            "optimizer": 10.49289999997427
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 121.55503799999678,
+          "cuda_ms": {
+            "forward": 41.992191314697266,
+            "backward": 73.4228515625,
+            "optimizer": 5.844992160797119
+          },
+          "host_enqueue_ms": {
+            "forward": 39.57178900003555,
+            "backward": 67.35018699998818,
+            "optimizer": 11.271908000026087
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "byte",
+      "batch_size": 512,
+      "parameters": 45433152,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 6,
+      "molecules": 3072,
+      "bytes_per_second": 250215.31121725647,
+      "synchronized_wall_total_ms": 679.9703789999967,
+      "packing_and_device_transfer_wall_ms": 6.784078000009686,
+      "median_step_wall_ms": 113.35761199998728,
+      "median_phase_cuda_ms": {
+        "forward": 32.79368019104004,
+        "backward": 73.00766372680664,
+        "optimizer": 7.032320022583008
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 20.080347499998652,
+        "backward": 21.617461000005278,
+        "optimizer": 66.36433349999038
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 33.29155400001582,
+        "backward": 74.39112200000864,
+        "optimizer": 8.026429000040025
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 33.25542449951172,
+        "backward": 74.3372802734375,
+        "optimizer": 7.933887958526611
+      },
+      "peak_allocated_bytes": 7908647424,
+      "peak_reserved_bytes": 10152312832,
+      "batch_observations": [
+        {
+          "wall_ms": 112.7812529999801,
+          "cuda_ms": {
+            "forward": 32.79462432861328,
+            "backward": 72.56678771972656,
+            "optimizer": 6.850560188293457
+          },
+          "host_enqueue_ms": {
+            "forward": 19.744989000002988,
+            "backward": 20.92106899999635,
+            "optimizer": 66.57900900000868
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 113.58414299996866,
+          "cuda_ms": {
+            "forward": 32.7927360534668,
+            "backward": 73.36140441894531,
+            "optimizer": 7.214079856872559
+          },
+          "host_enqueue_ms": {
+            "forward": 18.07269700003644,
+            "backward": 20.57268999999451,
+            "optimizer": 69.86753099999987
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 112.08505600001217,
+          "cuda_ms": {
+            "forward": 32.5109748840332,
+            "backward": 72.53606414794922,
+            "optimizer": 6.789120197296143
+          },
+          "host_enqueue_ms": {
+            "forward": 20.415705999994316,
+            "backward": 29.937140999948042,
+            "optimizer": 56.48853899998585
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 113.1310810000059,
+          "cuda_ms": {
+            "forward": 32.79155349731445,
+            "backward": 73.3595199584961,
+            "optimizer": 6.743040084838867
+          },
+          "host_enqueue_ms": {
+            "forward": 18.672541999990244,
+            "backward": 20.716353000011622,
+            "optimizer": 68.4938459999671
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 113.86005000002797,
+          "cuda_ms": {
+            "forward": 32.94822311401367,
+            "backward": 72.73481750488281,
+            "optimizer": 7.613440036773682
+          },
+          "host_enqueue_ms": {
+            "forward": 20.895497000026353,
+            "backward": 22.313853000014205,
+            "optimizer": 65.50163200000725
+          },
+          "source_bytes": 28119,
+          "packed_positions": 28631,
+          "longest_sequence": 207,
+          "shortest_sequence": 12
+        },
+        {
+          "wall_ms": 114.52879600000188,
+          "cuda_ms": {
+            "forward": 33.42233657836914,
+            "backward": 73.28050994873047,
+            "optimizer": 7.262207984924316
+          },
+          "host_enqueue_ms": {
+            "forward": 20.498608000025342,
+            "backward": 22.526478000031602,
+            "optimizer": 66.14965799997208
+          },
+          "source_bytes": 28594,
+          "packed_positions": 29106,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "shallow",
+      "batch_size": 1024,
+      "parameters": 18226208,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 3,
+      "molecules": 3072,
+      "bytes_per_second": 575864.8660942289,
+      "synchronized_wall_total_ms": 295.44952300000205,
+      "packing_and_device_transfer_wall_ms": 7.249688999991122,
+      "median_step_wall_ms": 98.55307899999843,
+      "median_phase_cuda_ms": {
+        "forward": 31.571008682250977,
+        "backward": 64.30105590820312,
+        "optimizer": 1.943552017211914
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 26.57541799999308,
+        "backward": 50.765345999991496,
+        "optimizer": 20.190640000009807
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 32.997017000013784,
+        "backward": 74.68841899998324,
+        "optimizer": 2.859181000019362
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 32.96255874633789,
+        "backward": 74.6455078125,
+        "optimizer": 2.8314878940582275
+      },
+      "peak_allocated_bytes": 5261407232,
+      "peak_reserved_bytes": 7746879488,
+      "batch_observations": [
+        {
+          "wall_ms": 98.55307899999843,
+          "cuda_ms": {
+            "forward": 32.07884979248047,
+            "backward": 64.30105590820312,
+            "optimizer": 1.943552017211914
+          },
+          "host_enqueue_ms": {
+            "forward": 27.138211000021784,
+            "backward": 50.765345999991496,
+            "optimizer": 20.15130899997075
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 97.97872500001858,
+          "cuda_ms": {
+            "forward": 31.551488876342773,
+            "backward": 64.2877426147461,
+            "optimizer": 1.9189759492874146
+          },
+          "host_enqueue_ms": {
+            "forward": 26.53724700002158,
+            "backward": 50.666694000028656,
+            "optimizer": 20.259761999966486
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 98.91771899998503,
+          "cuda_ms": {
+            "forward": 31.571008682250977,
+            "backward": 65.14688110351562,
+            "optimizer": 2.0008959770202637
+          },
+          "host_enqueue_ms": {
+            "forward": 26.57541799999308,
+            "backward": 51.63904900001626,
+            "optimizer": 20.190640000009807
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "inner8",
+      "batch_size": 1024,
+      "parameters": 38139680,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 3,
+      "molecules": 3072,
+      "bytes_per_second": 205131.6408574526,
+      "synchronized_wall_total_ms": 829.413733000024,
+      "packing_and_device_transfer_wall_ms": 7.495965000032356,
+      "median_step_wall_ms": 130.44256900002438,
+      "median_phase_cuda_ms": {
+        "forward": 41.93484878540039,
+        "backward": 83.14982604980469,
+        "optimizer": 5.080063819885254
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 36.987366000005295,
+        "backward": 69.5132900000317,
+        "optimizer": 20.867247000012412
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 42.636504999961744,
+        "backward": 91.30555100000493,
+        "optimizer": 5.6343489999903795
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 42.605567932128906,
+        "backward": 91.28031921386719,
+        "optimizer": 5.609471797943115
+      },
+      "peak_allocated_bytes": 6233779712,
+      "peak_reserved_bytes": 8564768768,
+      "batch_observations": [
+        {
+          "wall_ms": 123.6222730000236,
+          "cuda_ms": {
+            "forward": 41.016319274902344,
+            "backward": 77.0703353881836,
+            "optimizer": 5.258240222930908
+          },
+          "host_enqueue_ms": {
+            "forward": 36.36793100002933,
+            "backward": 63.24923700003637,
+            "optimizer": 20.942378999961875
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 575.348890999976,
+          "cuda_ms": {
+            "forward": 41.93484878540039,
+            "backward": 528.0430297851562,
+            "optimizer": 5.080063819885254
+          },
+          "host_enqueue_ms": {
+            "forward": 37.18783100003975,
+            "backward": 514.2196670000203,
+            "optimizer": 20.86674699995683
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 130.44256900002438,
+          "cuda_ms": {
+            "forward": 41.98195266723633,
+            "backward": 83.14982604980469,
+            "optimizer": 5.033984184265137
+          },
+          "host_enqueue_ms": {
+            "forward": 36.987366000005295,
+            "backward": 69.5132900000317,
+            "optimizer": 20.867247000012412
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "deep",
+      "batch_size": 1024,
+      "parameters": 45691456,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 3,
+      "molecules": 3072,
+      "bytes_per_second": 316423.98607668927,
+      "synchronized_wall_total_ms": 537.6931190000391,
+      "packing_and_device_transfer_wall_ms": 6.315725999968436,
+      "median_step_wall_ms": 180.92732300004855,
+      "median_phase_cuda_ms": {
+        "forward": 56.36198425292969,
+        "backward": 115.3996810913086,
+        "optimizer": 5.932032108306885
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 47.3342930000058,
+        "backward": 95.95184699998072,
+        "optimizer": 31.90829000004669
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 60.245700999985274,
+        "backward": 134.8388289999889,
+        "optimizer": 7.140946999982134
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 60.21235275268555,
+        "backward": 134.80653381347656,
+        "optimizer": 7.104383945465088
+      },
+      "peak_allocated_bytes": 8081043968,
+      "peak_reserved_bytes": 8902410240,
+      "batch_observations": [
+        {
+          "wall_ms": 180.92732300004855,
+          "cuda_ms": {
+            "forward": 58.791072845458984,
+            "backward": 115.3996810913086,
+            "optimizer": 6.387712001800537
+          },
+          "host_enqueue_ms": {
+            "forward": 50.22090400001389,
+            "backward": 95.95184699998072,
+            "optimizer": 31.492790000015702
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 175.05695699998114,
+          "cuda_ms": {
+            "forward": 56.36198425292969,
+            "backward": 112.41574096679688,
+            "optimizer": 5.825535774230957
+          },
+          "host_enqueue_ms": {
+            "forward": 47.29811200002132,
+            "backward": 92.26055600004202,
+            "optimizer": 31.90829000004669
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 181.70883900000945,
+          "cuda_ms": {
+            "forward": 56.34150314331055,
+            "backward": 119.14444732666016,
+            "optimizer": 5.932032108306885
+          },
+          "host_enqueue_ms": {
+            "forward": 47.3342930000058,
+            "backward": 98.8704769999913,
+            "optimizer": 32.32768099996974
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    },
+    {
+      "model": "byte",
+      "batch_size": 1024,
+      "parameters": 45433152,
+      "source_bytes": 170139,
+      "packed_positions": 173211,
+      "batches": 3,
+      "molecules": 3072,
+      "bytes_per_second": 248334.09920004956,
+      "synchronized_wall_total_ms": 685.12137700003,
+      "packing_and_device_transfer_wall_ms": 9.221738000007917,
+      "median_step_wall_ms": 228.3792720000406,
+      "median_phase_cuda_ms": {
+        "forward": 66.45356750488281,
+        "backward": 154.58816528320312,
+        "optimizer": 7.087103843688965
+      },
+      "median_phase_host_enqueue_ms": {
+        "forward": 19.26007600002322,
+        "backward": 21.18685400000686,
+        "optimizer": 182.746682999948
+      },
+      "phase_sync_wall_ms_diagnostic": {
+        "forward": 66.20195899995451,
+        "backward": 154.86065299995744,
+        "optimizer": 8.211574000029032
+      },
+      "phase_sync_cuda_ms_diagnostic": {
+        "forward": 66.14937591552734,
+        "backward": 154.82470703125,
+        "optimizer": 8.074239730834961
+      },
+      "peak_allocated_bytes": 15057915392,
+      "peak_reserved_bytes": 15835594752,
+      "batch_observations": [
+        {
+          "wall_ms": 228.3792720000406,
+          "cuda_ms": {
+            "forward": 66.45356750488281,
+            "backward": 154.58816528320312,
+            "optimizer": 7.087103843688965
+          },
+          "host_enqueue_ms": {
+            "forward": 19.241446000023643,
+            "backward": 21.18685400000686,
+            "optimizer": 182.746682999948
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 228.4199439999952,
+          "cuda_ms": {
+            "forward": 66.23641967773438,
+            "backward": 154.6577911376953,
+            "optimizer": 7.235583782196045
+          },
+          "host_enqueue_ms": {
+            "forward": 19.26007600002322,
+            "backward": 21.191374000011365,
+            "optimizer": 182.84330600005205
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        },
+        {
+          "wall_ms": 228.32216099999414,
+          "cuda_ms": {
+            "forward": 66.54259490966797,
+            "backward": 154.58099365234375,
+            "optimizer": 6.840320110321045
+          },
+          "host_enqueue_ms": {
+            "forward": 20.004975000006198,
+            "backward": 20.99819000000025,
+            "optimizer": 181.9774539999912
+          },
+          "source_bytes": 56713,
+          "packed_positions": 57737,
+          "longest_sequence": 230,
+          "shortest_sequence": 10
+        }
+      ]
+    }
+  ],
+  "status": "complete"
+}

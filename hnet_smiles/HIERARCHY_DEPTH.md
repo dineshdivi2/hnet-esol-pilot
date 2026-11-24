@@ -51,3 +51,20 @@ python -m modal run --detach hnet_smiles/modal_smoke.py --run-id chembl36-deep-p
 ```
 
 The worker verifies the analytical counts by instantiating each model on CPU, then profiles four models at batches 256, 512, and 1024 using identical shuffled prepacked ChEMBL inputs. Each case warms for two passes over its sample and measures three passes. Measurements include forward, backward, and optimizer timings and peak allocated and reserved CUDA memory. The 15-minute worker is bounded to approximately $0.52 of L40S, CPU, and RAM compute at published rates. [Modal rates](https://modal.com/pricing)
+
+| Model | Batch 256, K B/s | Batch 512, K B/s | Batch 1024, K B/s | Batch 1024 allocated / reserved GiB |
+| --- | ---: | ---: | ---: | ---: |
+| Shallow H-Net | 43.1 | 420.6 | 575.9 | 4.90 / 7.21 |
+| Inner-only T8 | 53.5 | 148.3 | 205.1 | 5.81 / 7.98 |
+| Proposed deeper H-Net | 39.5 | 225.8 | 316.4 | 7.53 / 8.29 |
+| Near-matched byte Transformer | 229.6 | 250.2 | 248.3 | 14.02 / 14.75 |
+
+All 12 cases completed on one L40S, and model instantiation confirmed all four parameter counts. At batch 1,024, the proposed H-Net processed 27.4% more bytes per second than the near-matched Transformer, with 46.3% less peak allocated VRAM. At batch 512 the Transformer was faster. The shallow H-Net was faster than both on the batch-1,024 workload, with roughly 40% of the deeper model's parameters. [Measured profile and step timings](../results/chembl36-depth-profile.json)
+
+Each depth row measures 3,072 molecule presentations over the same 1,024 sampled molecules. The batch-1,024 rows have three timed steps each. Several batch-256 H-Net steps took multiple seconds after warm-up, and the inner-only T8 row had slower outliers at all three sizes. Reported throughput keeps those steps. The cause of the stalls was not isolated. Realized compression was not logged in this short profile, so the timing comparison across layouts cannot separate routing behavior from depth. It also excludes preprocessing and device transfer from throughput and has no convergence or time-to-quality measurements.
+
+Batch 1,024 is the best measured candidate for the full proposed layout. Learning-rate and warm-up calibration should compare it with batch 512 at matched byte exposure and record optimizer updates, realized compression, and validation BPB against accelerator time. No backbone pretraining or large-batch calibration was launched in these phases.
+
+## Modal cost
+
+The workspace billing snapshots on November 25, 2026 showed $9.36 metered before the runs and $9.85 afterward, a $0.49 increase. Credits covered the metered total and billed cost was $0.00 in both snapshots. These are workspace totals at the time of the checks.
