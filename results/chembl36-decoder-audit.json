@@ -1,0 +1,290 @@
+{
+  "checkpoint": {
+    "identity": {
+      "name": "learned",
+      "baseline_layers": 2,
+      "width_scale": 3,
+      "strides": [],
+      "seed": 17,
+      "manifest_sha256": "2fe0d30fbc7676b39683355c771c781fb58cef8eee603aaad51281fdcc584a7b",
+      "gpu": "NVIDIA L40S",
+      "parameters": 18226208
+    },
+    "epoch": 16
+  },
+  "chembl_manifest_sha256": "2fe0d30fbc7676b39683355c771c781fb58cef8eee603aaad51281fdcc584a7b",
+  "seed": 17,
+  "sample_split": "chembl_validation",
+  "ablation_molecules": 256,
+  "interpretation": {
+    "stage_1_zero": "zeros the outer dechunk contribution and removes both stages' path to final bytes",
+    "stage_2_zero": "zeros the inner dechunk contribution while preserving the first stage residual path",
+    "scope": "frozen checkpoint sensitivity, not a retrained architecture comparison"
+  },
+  "forward_paths": {
+    "native_singleton": {
+      "status": "complete",
+      "molecules": 48,
+      "candidate": {
+        "byte_positions": 2811,
+        "bits_per_byte": 0.7807791455784283,
+        "byte_accuracy": 0.8093205265030239,
+        "by_target_category": {
+          "atom": {
+            "positions": 1770,
+            "bits_per_position": 0.8302480600783352,
+            "accuracy": 0.8016949152542373
+          },
+          "bond": {
+            "positions": 133,
+            "bits_per_position": 1.0006504934001115,
+            "accuracy": 0.7518796992481203
+          },
+          "branch": {
+            "positions": 552,
+            "bits_per_position": 0.7124762776797688,
+            "accuracy": 0.8134057971014492
+          },
+          "eos": {
+            "positions": 48,
+            "bits_per_position": 0.09940118677661015,
+            "accuracy": 0.9791666666666666
+          },
+          "ring": {
+            "positions": 356,
+            "bits_per_position": 0.558589019609162,
+            "accuracy": 0.8623595505617978
+          }
+        }
+      },
+      "reference": {
+        "byte_positions": 2811,
+        "bits_per_byte": 0.7807540871688495,
+        "byte_accuracy": 0.8089647812166488,
+        "by_target_category": {
+          "atom": {
+            "positions": 1770,
+            "bits_per_position": 0.8301055157943151,
+            "accuracy": 0.8011299435028248
+          },
+          "bond": {
+            "positions": 133,
+            "bits_per_position": 1.0005998859740344,
+            "accuracy": 0.7518796992481203
+          },
+          "branch": {
+            "positions": 552,
+            "bits_per_position": 0.7128244912364755,
+            "accuracy": 0.8134057971014492
+          },
+          "eos": {
+            "positions": 48,
+            "bits_per_position": 0.10018636094081039,
+            "accuracy": 0.9791666666666666
+          },
+          "ring": {
+            "positions": 356,
+            "bits_per_position": 0.5585788541534181,
+            "accuracy": 0.8623595505617978
+          }
+        }
+      },
+      "delta_bpb": 2.5058409578782026e-05,
+      "argmax_agreement": 0.9996442547136251,
+      "absolute_logit_delta_mean": 0.01365776639431715,
+      "absolute_logit_delta_max": 0.125,
+      "absolute_byte_nll_delta_p95": 0.018295470625162125
+    },
+    "native_right_padded": {
+      "status": "complete",
+      "molecules": 48,
+      "candidate": {
+        "byte_positions": 2811,
+        "bits_per_byte": 0.7806370159702339,
+        "byte_accuracy": 0.8089647812166488,
+        "by_target_category": {
+          "atom": {
+            "positions": 1770,
+            "bits_per_position": 0.8300938797931294,
+            "accuracy": 0.8011299435028248
+          },
+          "bond": {
+            "positions": 133,
+            "bits_per_position": 1.0003517517331437,
+            "accuracy": 0.7518796992481203
+          },
+          "branch": {
+            "positions": 552,
+            "bits_per_position": 0.7125691751773626,
+            "accuracy": 0.8134057971014492
+          },
+          "eos": {
+            "positions": 48,
+            "bits_per_position": 0.1000867885186389,
+            "accuracy": 0.9791666666666666
+          },
+          "ring": {
+            "positions": 356,
+            "bits_per_position": 0.5582008903934724,
+            "accuracy": 0.8623595505617978
+          }
+        }
+      },
+      "reference": {
+        "byte_positions": 2811,
+        "bits_per_byte": 0.7807540871688495,
+        "byte_accuracy": 0.8089647812166488,
+        "by_target_category": {
+          "atom": {
+            "positions": 1770,
+            "bits_per_position": 0.8301055157943151,
+            "accuracy": 0.8011299435028248
+          },
+          "bond": {
+            "positions": 133,
+            "bits_per_position": 1.0005998859740344,
+            "accuracy": 0.7518796992481203
+          },
+          "branch": {
+            "positions": 552,
+            "bits_per_position": 0.7128244912364755,
+            "accuracy": 0.8134057971014492
+          },
+          "eos": {
+            "positions": 48,
+            "bits_per_position": 0.10018636094081039,
+            "accuracy": 0.9791666666666666
+          },
+          "ring": {
+            "positions": 356,
+            "bits_per_position": 0.5585788541534181,
+            "accuracy": 0.8623595505617978
+          }
+        }
+      },
+      "delta_bpb": -0.00011707119861559256,
+      "argmax_agreement": 1.0,
+      "absolute_logit_delta_mean": 0.009439208544790745,
+      "absolute_logit_delta_max": 0.125,
+      "absolute_byte_nll_delta_p95": 0.01058996096253395
+    }
+  },
+  "ablations": {
+    "intact": {
+      "byte_positions": 14542,
+      "bits_per_byte": 0.8689375445300579,
+      "byte_accuracy": 0.7888873607481777,
+      "by_target_category": {
+        "atom": {
+          "positions": 9206,
+          "bits_per_position": 0.9261871913746061,
+          "accuracy": 0.7741690202042146
+        },
+        "bond": {
+          "positions": 622,
+          "bits_per_position": 1.1983307426870602,
+          "accuracy": 0.7266881028938906
+        },
+        "branch": {
+          "positions": 2742,
+          "bits_per_position": 0.7317195540692673,
+          "accuracy": 0.8223924142961342
+        },
+        "eos": {
+          "positions": 256,
+          "bits_per_position": 0.19921814330269397,
+          "accuracy": 0.9609375
+        },
+        "ring": {
+          "positions": 1972,
+          "bits_per_position": 0.6885769521055755,
+          "accuracy": 0.8306288032454361
+        }
+      },
+      "causal_check": {
+        "suffix_prefix_max_absolute": 0.0,
+        "packed_neighbor_max_absolute": 0.0,
+        "suffix_prefix_within_tolerance": true,
+        "packed_neighbor_within_tolerance": true
+      }
+    },
+    "stage_1_zero": {
+      "byte_positions": 14542,
+      "bits_per_byte": 1.9819419173594084,
+      "byte_accuracy": 0.6184156237106313,
+      "by_target_category": {
+        "atom": {
+          "positions": 9206,
+          "bits_per_position": 1.5382995595941371,
+          "accuracy": 0.6791223115359548
+        },
+        "bond": {
+          "positions": 622,
+          "bits_per_position": 1.5308451170499848,
+          "accuracy": 0.6784565916398714
+        },
+        "branch": {
+          "positions": 2742,
+          "bits_per_position": 1.3984793315393893,
+          "accuracy": 0.6703136396790663
+        },
+        "eos": {
+          "positions": 256,
+          "bits_per_position": 5.5061886733358385,
+          "accuracy": 0.078125
+        },
+        "ring": {
+          "positions": 1972,
+          "bits_per_position": 5.006591088605878,
+          "accuracy": 0.24391480730223122
+        }
+      },
+      "causal_check": {
+        "suffix_prefix_max_absolute": 0.0,
+        "packed_neighbor_max_absolute": 0.0,
+        "suffix_prefix_within_tolerance": true,
+        "packed_neighbor_within_tolerance": true
+      },
+      "delta_bpb_vs_intact": 1.1130043728293506
+    },
+    "stage_2_zero": {
+      "byte_positions": 14542,
+      "bits_per_byte": 0.9494435952515617,
+      "byte_accuracy": 0.7713519460871957,
+      "by_target_category": {
+        "atom": {
+          "positions": 9206,
+          "bits_per_position": 0.9813369075928605,
+          "accuracy": 0.7621116663045839
+        },
+        "bond": {
+          "positions": 622,
+          "bits_per_position": 1.254554394350761,
+          "accuracy": 0.7234726688102894
+        },
+        "branch": {
+          "positions": 2742,
+          "bits_per_position": 0.7393946812502507,
+          "accuracy": 0.812545587162655
+        },
+        "eos": {
+          "positions": 256,
+          "bits_per_position": 0.3222619439645141,
+          "accuracy": 0.9375
+        },
+        "ring": {
+          "positions": 1972,
+          "bits_per_position": 0.9963834389320368,
+          "accuracy": 0.7723123732251521
+        }
+      },
+      "causal_check": {
+        "suffix_prefix_max_absolute": 0.0,
+        "packed_neighbor_max_absolute": 0.0,
+        "suffix_prefix_within_tolerance": true,
+        "packed_neighbor_within_tolerance": true
+      },
+      "delta_bpb_vs_intact": 0.08050605072150385
+    }
+  }
+}

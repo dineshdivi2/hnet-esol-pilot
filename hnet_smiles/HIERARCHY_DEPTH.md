@@ -12,6 +12,29 @@ Six frozen readouts compare the final byte with pooled encoder, decoder, compres
 python -m modal run --detach hnet_smiles/modal_smoke.py --run-id chembl36-hierarchy-audit-01 --hierarchy-audit
 ```
 
+On the pass-16 learned checkpoint, native singleton and right-padded next-byte predictions agreed with packed execution on 99.96% and 100% of 2,811 valid bytes, respectively. Both absolute BPB differences were below 0.00012. The sampled suffix and packed-neighbor perturbation checks had zero logit differences. The original decoder was preserved. [Decoder audit](../results/chembl36-decoder-audit.json)
+
+| Decoder intervention | Validation BPB | Ring-notation bits per byte |
+| --- | ---: | ---: |
+| Intact | 0.869 | 0.689 |
+| Inner dechunk contribution zeroed | 0.949 | 0.996 |
+| Outer dechunk contribution zeroed | 1.982 | 5.007 |
+
+The inner ablation shows that the pretrained decoder uses the deepest compressed level, especially for ring notation. The outer ablation removes the joint hierarchy signal and cannot isolate the first level's independent contribution. These are frozen-checkpoint interventions on a validation sample of 256 molecules. [Full per-byte breakdown](../results/chembl36-decoder-audit.json)
+
+| Frozen readout | BBBP AUROC | FDA approval AUROC | Clinical toxicity AUROC | Alternate-SMILES top-1 retrieval |
+| --- | ---: | ---: | ---: | ---: |
+| Final byte | 0.815 | 0.763 | 0.724 | 2.7% |
+| Mean decoder | 0.808 | 0.896 | 0.799 | 16.0% |
+| Mean byte encoder | 0.855 | 0.879 | 0.806 | 60.5% |
+| Mean stage 1 | 0.867 | 0.760 | 0.688 | 10.9% |
+| Mean stage 2 | 0.772 | 0.696 | 0.598 | 5.9% |
+| Multiscale mean | 0.880 | 0.884 | 0.784 | 25.8% |
+
+The multiscale probe gave the best BBBP AUROC. Mean byte-encoder states gave the strongest alternate-SMILES retrieval across 256 matched pairs. They also gave the best aromatic-ring and carbonyl probe AUROCs at 0.999 and 0.968, while the mean decoder scored 0.999 on the multiple-ring probe. The stage-2 mean scored 0.890, 0.736, and 0.983 on those three structural tasks, respectively. These labels can correlate with visible SMILES syntax, so probe accuracy measures label recoverability from the states. It does not establish graph invariance or explain how the model stores connectivity.
+
+The zero-shot LM-head test scored 0.515–0.533 AUROC. Native-row initialization underperformed random initialization in all three matched linear-head comparisons. The frozen probes use one checkpoint, one seed, and one scaffold split per dataset. BBBP has 226 test molecules and each ClinTox label has only 7 or 9 minority examples among 174 test molecules. The highest score in this table can vary with the probe seed and split. [Frozen readouts and LM-head report](../results/chembl36-hierarchical-probe.json)
+
 ## Depth and batch profiling
 
 | Model | Layout | CPU parameter budget |
