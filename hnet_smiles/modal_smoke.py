@@ -19,8 +19,8 @@ RUNS = PurePosixPath("/runs")
 REVISION = "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2"
 FLASH_WHEEL = (
     "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.0.post2/"
-    "flash_attn-2.8.0.post2+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl"
-    "#sha256=e7e8fd0d50112e3302a96fcd5b5ae4606bd38c20a1149fc666fed5c87ba5a9c7"
+    "flash_attn-2.8.0.post2+cu12torch2.6cxx11abiTRUE-cp311-cp311-linux_x86_64.whl"
+    "#sha256=a2566ec0cc6cf2330252030f8bf41f87fea11503a211e1f76b552c038d38af77"
 )
 VOLUME_NAME = "original-hnet-smiles-smoke"
 
@@ -29,12 +29,13 @@ def install_cuda_toolchain():
     """Install the binary dependencies and validate the wheel ABI on CPU."""
     pip = [sys.executable, "-m", "pip", "install", "--no-cache-dir"]
     steps = [
-        [*pip, "torch==2.6.0", "--index-url", "https://download.pytorch.org/whl/cu124"],
+        [*pip, "torch==2.6.0", "--index-url", "https://download.pytorch.org/whl/cu126"],
         [*pip, "triton==3.2.0", "setuptools==75.8.2", "wheel", "packaging", "ninja",
-         "rdkit==2026.9.2", "selfies==2.2.0", "transformers==4.53.2"],
-        [sys.executable, "-c", "import torch; assert torch.version.cuda == '12.4'; "
-         "assert not torch.compiled_with_cxx11_abi()"],
+         "rdkit==2026.9.2", "selfies==2.2.0", "transformers==4.53.2", "einops"],
+        [sys.executable, "-c", "import torch; assert torch.version.cuda == '12.6'; "
+         "assert torch.compiled_with_cxx11_abi()"],
         [*pip, "--no-deps", FLASH_WHEEL],
+        [sys.executable, "-c", "import flash_attn; assert flash_attn.__version__ == '2.8.0.post2'"],
     ]
     for command in steps:
         subprocess.run(command, check=True)
@@ -76,7 +77,7 @@ def build_cuda_dependencies():
 
 
 image = (
-    modal.Image.from_registry("nvidia/cuda:12.4.1-devel-ubuntu22.04", add_python="3.11")
+    modal.Image.from_registry("nvidia/cuda:12.6.3-devel-ubuntu22.04", add_python="3.11")
     .apt_install("git", "build-essential")
     .env({"CUDA_HOME": "/usr/local/cuda"})
     .run_function(install_cuda_toolchain, cpu=(2, 2), memory=(8192, 8192), timeout=600)
