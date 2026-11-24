@@ -7,7 +7,7 @@ This experiment uses the released 2025 H-Net at `3673fe1217ebeb0d1438c7c71d58d32
 ## Experimental differences
 
 - The source is raw UTF-8 from canonical isomeric SMILES, with a dedicated beginning and end token. RDKit canonicalizes and assigns scaffold groups before splitting. It supplies no chunk labels or model features. Duplicate canonical structures across ESOL, FreeSolv, and Lipophilicity are grouped before splitting. Acyclic stereoisomers stay together. Similar acyclic compounds can still occur in different splits.
-- Model width is 128 in the outer stages and 192 in the innermost Transformer. Block counts are reduced. The graph and property benchmarks retain their independent inputs and objectives.
+- Model width is 128 in the outer stages and 192 in the innermost Transformer. Block counts are reduced. The Mamba expansion is 4 to keep the packed convolution's projection stride divisible by eight at width 128. The graph and property benchmarks retain their independent inputs and objectives.
 - One-stage targets are 2×, 3×, and 4×. Two-stage targets are 2× then 3× and 3× then 2×. These are loss targets. Record per-stage realized compression and the distribution of bytes and chunks per molecule. Compare the one- and two-stage variants against upstream isotropic byte Transformers at nearest parameter counts and report differences in parameters and elapsed GPU time.
 - Optimize next-byte loss including end tokens, plus the original auxiliary ratio loss. Validation bits per byte are normalized by actual SMILES bytes and exclude end tokens. Choose the checkpoint on validation. Test scoring requires an explicit flag. Boundary overlays show cut locations without assigning them chemical meaning. Sampled SMILES validity and full molecular reconstruction quality are outside this initial run.
 
@@ -25,8 +25,12 @@ The standard FlashAttention-2 CUDA package pinned upstream requires Ampere, Ada,
 | Validation | 556 | 26,069 |
 | Test | 557 | 22,753 |
 
-The manifest was generated from all three existing public CSVs. Checks passed for canonical identity uniqueness, scaffold separation, packed next-byte targets and nested boundary offsets. The original router and downsampler ran in isolation on CPU, and a backward pass through the ratio loss reached the original router parameters. The full CUDA model, end-to-end causal and packing checks, and stage-ratio outcomes are pending compatible hardware. The training corpus is small enough for a fidelity check and a bounded comparison. It gives limited evidence about generalizing to larger molecular corpora or transferring to MAMMAL.
+The manifest was generated from all three existing public CSVs. Checks passed for canonical identity uniqueness, scaffold separation, packed next-byte targets and nested boundary offsets. The original router and downsampler ran in isolation on CPU, and a backward pass through the ratio loss reached the original router parameters. The training corpus is small enough for a fidelity check and a bounded comparison. It gives limited evidence about generalizing to larger molecular corpora or transferring to MAMMAL.
+
+## Modal status
+
+The original CUDA model passed end-to-end causal prefix, packed record isolation, language-model router gradients, and checkpoint resumption on an NVIDIA L40S. The one-stage smoke used a 2× target but realized 34.66× compression after two epochs. Calibrate the realized budget before running the matched baseline comparison. Two-stage CUDA training and a faithful baseline comparison remain pending. [Run and interpretation](MODAL_SMOKE.md#observed-run)
 
 ## Colab status
 
-The [uploaded notebook](https://colab.research.google.com/drive/1UP3uI7uya5o2ZeK8qx2HbTDOVjFX-3jo?authuser=1) opened successfully. The runtime picker offered a T4 and disabled L4 and A100. The attempt to run preprocessing on Colab stayed at runtime allocation, so the corpus checks above come from local execution. The CUDA smoke and sweep remain pending.
+The [uploaded notebook](https://colab.research.google.com/drive/1UP3uI7uya5o2ZeK8qx2HbTDOVjFX-3jo?authuser=1) opened successfully. The runtime picker offered a T4 and disabled L4 and A100. The attempt to run preprocessing on Colab stayed at runtime allocation. Manifest generation passed locally and in the Modal image build.

@@ -27,9 +27,11 @@ def config_for(depth, baseline_layers=2):
 
     layouts = ([f"T{baseline_layers}"], ["m1", ["T2"], "m1"],
                ["m1", ["T1m1", ["T2"], "m1T1"], "m1"])
+    # At width 128, expansion 4 gives Mamba eight heads and a projection
+    # stride divisible by eight, required by causal-conv1d for packed seq_idx.
     return HNetConfig(arch_layout=layouts[depth], d_model=[128] * depth + [192],
                       d_intermediate=([0] + [256])[:depth] + [384], vocab_size=VOCAB,
-                      ssm_cfg=SSMConfig(), attn_cfg=AttnConfig(
+                      ssm_cfg=SSMConfig(expand=4), attn_cfg=AttnConfig(
                           num_heads=[4] * (depth + 1), rotary_emb_dim=[32] * (depth + 1),
                           window_size=[1023] * depth + [-1]))
 

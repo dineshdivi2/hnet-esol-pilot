@@ -6,7 +6,7 @@ Colab browser access was denied by the saved site permission. When access is res
 
 ## Original H-Net SMILES replication
 
-Colab access is restored and the original-H-Net notebook is uploaded. The current Colab account exposes a T4 with the L4 and A100 disabled. The data pipeline, upstream CPU router/downsampler checks, and notebook validation passed. Resume the GPU experiment when an Ampere-or-newer runtime is available. Start with the one-stage smoke and resume check before running the configured ratios. [Fidelity notes and notebook](hnet_smiles/REPLICATION_NOTES.md)
+Colab access is restored and the original-H-Net notebook is uploaded. The current Colab account exposes a T4 with the L4 and A100 disabled. The data pipeline, upstream CPU router/downsampler checks, and notebook validation passed. The original H-Net also passed a two-epoch one-stage smoke test on Modal's NVIDIA L40S, including checkpoint resumption, causal prefix, packed isolation, and router gradients. [Fidelity notes and notebook](hnet_smiles/REPLICATION_NOTES.md) · [Measured GPU results](results/original-hnet-modal-ada-smoke.json)
 
 ## TPU SMILES chunking experiment
 
@@ -22,4 +22,4 @@ The [bond-level audit](hnet_smiles/BOND_AUDIT.md) evaluated all 556 validation m
 
 The [independent serialization pilot](hnet_smiles/SERIALIZATION_PILOT.md) finished all 18 CPU runs. Augmentation improved alternate-SMILES BPB across policies. Learned and fixed routing were nearly tied, and the uncompressed Transformer achieved the lowest final BPB. Both compressed variants had higher CPU throughput and lower compiled memory estimates. Colab denied a free TPU allocation; accelerator efficiency and faithful original-H-Net replication remain open.
 
-The [Modal L4 smoke launcher](hnet_smiles/MODAL_SMOKE.md) is ready for a single bounded original-H-Net run. The SDK and simulated two-process checkpoint path passed locally. The workspace requires a payment method for GPU access and the local CLI is unauthenticated. The remote CUDA build and GPU smoke remain pending.
+The [Modal smoke report](hnet_smiles/MODAL_SMOKE.md#observed-run) records the CUDA configuration, launch fixes, and validation curves. The 2× routing target realized 34.66× on the tiny smoke run. Calibrate the position budget before comparing original-H-Net variants. The trained states are in the Modal Volume and the ignored local artifact directory.

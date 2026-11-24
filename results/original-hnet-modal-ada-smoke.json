@@ -1,0 +1,413 @@
+{
+  "run_id": "l4-smoke-02",
+  "revision": "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2",
+  "epochs_completed": 2,
+  "training": {
+    "identity": {
+      "upstream": "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2",
+      "variant": "one_2",
+      "ratios": [
+        2
+      ],
+      "config": {
+        "arch_layout": [
+          "m1",
+          [
+            "T2"
+          ],
+          "m1"
+        ],
+        "d_model": [
+          128,
+          192
+        ],
+        "d_intermediate": [
+          0,
+          384
+        ],
+        "vocab_size": 258,
+        "ssm_cfg": {
+          "d_conv": 4,
+          "expand": 4,
+          "d_state": 128,
+          "chunk_size": 256
+        },
+        "attn_cfg": {
+          "num_heads": [
+            4,
+            4
+          ],
+          "rotary_emb_dim": [
+            32,
+            32
+          ],
+          "window_size": [
+            1023,
+            -1
+          ]
+        },
+        "tie_embeddings": false
+      },
+      "seed": 17,
+      "batch_size": 8,
+      "learning_rate": 0.0003,
+      "corpus_sha256": "15c4f58b4ccec2678110997e58d0e3a01375eabbd306b0728d12e2e7e1e306bd",
+      "torch": "2.6.0+cu126",
+      "gpu": "NVIDIA L40S"
+    },
+    "parameters": 1323696,
+    "history": [
+      {
+        "epoch": 1,
+        "seconds": 10.017688114999999,
+        "bytes": 1978,
+        "bytes_per_second": 197.45074684829117,
+        "peak_gpu_bytes": 52173824,
+        "validation_bpb": 6.474623008027475
+      },
+      {
+        "epoch": 2,
+        "seconds": 6.542879464999999,
+        "bytes": 1978,
+        "bytes_per_second": 302.31337908347064,
+        "peak_gpu_bytes": 50291712,
+        "validation_bpb": 5.6386280952248775
+      }
+    ],
+    "best_epoch": 2,
+    "resumed_from_epoch": 1,
+    "smoke": {
+      "router_gradient_l1": 2.2165766954421997,
+      "causal_prefix": true,
+      "packed_record_isolation": true
+    },
+    "validation": {
+      "bits_per_byte": 5.6386280952248775,
+      "byte_cross_entropy": 3.9083991664312183,
+      "bytes_scored": 2378,
+      "stages": [
+        {
+          "input_positions": 2426,
+          "output_positions": 70,
+          "span_histogram": {
+            "57": 2,
+            "10": 1,
+            "52": 2,
+            "61": 1,
+            "64": 2,
+            "1": 8,
+            "59": 1,
+            "48": 2,
+            "21": 2,
+            "27": 1,
+            "32": 1,
+            "31": 1,
+            "37": 3,
+            "5": 2,
+            "9": 2,
+            "15": 1,
+            "39": 1,
+            "20": 1,
+            "42": 1,
+            "35": 3,
+            "44": 2,
+            "25": 2,
+            "56": 1,
+            "53": 1,
+            "51": 2,
+            "55": 1,
+            "46": 1,
+            "11": 2,
+            "49": 1,
+            "60": 1,
+            "58": 1,
+            "14": 1,
+            "116": 1,
+            "22": 2,
+            "45": 2,
+            "33": 3,
+            "81": 1,
+            "30": 1,
+            "62": 1,
+            "43": 2,
+            "13": 1,
+            "24": 1,
+            "8": 1
+          },
+          "chunks_per_molecule": {
+            "2": 9,
+            "1": 34,
+            "4": 3,
+            "3": 2
+          },
+          "effective_compression": 34.65714285714286,
+          "source_bytes_per_chunk": 33.97142857142857
+        }
+      ],
+      "examples": [
+        {
+          "smiles": "Cc1cc2c(F)c(Oc3ncnn4cc(OC[C@@H](C)OC(=O)[C@H](C)N)c(C)c34)ccc2[nH]1",
+          "stages": [
+            {
+              "byte_boundaries": [
+                57
+              ],
+              "chunks": "Cc1cc2c(F)c(Oc3ncnn4cc(OC[C@@H](C)OC(=O)[C@H](C)N)c(C)c34 | )ccc2[nH]1"
+            }
+          ]
+        },
+        {
+          "smiles": "CCC(CC)NC(=O)c1nnn(-c2ccccc2)c1NS(=O)(=O)c1ccc(C)cc1",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "CCC(CC)NC(=O)c1nnn(-c2ccccc2)c1NS(=O)(=O)c1ccc(C)cc1"
+            }
+          ]
+        },
+        {
+          "smiles": "CC(C)C(NC(=O)Cn1c(-c2ccccc2)cc2c(O)nc(O)nc2c1=O)C(=O)C(F)(F)F",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "CC(C)C(NC(=O)Cn1c(-c2ccccc2)cc2c(O)nc(O)nc2c1=O)C(=O)C(F)(F)F"
+            }
+          ]
+        },
+        {
+          "smiles": "Cn1cncc1-c1c2c(=O)n(CC3CC3)c(=O)n(CC3CC3)c2nn1Cc1ccnc2ccc(Cl)cc12",
+          "stages": [
+            {
+              "byte_boundaries": [
+                64
+              ],
+              "chunks": "Cn1cncc1-c1c2c(=O)n(CC3CC3)c(=O)n(CC3CC3)c2nn1Cc1ccnc2ccc(Cl)cc1 | 2"
+            }
+          ]
+        },
+        {
+          "smiles": "COc1ccccc1CNCCc1cccc(CCNC[C@H](O)c2ccc(O)c3[nH]c(=O)sc23)c1",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "COc1ccccc1CNCCc1cccc(CCNC[C@H](O)c2ccc(O)c3[nH]c(=O)sc23)c1"
+            }
+          ]
+        },
+        {
+          "smiles": "CS(=O)(=O)Cc1cc(N2CCOCC2)nc(-c2cccc3cc[nH]c23)n1",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "CS(=O)(=O)Cc1cc(N2CCOCC2)nc(-c2cccc3cc[nH]c23)n1"
+            }
+          ]
+        },
+        {
+          "smiles": "COc1ccccc1N1CCN(Cc2c(Br)c(=O)n(-c3ccccc3)n2C)CC1",
+          "stages": [
+            {
+              "byte_boundaries": [
+                21
+              ],
+              "chunks": "COc1ccccc1N1CCN(Cc2c( | Br)c(=O)n(-c3ccccc3)n2C)CC1"
+            }
+          ]
+        },
+        {
+          "smiles": "Cc1ccc(-n2[nH]c(=O)c3cccnc32)cc1",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "Cc1ccc(-n2[nH]c(=O)c3cccnc32)cc1"
+            }
+          ]
+        },
+        {
+          "smiles": "Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1"
+            }
+          ]
+        },
+        {
+          "smiles": "COc1ncc2ncc(=O)n(CCN3CCC(NCc4cc5c(cn4)OCCO5)CC3)c2n1",
+          "stages": [
+            {
+              "byte_boundaries": [
+                37,
+                42,
+                43
+              ],
+              "chunks": "COc1ncc2ncc(=O)n(CCN3CCC(NCc4cc5c(cn4 | )OCCO | 5 | )CC3)c2n1"
+            }
+          ]
+        },
+        {
+          "smiles": "COc1ccc(COc2nc(Br)cnc2NS(=O)(=O)c2ccc(C)cc2)cc1OCCN(C)C",
+          "stages": [
+            {
+              "byte_boundaries": [
+                15,
+                16
+              ],
+              "chunks": "COc1ccc(COc2nc( | B | r)cnc2NS(=O)(=O)c2ccc(C)cc2)cc1OCCN(C)C"
+            }
+          ]
+        },
+        {
+          "smiles": "CC1CC(=O)Nc2ccccc2N1",
+          "stages": [
+            {
+              "byte_boundaries": [],
+              "chunks": "CC1CC(=O)Nc2ccccc2N1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "epoch_checks": [
+    {
+      "epoch": 1,
+      "resumed_from_epoch": 0,
+      "smoke": {
+        "router_gradient_l1": 4.772747993469238,
+        "causal_prefix": true,
+        "packed_record_isolation": true
+      },
+      "validation_stages": [
+        {
+          "input_positions": 2426,
+          "output_positions": 183,
+          "span_histogram": {
+            "15": 6,
+            "5": 14,
+            "20": 3,
+            "16": 5,
+            "1": 24,
+            "2": 17,
+            "3": 3,
+            "31": 6,
+            "21": 7,
+            "46": 1,
+            "14": 6,
+            "13": 4,
+            "4": 10,
+            "9": 6,
+            "11": 2,
+            "6": 12,
+            "7": 6,
+            "10": 6,
+            "8": 3,
+            "23": 4,
+            "33": 2,
+            "18": 2,
+            "41": 1,
+            "25": 3,
+            "48": 1,
+            "56": 1,
+            "12": 4,
+            "28": 2,
+            "26": 2,
+            "39": 1,
+            "27": 3,
+            "60": 1,
+            "35": 2,
+            "22": 2,
+            "17": 5,
+            "43": 2,
+            "24": 1,
+            "44": 1,
+            "34": 1,
+            "45": 1
+          },
+          "chunks_per_molecule": {
+            "8": 3,
+            "2": 12,
+            "4": 10,
+            "6": 3,
+            "5": 5,
+            "3": 7,
+            "1": 5,
+            "7": 1,
+            "10": 1,
+            "9": 1
+          },
+          "effective_compression": 13.256830601092895,
+          "source_bytes_per_chunk": 12.994535519125684
+        }
+      ]
+    },
+    {
+      "epoch": 2,
+      "resumed_from_epoch": 1,
+      "smoke": {
+        "router_gradient_l1": 2.2165766954421997,
+        "causal_prefix": true,
+        "packed_record_isolation": true
+      },
+      "validation_stages": [
+        {
+          "input_positions": 2426,
+          "output_positions": 70,
+          "span_histogram": {
+            "57": 2,
+            "10": 1,
+            "52": 2,
+            "61": 1,
+            "64": 2,
+            "1": 8,
+            "59": 1,
+            "48": 2,
+            "21": 2,
+            "27": 1,
+            "32": 1,
+            "31": 1,
+            "37": 3,
+            "5": 2,
+            "9": 2,
+            "15": 1,
+            "39": 1,
+            "20": 1,
+            "42": 1,
+            "35": 3,
+            "44": 2,
+            "25": 2,
+            "56": 1,
+            "53": 1,
+            "51": 2,
+            "55": 1,
+            "46": 1,
+            "11": 2,
+            "49": 1,
+            "60": 1,
+            "58": 1,
+            "14": 1,
+            "116": 1,
+            "22": 2,
+            "45": 2,
+            "33": 3,
+            "81": 1,
+            "30": 1,
+            "62": 1,
+            "43": 2,
+            "13": 1,
+            "24": 1,
+            "8": 1
+          },
+          "chunks_per_molecule": {
+            "2": 9,
+            "1": 34,
+            "4": 3,
+            "3": 2
+          },
+          "effective_compression": 34.65714285714286,
+          "source_bytes_per_chunk": 33.97142857142857
+        }
+      ]
+    }
+  ]
+}

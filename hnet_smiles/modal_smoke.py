@@ -1,4 +1,4 @@
-"""Run one bounded, pinned original H-Net smoke test on a Modal L4."""
+"""Run one bounded, pinned original H-Net smoke test on a Modal Ada GPU."""
 
 import json
 import math
@@ -145,7 +145,7 @@ def run_smoke(directory, persist):
     return report
 
 
-@app.function(image=image, gpu="L4", cpu=(1, 1), memory=(8192, 8192),
+@app.function(image=image, gpu=["L4", "L40S"], cpu=(1, 1), memory=(8192, 8192),
               timeout=900, startup_timeout=90, retries=0, max_containers=1,
               scaledown_window=2, volumes={str(RUNS): volume})
 def smoke(run_id: str):
