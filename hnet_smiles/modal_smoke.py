@@ -32,6 +32,7 @@ REPLAY_BYTE_TIMEOUT = 2700
 TRANSFER_TIMEOUT = 1800
 PROFILE_TIMEOUT = 900
 CALIBRATION_TIMEOUT = 1500
+DEEP_COMPARISON_TIMEOUT = 2100
 
 
 def install_cuda_toolchain():
@@ -131,6 +132,9 @@ for module in ("downstream.py", "hierarchical_probe.py", "batch_calibration.py")
     calibration_image = calibration_image.add_local_file(
         ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
     )
+comparison_image = calibration_image.add_local_file(
+    ROOT / "hnet_smiles/deep_comparison.py", str(REMOTE / "hnet_smiles/deep_comparison.py"), copy=True
+)
 
 
 def valid_run_id(run_id):
@@ -221,10 +225,16 @@ def comparison_controls(run_id: str):
 @app.local_entrypoint()
 def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
          chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
-         depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False):
+         depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False,
+         deep_comparison: bool = False):
     if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
-            depth_profile, hierarchy_audit, calibrate_batches)) > 1:
+            depth_profile, hierarchy_audit, calibrate_batches, deep_comparison)) > 1:
         raise ValueError("Select one training mode.")
+    if deep_comparison:
+        inputs = [(valid_run_id(run_id), name) for name in ("learned", "fixed", "byte")]
+        for (_, name), result in zip(inputs, compare_deep.starmap(inputs, return_exceptions=True), strict=True):
+            print(json.dumps({name: result if isinstance(result, dict) else str(result)}, indent=2))
+        return
     if calibrate_batches:
         inputs = [(valid_run_id(run_id), name) for name in ("a", "b", "c", "d")]
         for (_, name), result in zip(inputs, calibrate_deep.starmap(inputs, return_exceptions=True), strict=True):
@@ -394,3 +404,19 @@ def calibrate_deep(run_id: str, name: str):
     directory.mkdir(exist_ok=False)
     volume.commit()
     return calibrate(name, root / "chembl36-nested-v1" / "manifest.json", directory, deadline, volume.commit)
+
+
+@app.function(image=comparison_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=DEEP_COMPARISON_TIMEOUT, startup_timeout=90, retries=0, max_containers=3,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def compare_deep(run_id: str, name: str):
+    from hnet_smiles.deep_comparison import compare
+
+    deadline = time.monotonic() + DEEP_COMPARISON_TIMEOUT - 90
+    root = Path(RUNS)
+    calibration = root / "chembl36-batch-calibration-01-a"
+    directory = root / f"{valid_run_id(run_id)}-{name}"
+    directory.mkdir(exist_ok=False)
+    volume.commit()
+    return compare(name, root / "chembl36-nested-v1" / "manifest.json", calibration, directory,
+                   deadline, volume.commit)

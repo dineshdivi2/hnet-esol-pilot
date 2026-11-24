@@ -50,7 +50,7 @@ def retrieval(model, pairs, deadline):
     return {key: serialization_metrics(project(canonical[key]), project(alternate[key])) for key in READOUTS}
 
 
-def training_pass(model, optimizer, lines, identity, epoch, total_bytes, warmup_bytes, deadline):
+def training_pass(model, optimizer, lines, identity, epoch, total_bytes, warmup_bytes, deadline, *, ratios=RATIOS):
     model.train()
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
@@ -71,7 +71,7 @@ def training_pass(model, optimizer, lines, identity, epoch, total_bytes, warmup_
         optimizer.zero_grad(set_to_none=True)
         logits, routes = forward(model, ids, ends, longest)
         losses = F.cross_entropy(logits.float(), targets, reduction="none")
-        penalty = ratio_penalty(routes, RATIOS)
+        penalty = ratio_penalty(routes, ratios) if ratios else losses.new_zeros(())
         loss = losses.mean() + 0.03 * penalty
         loss.backward()
         # Do not perform an optimizer update on nonfinite gradients or loss.

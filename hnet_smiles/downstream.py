@@ -128,7 +128,7 @@ def assign_splits(records, tasks):
     return splits
 
 
-def alternate_pairs(test_smiles, limit=REPRESENTATION_COUNT):
+def alternate_pairs(test_smiles, limit=REPRESENTATION_COUNT, *, minimum=2):
     pairs = []
     for index, smiles in enumerate(test_smiles):
         molecule = Chem.MolFromSmiles(smiles)
@@ -143,7 +143,7 @@ def alternate_pairs(test_smiles, limit=REPRESENTATION_COUNT):
             break
         if len(pairs) == limit:
             break
-    if len(pairs) < 2:
+    if len(pairs) < minimum:
         raise ValueError("Need at least two distinct alternate-serialization pairs")
     return pairs
 

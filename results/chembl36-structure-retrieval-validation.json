@@ -1,0 +1,2475 @@
+{
+  "manifest_sha256": "2fe0d30fbc7676b39683355c771c781fb58cef8eee603aaad51281fdcc584a7b",
+  "rdkit": "2026.09.2",
+  "split": "validation",
+  "source_molecules": 4096,
+  "max_negatives": 4,
+  "min_histogram_cosine": 0.95,
+  "near_tie_max_positive_gap": 0.01,
+  "byte_histogram": {
+    "queries": 202,
+    "top1": 0.6089108910891089,
+    "mean_reciprocal_rank": 0.8036303630363035,
+    "random_top1": 0.4884488448844883
+  },
+  "near_tie_byte_histogram": {
+    "queries": 112,
+    "top1": 0.29464285714285715,
+    "mean_reciprocal_rank": 0.6458333333333334,
+    "random_top1": 0.48809523809523814
+  },
+  "queries": [
+    {
+      "canonical": "CCOc1cc(S(=O)(=O)n2ccnc2)ccc1Br",
+      "alternate": "c1(ccc(c(OCC)c1)Br)S(=O)(n1ccnc1)=O",
+      "formula": "C11H11BrN2O3S",
+      "negatives": [
+        "COc1ccc(Br)cc1S(=O)(=O)n1ccnc1C"
+      ],
+      "positive_histogram_cosine": 0.9554376602172852,
+      "negative_histogram_cosines": [
+        0.9794257283210754
+      ]
+    },
+    {
+      "canonical": "COc1ccc(Br)cc1S(=O)(=O)n1ccnc1C",
+      "alternate": "COc1ccc(cc1S(n1ccnc1C)(=O)=O)Br",
+      "formula": "C11H11BrN2O3S",
+      "negatives": [
+        "CCOc1cc(S(=O)(=O)n2ccnc2)ccc1Br"
+      ],
+      "positive_histogram_cosine": 0.9999999403953552,
+      "negative_histogram_cosines": [
+        0.9707965850830078
+      ]
+    },
+    {
+      "canonical": "CN(C)C1=CC(=O)c2c(O)cccc2C1=O",
+      "alternate": "O=C1C(=CC(=O)c2c1cccc2O)N(C)C",
+      "formula": "C12H11NO3",
+      "negatives": [
+        "COCNC1=CC(=O)c2ccccc2C1=O"
+      ],
+      "positive_histogram_cosine": 1.0,
+      "negative_histogram_cosines": [
+        0.965907871723175
+      ]
+    },
+    {
+      "canonical": "COCNC1=CC(=O)c2ccccc2C1=O",
+      "alternate": "C1(=O)C(NCOC)=CC(c2ccccc12)=O",
+      "formula": "C12H11NO3",
+      "negatives": [
+        "CN(C)C1=CC(=O)c2c(O)cccc2C1=O"
+      ],
+      "positive_histogram_cosine": 0.965907871723175,
+      "negative_histogram_cosines": [
+        1.0
+      ]
+    },
+    {
+      "canonical": "CCc1cc(C(=O)N[C@@H](C)c2ncc(C)o2)[nH]n1",
+      "alternate": "C(=O)(c1cc(n[nH]1)CC)N[C@@H](C)c1oc(C)cn1",
+      "formula": "C12H16N4O2",
+      "negatives": [
+        "C[C@@H](CCn1cccn1)OC(=O)c1cnn(C)c1"
+      ],
+      "positive_histogram_cosine": 0.9709983468055725,
+      "negative_histogram_cosines": [
+        0.9559285044670105
+      ]
+    },
+    {
+      "canonical": "COc1cc2c(c(OC)c1OC)C(=O)C=C(Cl)C2=O",
+      "alternate": "ClC1C(=O)c2cc(c(c(OC)c2C(C=1)=O)OC)OC",
+      "formula": "C13H11ClO5",
+      "negatives": [
+        "O=C1C=C(OCCCCl)C(=O)c2c(O)ccc(O)c21"
+      ],
+      "positive_histogram_cosine": 0.9957571029663086,
+      "negative_histogram_cosines": [
+        0.9957571029663086
+      ]
+    },
+    {
+      "canonical": "O=C1C=C(OCCCCl)C(=O)c2c(O)ccc(O)c21",
+      "alternate": "ClCCCOC1C(=O)c2c(C(=O)C=1)c(ccc2O)O",
+      "formula": "C13H11ClO5",
+      "negatives": [
+        "COc1cc2c(c(OC)c1OC)C(=O)C=C(Cl)C2=O"
+      ],
+      "positive_histogram_cosine": 0.9999998807907104,
+      "negative_histogram_cosines": [
+        0.9999998807907104
+      ]
+    },
+    {
+      "canonical": "COCc1nnc(NC(=O)CSc2ccc(C)cc2)s1",
+      "alternate": "c1cc(C)ccc1SCC(=O)Nc1nnc(COC)s1",
+      "formula": "C13H15N3O2S2",
+      "negatives": [
+        "CC(C)[C@H](NC(=O)c1cccs1)C(=O)Nc1nccs1"
+      ],
+      "positive_histogram_cosine": 0.969917893409729,
+      "negative_histogram_cosines": [
+        0.9570878744125366
+      ]
+    },
+    {
+      "canonical": "O=C(NNC(=S)Nc1ccc(Cl)c(Cl)c1)c1ccccc1O",
+      "alternate": "c1(cc(Cl)c(cc1)Cl)NC(NNC(c1ccccc1O)=O)=S",
+      "formula": "C14H11Cl2N3O2S",
+      "negatives": [
+        "O=C(NNC(=S)Nc1ccc(Cl)cc1Cl)c1ccccc1O"
+      ],
+      "positive_histogram_cosine": 0.9965227842330933,
+      "negative_histogram_cosines": [
+        0.9851042032241821
+      ]
+    },
+    {
+      "canonical": "O=C(NNC(=S)Nc1ccc(Cl)cc1Cl)c1ccccc1O",
+      "alternate": "c1(cc(Cl)c(NC(NNC(=O)c2ccccc2O)=S)cc1)Cl",
+      "formula": "C14H11Cl2N3O2S",
+      "negatives": [
+        "O=C(NNC(=S)Nc1ccc(Cl)c(Cl)c1)c1ccccc1O"
+      ],
+      "positive_histogram_cosine": 0.9662514925003052,
+      "negative_histogram_cosines": [
+        0.9789449572563171
+      ]
+    },
+    {
+      "canonical": "CCn1c(N)nc2cc(C(=O)N3CCCOCC3)cnc21",
+      "alternate": "N1(CCOCCC1)C(=O)c1cnc2n(c(N)nc2c1)CC",
+      "formula": "C14H19N5O2",
+      "negatives": [
+        "Cc1cc(C(=O)NCCCn2ccnn2)c(=O)n(C)c1C"
+      ],
+      "positive_histogram_cosine": 0.9708796739578247,
+      "negative_histogram_cosines": [
+        0.973188042640686
+      ]
+    },
+    {
+      "canonical": "COC(=O)c1ccc(COc2ccccc2/C=N/NC(N)=O)o1",
+      "alternate": "c1cc(c(OCc2ccc(C(=O)OC)o2)cc1)/C=N/NC(N)=O",
+      "formula": "C15H15N3O5",
+      "negatives": [
+        "COc1cc(/C=N/NC(=O)C(=O)NCc2ccco2)ccc1O"
+      ],
+      "positive_histogram_cosine": 0.9835536479949951,
+      "negative_histogram_cosines": [
+        0.9835536479949951
+      ]
+    },
+    {
+      "canonical": "COc1cc(/C=N/NC(=O)C(=O)NCc2ccco2)ccc1O",
+      "alternate": "N(C(=O)C(=O)NCc1occc1)/N=C/c1ccc(O)c(OC)c1",
+      "formula": "C15H15N3O5",
+      "negatives": [
+        "COC(=O)c1ccc(COc2ccccc2/C=N/NC(N)=O)o1"
+      ],
+      "positive_histogram_cosine": 0.9662970304489136,
+      "negative_histogram_cosines": [
+        0.9662970304489136
+      ]
+    },
+    {
+      "canonical": "CCN(Cc1nc2cc(Cl)ccc2c(=O)[nH]1)C(=O)C1CC1",
+      "alternate": "c1c2c([nH]c(CN(CC)C(=O)C3CC3)nc2cc(Cl)c1)=O",
+      "formula": "C15H16ClN3O2",
+      "negatives": [
+        "Cc1nc2c([nH]1)CN(Cc1cc3c(cc1Cl)OCO3)CC2"
+      ],
+      "positive_histogram_cosine": 0.9755463600158691,
+      "negative_histogram_cosines": [
+        0.9555877447128296
+      ]
+    },
+    {
+      "canonical": "O=C(NCCCNc1ccccc1)Nc1ccncc1F",
+      "alternate": "C(NC(Nc1ccncc1F)=O)CCNc1ccccc1",
+      "formula": "C15H17FN4O",
+      "negatives": [
+        "CCN(CC)c1cc(NC(=O)c2ccccc2F)ncn1"
+      ],
+      "positive_histogram_cosine": 0.9943050742149353,
+      "negative_histogram_cosines": [
+        0.9589450359344482
+      ]
+    },
+    {
+      "canonical": "CCc1ccccc1NC(=O)CSc1nc(C)c(C)o1",
+      "alternate": "c1(NC(CSc2nc(c(C)o2)C)=O)c(cccc1)CC",
+      "formula": "C15H18N2O2S",
+      "negatives": [
+        "Cc1ccc(S(=O)(=O)N2CCn3cccc3C2C)cc1"
+      ],
+      "positive_histogram_cosine": 0.9550734162330627,
+      "negative_histogram_cosines": [
+        0.951898455619812
+      ]
+    },
+    {
+      "canonical": "NC1CCC(NC(=O)c2cccc3c2NC(=O)C3)CC1",
+      "alternate": "c1ccc2c(NC(C2)=O)c1C(NC1CCC(CC1)N)=O",
+      "formula": "C15H19N3O2",
+      "negatives": [
+        "CC1=C/C(=N\\Nc2ccccc2[N+](=O)[O-])CC(C)(C)C1"
+      ],
+      "positive_histogram_cosine": 0.9733532667160034,
+      "negative_histogram_cosines": [
+        0.9549911022186279
+      ]
+    },
+    {
+      "canonical": "FC(F)(F)c1cnc(Oc2ccc(-n3ccnc3)cc2)c(Cl)c1",
+      "alternate": "n1(cncc1)-c1ccc(cc1)Oc1c(Cl)cc(C(F)(F)F)cn1",
+      "formula": "C15H9ClF3N3O",
+      "negatives": [
+        "O=C(Nc1ccccc1C(F)(F)F)n1ncc2cc(Cl)ccc21"
+      ],
+      "positive_histogram_cosine": 0.9602326154708862,
+      "negative_histogram_cosines": [
+        0.9717025756835938
+      ]
+    },
+    {
+      "canonical": "O=C(Nc1ccccc1C(F)(F)F)n1ncc2cc(Cl)ccc21",
+      "alternate": "c1cccc(c1C(F)(F)F)NC(n1ncc2cc(ccc21)Cl)=O",
+      "formula": "C15H9ClF3N3O",
+      "negatives": [
+        "FC(F)(F)c1cnc(Oc2ccc(-n3ccnc3)cc2)c(Cl)c1"
+      ],
+      "positive_histogram_cosine": 0.996709942817688,
+      "negative_histogram_cosines": [
+        0.9749787449836731
+      ]
+    },
+    {
+      "canonical": "CC(=O)Oc1cccc(N2C(=O)c3ccccc3C2=O)c1",
+      "alternate": "O=C1c2c(C(=O)N1c1cccc(c1)OC(C)=O)cccc2",
+      "formula": "C16H11NO4",
+      "negatives": [
+        "COC(=O)c1ccc2c(c1)C(=O)N(c1ccccc1)C2=O"
+      ],
+      "positive_histogram_cosine": 0.9791237711906433,
+      "negative_histogram_cosines": [
+        0.9999998807907104
+      ]
+    },
+    {
+      "canonical": "COC(=O)c1ccc2c(c1)C(=O)N(c1ccccc1)C2=O",
+      "alternate": "O=C(c1cc2c(C(N(c3ccccc3)C2=O)=O)cc1)OC",
+      "formula": "C16H11NO4",
+      "negatives": [
+        "CC(=O)Oc1cccc(N2C(=O)c3ccccc3C2=O)c1"
+      ],
+      "positive_histogram_cosine": 0.9830496311187744,
+      "negative_histogram_cosines": [
+        0.9960064888000488
+      ]
+    },
+    {
+      "canonical": "Cc1ccc2[nH]c(=O)c(-c3ccccc3)c(O)c2c1",
+      "alternate": "Oc1c2c(ccc(C)c2)[nH]c(=O)c1-c1ccccc1",
+      "formula": "C16H13NO2",
+      "negatives": [
+        "Cn1c(=O)c(-c2ccccc2)c(O)c2ccccc21"
+      ],
+      "positive_histogram_cosine": 0.9852932691574097,
+      "negative_histogram_cosines": [
+        0.9798312783241272
+      ]
+    },
+    {
+      "canonical": "Cn1c(=O)c(-c2ccccc2)c(O)c2ccccc21",
+      "alternate": "Cn1c(c(-c2ccccc2)c(O)c2c1cccc2)=O",
+      "formula": "C16H13NO2",
+      "negatives": [
+        "Cc1ccc2[nH]c(=O)c(-c3ccccc3)c(O)c2c1"
+      ],
+      "positive_histogram_cosine": 0.9999999403953552,
+      "negative_histogram_cosines": [
+        0.9795582294464111
+      ]
+    },
+    {
+      "canonical": "OC[C@@H]1Cc2cc(Cl)c(F)cc2[C@H](c2ccccc2)N1",
+      "alternate": "Clc1c(F)cc2c(C[C@@H](CO)N[C@H]2c2ccccc2)c1",
+      "formula": "C16H15ClFNO",
+      "negatives": [
+        "OC[C@@H]1Cc2ccc(Cl)cc2[C@H](c2cccc(F)c2)N1"
+      ],
+      "positive_histogram_cosine": 0.9999999403953552,
+      "negative_histogram_cosines": [
+        0.9999999403953552
+      ]
+    },
+    {
+      "canonical": "OC[C@@H]1Cc2ccc(Cl)cc2[C@H](c2cccc(F)c2)N1",
+      "alternate": "c1c(F)cccc1[C@@H]1N[C@H](CO)Cc2c1cc(Cl)cc2",
+      "formula": "C16H15ClFNO",
+      "negatives": [
+        "OC[C@@H]1Cc2cc(Cl)c(F)cc2[C@H](c2ccccc2)N1"
+      ],
+      "positive_histogram_cosine": 0.982758641242981,
+      "negative_histogram_cosines": [
+        0.982758641242981
+      ]
+    },
+    {
+      "canonical": "CNCc1nnc(-c2ccccc2-c2ccccc2)s1",
+      "alternate": "c1(c(cccc1)-c1ccccc1)-c1sc(nn1)CNC",
+      "formula": "C16H15N3S",
+      "negatives": [
+        "Cc1cccc(Nc2nccc(-c3ccc(C)s3)n2)c1"
+      ],
+      "positive_histogram_cosine": 0.9212740659713745,
+      "negative_histogram_cosines": [
+        0.9514825344085693
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(/N=c2\\nc(-c3ccccc3)n(C)s2)cc1",
+      "alternate": "c1c(/N=c2\\nc(n(C)s2)-c2ccccc2)ccc(C)c1",
+      "formula": "C16H15N3S",
+      "negatives": [
+        "Cc1cccc(Nc2nccc(-c3ccc(C)s3)n2)c1",
+        "CNCc1nnc(-c2ccccc2-c2ccccc2)s1"
+      ],
+      "positive_histogram_cosine": 0.9810221791267395,
+      "negative_histogram_cosines": [
+        0.9751725196838379,
+        0.9572323560714722
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(Nc2nccc(-c3ccc(C)s3)n2)c1",
+      "alternate": "c1cc(-c2sc(C)cc2)nc(Nc2cc(C)ccc2)n1",
+      "formula": "C16H15N3S",
+      "negatives": [
+        "Cc1ccc(/N=c2\\nc(-c3ccccc3)n(C)s2)cc1",
+        "CNCc1nnc(-c2ccccc2-c2ccccc2)s1"
+      ],
+      "positive_histogram_cosine": 0.9808039665222168,
+      "negative_histogram_cosines": [
+        0.9746545553207397,
+        0.9627602100372314
+      ]
+    },
+    {
+      "canonical": "COC1=C(CC=C(C)C)C(=O)c2ccccc2C1=O",
+      "alternate": "CC(=CCC1C(=O)c2c(C(=O)C=1OC)cccc2)C",
+      "formula": "C16H16O3",
+      "negatives": [
+        "CC1(C)CCC23CC2(O1)C(=O)c1ccccc1C3=O"
+      ],
+      "positive_histogram_cosine": 0.9954935312271118,
+      "negative_histogram_cosines": [
+        0.9645995497703552
+      ]
+    },
+    {
+      "canonical": "CCOC(=O)c1cccc(NC(=O)CCn2cccc2)c1",
+      "alternate": "C(Nc1cc(C(=O)OCC)ccc1)(CCn1cccc1)=O",
+      "formula": "C16H18N2O3",
+      "negatives": [
+        "COc1ccc(CNC(=O)c2ccc(=O)n(C)c2)cc1C"
+      ],
+      "positive_histogram_cosine": 0.9750747680664062,
+      "negative_histogram_cosines": [
+        0.9750121235847473
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(C(=O)N(C)C)cc1N1C(=O)[C@H]2CCCN2C1=O",
+      "alternate": "c1c(ccc(c1N1C([C@H]2CCCN2C1=O)=O)C)C(N(C)C)=O",
+      "formula": "C16H19N3O3",
+      "negatives": [
+        "CC(C)C(=O)N(C(=O)C(C)C)c1n[nH]c(=O)c2ccccc12"
+      ],
+      "positive_histogram_cosine": 0.9963906407356262,
+      "negative_histogram_cosines": [
+        0.951187014579773
+      ]
+    },
+    {
+      "canonical": "CC(C)c1nc(C2CCCN2Cc2ccn(C)c(=O)c2)no1",
+      "alternate": "C1CCN(Cc2ccn(c(c2)=O)C)C1c1noc(C(C)C)n1",
+      "formula": "C16H22N4O2",
+      "negatives": [
+        "CCCCNCc1c(C)nc2cc(/C=C/C(=O)NO)ccn12"
+      ],
+      "positive_histogram_cosine": 0.9764409065246582,
+      "negative_histogram_cosines": [
+        0.9503238797187805
+      ]
+    },
+    {
+      "canonical": "CCCCNCc1c(C)nc2cc(/C=C/C(=O)NO)ccn12",
+      "alternate": "c12n(c(CNCCCC)c(C)n1)ccc(/C=C/C(=O)NO)c2",
+      "formula": "C16H22N4O2",
+      "negatives": [
+        "CC(C)c1nc(C2CCCN2Cc2ccn(C)c(=O)c2)no1"
+      ],
+      "positive_histogram_cosine": 0.9825843572616577,
+      "negative_histogram_cosines": [
+        0.963280439376831
+      ]
+    },
+    {
+      "canonical": "Cc1ccc2cc(-c3ccc4c(c3)OCO4)nc(N)c2c1",
+      "alternate": "c1cc(C)cc2c(nc(cc12)-c1cc2c(cc1)OCO2)N",
+      "formula": "C17H14N2O2",
+      "negatives": [
+        "O=C(Cc1ccc2ncccc2c1)Nc1ccccc1O"
+      ],
+      "positive_histogram_cosine": 0.9697650671005249,
+      "negative_histogram_cosines": [
+        0.9597117304801941
+      ]
+    },
+    {
+      "canonical": "O=C(Cc1ccc2ncccc2c1)Nc1ccccc1O",
+      "alternate": "c1ccc(O)c(c1)NC(=O)Cc1cc2cccnc2cc1",
+      "formula": "C17H14N2O2",
+      "negatives": [
+        "Cc1ccc2cc(-c3ccc4c(c3)OCO4)nc(N)c2c1"
+      ],
+      "positive_histogram_cosine": 0.9854081869125366,
+      "negative_histogram_cosines": [
+        0.9742910265922546
+      ]
+    },
+    {
+      "canonical": "COc1ccc(C(=O)c2sc3nc(N)c(C#N)cc3c2N)cc1OC",
+      "alternate": "O=C(c1ccc(c(OC)c1)OC)c1c(N)c2cc(C#N)c(nc2s1)N",
+      "formula": "C17H14N4O3S",
+      "negatives": [
+        "COc1cccc(C(=O)Nc2ccc(NC(=O)c3csnn3)cc2)c1"
+      ],
+      "positive_histogram_cosine": 0.9746278524398804,
+      "negative_histogram_cosines": [
+        0.962565541267395
+      ]
+    },
+    {
+      "canonical": "COc1ccc(NC(=O)Nc2ccnc3ccccc23)cc1",
+      "alternate": "C(Nc1ccc(OC)cc1)(Nc1ccnc2ccccc12)=O",
+      "formula": "C17H15N3O2",
+      "negatives": [
+        "Cc1ccccc1NC(=O)COc1ncnc2ccccc12",
+        "Cc1cccc(Nc2ncnc3cc4c(cc23)OCCO4)c1"
+      ],
+      "positive_histogram_cosine": 0.981897234916687,
+      "negative_histogram_cosines": [
+        0.9796245694160461,
+        0.965880274772644
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(Nc2ncnc3cc4c(cc23)OCCO4)c1",
+      "alternate": "n1cnc(c2cc3OCCOc3cc21)Nc1cccc(C)c1",
+      "formula": "C17H15N3O2",
+      "negatives": [
+        "Cc1ccccc1NC(=O)COc1ncnc2ccccc12",
+        "COc1ccc(NC(=O)Nc2ccnc3ccccc23)cc1"
+      ],
+      "positive_histogram_cosine": 0.9836053848266602,
+      "negative_histogram_cosines": [
+        0.9856783747673035,
+        0.9825038313865662
+      ]
+    },
+    {
+      "canonical": "Cc1ccccc1NC(=O)COc1ncnc2ccccc12",
+      "alternate": "n1cnc2ccccc2c1OCC(=O)Nc1c(C)cccc1",
+      "formula": "C17H15N3O2",
+      "negatives": [
+        "COc1ccc(NC(=O)Nc2ccnc3ccccc23)cc1",
+        "Cc1cccc(Nc2ncnc3cc4c(cc23)OCCO4)c1"
+      ],
+      "positive_histogram_cosine": 0.995911180973053,
+      "negative_histogram_cosines": [
+        0.9765918254852295,
+        0.9730255603790283
+      ]
+    },
+    {
+      "canonical": "O=C(NCCc1ccccc1)Nc1cnc2ccccn2c1=O",
+      "alternate": "c1cc(CCNC(=O)Nc2cnc3n(cccc3)c2=O)ccc1",
+      "formula": "C17H16N4O2",
+      "negatives": [
+        "Cc1ccccc1NC(=O)c1ccc2[nH]c(CC(N)=O)nc2c1"
+      ],
+      "positive_histogram_cosine": 0.9677382707595825,
+      "negative_histogram_cosines": [
+        0.973793089389801
+      ]
+    },
+    {
+      "canonical": "O=C(NC[C@H]1CCCN(c2nccs2)C1)c1ccc2c(c1)OCO2",
+      "alternate": "C1C[C@H](CNC(=O)c2ccc3c(c2)OCO3)CN(C1)c1sccn1",
+      "formula": "C17H19N3O3S",
+      "negatives": [
+        "COc1ccc(C2CCCN2C(=O)c2csc(NC(C)=O)n2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9771567583084106,
+      "negative_histogram_cosines": [
+        0.9611613750457764
+      ]
+    },
+    {
+      "canonical": "CC(C)Cn1ncc2c(=O)[nH]c(NCc3ccc4c(c3)OCO4)nc21",
+      "alternate": "c12c(n(nc1)CC(C)C)nc([nH]c2=O)NCc1ccc2c(OCO2)c1",
+      "formula": "C17H19N5O3",
+      "negatives": [
+        "COc1cccc(N2CC(C)Cn3c2nc2c3c(=O)[nH]c(=O)n2C)c1"
+      ],
+      "positive_histogram_cosine": 0.9664872288703918,
+      "negative_histogram_cosines": [
+        0.9796181321144104
+      ]
+    },
+    {
+      "canonical": "COc1cccc(N2CC(C)Cn3c2nc2c3c(=O)[nH]c(=O)n2C)c1",
+      "alternate": "c1c(OC)cc(cc1)N1CC(C)Cn2c3c(=O)[nH]c(n(c3nc21)C)=O",
+      "formula": "C17H19N5O3",
+      "negatives": [
+        "CC(C)Cn1ncc2c(=O)[nH]c(NCc3ccc4c(c3)OCO4)nc21"
+      ],
+      "positive_histogram_cosine": 0.972678005695343,
+      "negative_histogram_cosines": [
+        0.972038745880127
+      ]
+    },
+    {
+      "canonical": "COc1cccc(-n2c(Cc3cc(O)nc(O)n3)nnc2SC(C)C)c1",
+      "alternate": "c1(nc(nc(c1)O)O)Cc1n(c(nn1)SC(C)C)-c1cc(OC)ccc1",
+      "formula": "C17H19N5O3S",
+      "negatives": [
+        "CNc1nn2c(C)c(NC(C)=O)c(C)nc2c1S(=O)(=O)c1ccccc1"
+      ],
+      "positive_histogram_cosine": 0.9539517164230347,
+      "negative_histogram_cosines": [
+        0.9582377672195435
+      ]
+    },
+    {
+      "canonical": "CCCOc1nc(CC2(c3ccccc3)CO2)cc(=O)n1C",
+      "alternate": "C(c1nc(OCCC)n(C)c(=O)c1)C1(OC1)c1ccccc1",
+      "formula": "C17H20N2O3",
+      "negatives": [
+        "COC(=O)c1c(C)[nH]c(O)c1/C=N/c1ccc(C(C)C)cc1"
+      ],
+      "positive_histogram_cosine": 0.9351376891136169,
+      "negative_histogram_cosines": [
+        0.971489667892456
+      ]
+    },
+    {
+      "canonical": "COCc1nc(C(=O)N2CCCC2c2ccc(OC)cc2)cs1",
+      "alternate": "c1(ccc(OC)cc1)C1CCCN1C(c1nc(COC)sc1)=O",
+      "formula": "C17H20N2O3S",
+      "negatives": [
+        "O=C(CCNS(=O)(=O)c1ccc2ccccc2c1)N1CCCC1"
+      ],
+      "positive_histogram_cosine": 0.9217634201049805,
+      "negative_histogram_cosines": [
+        0.9547715187072754
+      ]
+    },
+    {
+      "canonical": "O=C(CCNS(=O)(=O)c1ccc2ccccc2c1)N1CCCC1",
+      "alternate": "O=S(=O)(c1cc2c(cc1)cccc2)NCCC(N1CCCC1)=O",
+      "formula": "C17H20N2O3S",
+      "negatives": [
+        "COCc1nc(C(=O)N2CCCC2c2ccc(OC)cc2)cs1"
+      ],
+      "positive_histogram_cosine": 0.9959099888801575,
+      "negative_histogram_cosines": [
+        0.9545044302940369
+      ]
+    },
+    {
+      "canonical": "CCc1noc(C)c1C(=O)OCC(=O)NCc1ccccc1OC",
+      "alternate": "COc1ccccc1CNC(COC(c1c(CC)noc1C)=O)=O",
+      "formula": "C17H20N2O5",
+      "negatives": [
+        "Cc1occc(=O)c1OCCN1CCN(C(=O)c2ccco2)CC1"
+      ],
+      "positive_histogram_cosine": 0.9999999403953552,
+      "negative_histogram_cosines": [
+        0.9803074598312378
+      ]
+    },
+    {
+      "canonical": "Cc1occc(=O)c1OCCN1CCN(C(=O)c2ccco2)CC1",
+      "alternate": "O=c1c(c(C)occ1)OCCN1CCN(CC1)C(c1ccco1)=O",
+      "formula": "C17H20N2O5",
+      "negatives": [
+        "CCc1noc(C)c1C(=O)OCC(=O)NCc1ccccc1OC"
+      ],
+      "positive_histogram_cosine": 0.9794692993164062,
+      "negative_histogram_cosines": [
+        0.9797065258026123
+      ]
+    },
+    {
+      "canonical": "CC(=O)N1CCN(c2cc(-c3ccccc3O)nnc2N)C[C@@H]1C",
+      "alternate": "C[C@@H]1N(C(=O)C)CCN(c2cc(-c3c(cccc3)O)nnc2N)C1",
+      "formula": "C17H21N5O2",
+      "negatives": [
+        "Cn1cc([C@@H]2C[C@H](C(=O)Nc3cccc(CN)c3)CC(=O)N2)cn1"
+      ],
+      "positive_histogram_cosine": 0.9844839572906494,
+      "negative_histogram_cosines": [
+        0.9838390350341797
+      ]
+    },
+    {
+      "canonical": "CCCCCCCn1cc(C(=O)O)c(=O)c2ccccc21",
+      "alternate": "O=C(O)c1c(c2ccccc2n(c1)CCCCCCC)=O",
+      "formula": "C17H21NO3",
+      "negatives": [
+        "Cc1cc(C)c2c(CC(=O)N[C@H]3CCOC3)coc2c1C"
+      ],
+      "positive_histogram_cosine": 0.9999999403953552,
+      "negative_histogram_cosines": [
+        0.9595721364021301
+      ]
+    },
+    {
+      "canonical": "COc1ccc(NC(=O)Nc2cc(C(F)(F)F)nc3ccccc23)cc1",
+      "alternate": "c1cc2c(nc(cc2NC(Nc2ccc(OC)cc2)=O)C(F)(F)F)cc1",
+      "formula": "C18H14F3N3O2",
+      "negatives": [
+        "Cc1cc(NC(=O)Nc2ccccc2OC(F)(F)F)c2ccccc2n1"
+      ],
+      "positive_histogram_cosine": 0.9858675003051758,
+      "negative_histogram_cosines": [
+        0.9895678758621216
+      ]
+    },
+    {
+      "canonical": "Cc1cc(NC(=O)Nc2ccccc2OC(F)(F)F)c2ccccc2n1",
+      "alternate": "c1cc(NC(=O)Nc2cc(nc3ccccc32)C)c(OC(F)(F)F)cc1",
+      "formula": "C18H14F3N3O2",
+      "negatives": [
+        "COc1ccc(NC(=O)Nc2cc(C(F)(F)F)nc3ccccc23)cc1"
+      ],
+      "positive_histogram_cosine": 0.9762914180755615,
+      "negative_histogram_cosines": [
+        0.9975005388259888
+      ]
+    },
+    {
+      "canonical": "COc1ccc(O)c(/C=C/C(=O)c2csc3ccccc23)c1",
+      "alternate": "c1(/C=C/C(=O)c2csc3ccccc32)cc(OC)ccc1O",
+      "formula": "C18H14O3S",
+      "negatives": [
+        "O=C(O)c1ccc(-c2ccc(OCc3ccccc3)cc2)s1"
+      ],
+      "positive_histogram_cosine": 1.0,
+      "negative_histogram_cosines": [
+        0.9778233766555786
+      ]
+    },
+    {
+      "canonical": "COc1cccc(/C=C/c2ccc3cccc(O)c3n2)c1",
+      "alternate": "c1c(cc(cc1)/C=C/c1ccc2c(n1)c(O)ccc2)OC",
+      "formula": "C18H15NO2",
+      "negatives": [
+        "COc1ccc(/N=C\\c2ccc(-c3ccccc3)o2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9730184078216553,
+      "negative_histogram_cosines": [
+        0.9572324752807617
+      ]
+    },
+    {
+      "canonical": "CCc1cccc2c1ccc1c3occ(C)c3/c(=N/O)oc21",
+      "alternate": "c12c(CC)cccc2c2o/c(=N\\O)c3c(C)coc3c2cc1",
+      "formula": "C18H15NO3",
+      "negatives": [
+        "COc1ccc(/C=N/c2ccc3c(C)cc(=O)oc3c2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9787468910217285,
+      "negative_histogram_cosines": [
+        0.9840903282165527
+      ]
+    },
+    {
+      "canonical": "COc1ccc(/C=N/c2ccc3c(C)cc(=O)oc3c2)cc1",
+      "alternate": "c1cc(cc2oc(cc(c12)C)=O)/N=C/c1ccc(cc1)OC",
+      "formula": "C18H15NO3",
+      "negatives": [
+        "CCc1cccc2c1ccc1c3occ(C)c3/c(=N/O)oc21"
+      ],
+      "positive_histogram_cosine": 0.9834116101264954,
+      "negative_histogram_cosines": [
+        0.9747782945632935
+      ]
+    },
+    {
+      "canonical": "COc1cc2ncc(CO)c(Nc3ccc(Cl)cc3Cl)c2cc1OC",
+      "alternate": "c1c(c(cc2c1ncc(CO)c2Nc1ccc(Cl)cc1Cl)OC)OC",
+      "formula": "C18H16Cl2N2O3",
+      "negatives": [
+        "CN(C)CCNc1ccc(Cl)c2c1C(=O)c1c(Cl)ccc(O)c1C2=O"
+      ],
+      "positive_histogram_cosine": 0.984296441078186,
+      "negative_histogram_cosines": [
+        0.95820152759552
+      ]
+    },
+    {
+      "canonical": "Cc1cc(=O)n2nc(-c3ccccc3)c(C3=CCCC3)c2[nH]1",
+      "alternate": "c1cc(ccc1)-c1nn2c(cc([nH]c2c1C1=CCCC1)C)=O",
+      "formula": "C18H17N3O",
+      "negatives": [
+        "CC(C)C(=O)Nc1cc2cccnc2nc1-c1ccccc1"
+      ],
+      "positive_histogram_cosine": 0.9359709024429321,
+      "negative_histogram_cosines": [
+        0.9604384303092957
+      ]
+    },
+    {
+      "canonical": "O=S(=O)(NCCNCc1ccccc1)c1cccc2cnccc12",
+      "alternate": "N(Cc1ccccc1)CCNS(c1cccc2c1ccnc2)(=O)=O",
+      "formula": "C18H19N3O2S",
+      "negatives": [
+        "CSCCC(NC(=O)c1ccccc1O)c1nc2ccccc2[nH]1"
+      ],
+      "positive_histogram_cosine": 0.9965990781784058,
+      "negative_histogram_cosines": [
+        0.9738262891769409
+      ]
+    },
+    {
+      "canonical": "COc1ccc2c(c1)CCC[C@@H]2CNc1cnccc1C(=O)O",
+      "alternate": "c1c2c(ccc1OC)[C@@H](CNc1c(C(=O)O)ccnc1)CCC2",
+      "formula": "C18H20N2O3",
+      "negatives": [
+        "CC(C1Cc2ccccc2O1)N(C)C(=O)c1ncoc1C1CC1"
+      ],
+      "positive_histogram_cosine": 0.9838845729827881,
+      "negative_histogram_cosines": [
+        0.9513251185417175
+      ]
+    },
+    {
+      "canonical": "CCOC(=O)c1cccnc1SCC(=O)Nc1ccc(C)cc1C",
+      "alternate": "Cc1c(ccc(c1)C)NC(=O)CSc1ncccc1C(OCC)=O",
+      "formula": "C18H20N2O3S",
+      "negatives": [
+        "Cc1ccccc1NC(=O)c1ccc(S(=O)(=O)N2CCCC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9960684180259705,
+      "negative_histogram_cosines": [
+        0.9825014472007751
+      ]
+    },
+    {
+      "canonical": "Cc1ccccc1NC(=O)c1ccc(S(=O)(=O)N2CCCC2)cc1",
+      "alternate": "c1(c(cccc1)C)NC(=O)c1ccc(S(=O)(N2CCCC2)=O)cc1",
+      "formula": "C18H20N2O3S",
+      "negatives": [
+        "CCOC(=O)c1cccnc1SCC(=O)Nc1ccc(C)cc1C"
+      ],
+      "positive_histogram_cosine": 0.988071084022522,
+      "negative_histogram_cosines": [
+        0.9577838182449341
+      ]
+    },
+    {
+      "canonical": "CCOc1ccccc1NC(=O)CS(=O)(=O)CC(=O)Nc1ccccc1",
+      "alternate": "c1ccccc1NC(=O)CS(=O)(=O)CC(=O)Nc1ccccc1OCC",
+      "formula": "C18H20N2O5S",
+      "negatives": [
+        "Cc1ccc(N(CC(=O)Nc2ccc3c(c2)OCCO3)S(C)(=O)=O)cc1"
+      ],
+      "positive_histogram_cosine": 0.9999999403953552,
+      "negative_histogram_cosines": [
+        0.9648241996765137
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(N(CC(=O)Nc2ccc3c(c2)OCCO3)S(C)(=O)=O)cc1",
+      "alternate": "c1(cc2OCCOc2cc1)NC(CN(c1ccc(cc1)C)S(C)(=O)=O)=O",
+      "formula": "C18H20N2O5S",
+      "negatives": [
+        "CCOc1ccccc1NC(=O)CS(=O)(=O)CC(=O)Nc1ccccc1"
+      ],
+      "positive_histogram_cosine": 0.9870544672012329,
+      "negative_histogram_cosines": [
+        0.979739248752594
+      ]
+    },
+    {
+      "canonical": "CCN(CC)C(=O)c1ccc(-c2ccc(NC(C)=O)cc2)nc1",
+      "alternate": "c1c(NC(C)=O)ccc(-c2ncc(cc2)C(N(CC)CC)=O)c1",
+      "formula": "C18H21N3O2",
+      "negatives": [
+        "Cc1cc(-c2ccccc2C(=O)O)nc(C2CCCN(C)C2)n1"
+      ],
+      "positive_histogram_cosine": 0.9969902038574219,
+      "negative_histogram_cosines": [
+        0.9681295156478882
+      ]
+    },
+    {
+      "canonical": "Cc1cc(-c2ccccc2C(=O)O)nc(C2CCCN(C)C2)n1",
+      "alternate": "c1ccc(c(c1)C(=O)O)-c1cc(nc(n1)C1CN(C)CCC1)C",
+      "formula": "C18H21N3O2",
+      "negatives": [
+        "CCN(CC)C(=O)c1ccc(-c2ccc(NC(C)=O)cc2)nc1"
+      ],
+      "positive_histogram_cosine": 0.9271750450134277,
+      "negative_histogram_cosines": [
+        0.9514773488044739
+      ]
+    },
+    {
+      "canonical": "COc1ccc(Nc2ncc3c(n2)N(C2CCCC2)CC(=O)N3)cc1",
+      "alternate": "c1(nc2c(NC(=O)CN2C2CCCC2)cn1)Nc1ccc(cc1)OC",
+      "formula": "C18H21N5O2",
+      "negatives": [
+        "O=C1NC2(CCCC2)C(=O)N1CCNc1ccn(-c2ccccc2)n1"
+      ],
+      "positive_histogram_cosine": 0.9836054444313049,
+      "negative_histogram_cosines": [
+        0.9878088235855103
+      ]
+    },
+    {
+      "canonical": "Cc1cc(CN2CCc3ccccc3C2)c(C)cc1O",
+      "alternate": "C1c2ccccc2CN(C1)Cc1cc(c(O)cc1C)C",
+      "formula": "C18H21NO",
+      "negatives": [
+        "Cc1cccc(NC(=O)CCCc2ccccc2)c1C"
+      ],
+      "positive_histogram_cosine": 0.9771926999092102,
+      "negative_histogram_cosines": [
+        0.9845309257507324
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(NC(=O)CCCc2ccccc2)c1C",
+      "alternate": "c1(C)c(cccc1NC(CCCc1ccccc1)=O)C",
+      "formula": "C18H21NO",
+      "negatives": [
+        "Cc1cc(CN2CCc3ccccc3C2)c(C)cc1O"
+      ],
+      "positive_histogram_cosine": 0.976876437664032,
+      "negative_histogram_cosines": [
+        0.964819073677063
+      ]
+    },
+    {
+      "canonical": "CCOCc1nc2c(N)nc3ccccc3c2n1CC1CCOC1",
+      "alternate": "c12c(n(CC3CCOC3)c(n1)COCC)c1c(nc2N)cccc1",
+      "formula": "C18H22N4O2",
+      "negatives": [
+        "Cc1ccc(NC(=O)c2cc(N3CC(C)OC(C)C3)ccn2)cn1",
+        "CCCC(Cc1coc2nc(N)nc(N)c12)c1ccccc1OC"
+      ],
+      "positive_histogram_cosine": 0.9611614346504211,
+      "negative_histogram_cosines": [
+        0.981027364730835,
+        0.9611201286315918
+      ]
+    },
+    {
+      "canonical": "Cc1ccnc(NC(=O)c2ccc(Oc3ccccc3)cc2)c1",
+      "alternate": "O(c1ccccc1)c1ccc(cc1)C(Nc1cc(C)ccn1)=O",
+      "formula": "C19H16N2O2",
+      "negatives": [
+        "O=C(Nc1ncccc1OCc1ccccc1)c1ccccc1"
+      ],
+      "positive_histogram_cosine": 0.9641806483268738,
+      "negative_histogram_cosines": [
+        0.9753851890563965
+      ]
+    },
+    {
+      "canonical": "O=C(Nc1ncccc1OCc1ccccc1)c1ccccc1",
+      "alternate": "c1ccnc(c1OCc1ccccc1)NC(=O)c1ccccc1",
+      "formula": "C19H16N2O2",
+      "negatives": [
+        "Cc1ccnc(NC(=O)c2ccc(Oc3ccccc3)cc2)c1"
+      ],
+      "positive_histogram_cosine": 0.9971060156822205,
+      "negative_histogram_cosines": [
+        0.9616318345069885
+      ]
+    },
+    {
+      "canonical": "CCc1nn2c(=O)cc(COc3cccc(NC(=O)c4ccco4)c3)nc2s1",
+      "alternate": "c1(cc(NC(=O)c2occc2)ccc1)OCc1cc(=O)n2c(n1)sc(n2)CC",
+      "formula": "C19H16N4O4S",
+      "negatives": [
+        "COc1ccnc(-c2csc(NC(=O)C(C#N)Cc3ccc(O)c(O)c3)n2)c1"
+      ],
+      "positive_histogram_cosine": 0.968162477016449,
+      "negative_histogram_cosines": [
+        0.9714745283126831
+      ]
+    },
+    {
+      "canonical": "CC(C)c1ccc(C2CC(c3ccc(Br)cc3)=NN2C(=N)S)cc1",
+      "alternate": "c1c(C(C)C)ccc(c1)C1N(C(=N)S)N=C(C1)c1ccc(Br)cc1",
+      "formula": "C19H20BrN3S",
+      "negatives": [
+        "CC(C)c1ccccc1C1CC(c2cccc(Br)c2)=NN1C(N)=S"
+      ],
+      "positive_histogram_cosine": 0.9544677734375,
+      "negative_histogram_cosines": [
+        0.9658962488174438
+      ]
+    },
+    {
+      "canonical": "CC(C)c1ccccc1C1CC(c2cccc(Br)c2)=NN1C(N)=S",
+      "alternate": "c1ccc(c(c1)C1N(N=C(C1)c1cccc(c1)Br)C(N)=S)C(C)C",
+      "formula": "C19H20BrN3S",
+      "negatives": [
+        "CC(C)c1ccc(C2CC(c3ccc(Br)cc3)=NN2C(=N)S)cc1"
+      ],
+      "positive_histogram_cosine": 0.9658962488174438,
+      "negative_histogram_cosines": [
+        0.9544677734375
+      ]
+    },
+    {
+      "canonical": "COC[C@H](Nc1cc(C)nc(-c2ccccc2)n1)c1ccccn1",
+      "alternate": "n1c([C@@H](Nc2cc(C)nc(n2)-c2ccccc2)COC)cccc1",
+      "formula": "C19H20N4O",
+      "negatives": [
+        "NC(=O)c1cccc2[nH]c(-c3cccc(CN4CCCC4)c3)nc12"
+      ],
+      "positive_histogram_cosine": 0.982263445854187,
+      "negative_histogram_cosines": [
+        0.9538878202438354
+      ]
+    },
+    {
+      "canonical": "NC(=O)c1cccc2[nH]c(-c3cccc(CN4CCCC4)c3)nc12",
+      "alternate": "c1ccc(C(=O)N)c2nc([nH]c21)-c1cccc(CN2CCCC2)c1",
+      "formula": "C19H20N4O",
+      "negatives": [
+        "COC[C@H](Nc1cc(C)nc(-c2ccccc2)n1)c1ccccn1"
+      ],
+      "positive_histogram_cosine": 0.9679352045059204,
+      "negative_histogram_cosines": [
+        0.9690669775009155
+      ]
+    },
+    {
+      "canonical": "CC1Cc2c(F)cccc2N1C(=O)Cc1nc(N2CCOCC2)cc(=O)[nH]1",
+      "alternate": "c1c([nH]c(nc1N1CCOCC1)CC(N1c2c(c(F)ccc2)CC1C)=O)=O",
+      "formula": "C19H21FN4O3",
+      "negatives": [
+        "C[C@H]1Cc2ccccc2N1C(=O)Cc1nc(N2CCOCC2)c(F)c(=O)[nH]1"
+      ],
+      "positive_histogram_cosine": 0.983370304107666,
+      "negative_histogram_cosines": [
+        0.9760710597038269
+      ]
+    },
+    {
+      "canonical": "C[C@H]1Cc2ccccc2N1C(=O)Cc1nc(N2CCOCC2)c(F)c(=O)[nH]1",
+      "alternate": "C1CN(CCO1)c1nc(CC(N2[C@@H](C)Cc3ccccc32)=O)[nH]c(c1F)=O",
+      "formula": "C19H21FN4O3",
+      "negatives": [
+        "CC1Cc2c(F)cccc2N1C(=O)Cc1nc(N2CCOCC2)cc(=O)[nH]1"
+      ],
+      "positive_histogram_cosine": 0.9810553789138794,
+      "negative_histogram_cosines": [
+        0.9706148505210876
+      ]
+    },
+    {
+      "canonical": "CC(C(=O)Nc1cc(C2CC2)[nH]n1)c1ccc(N2CCCC2=O)cc1",
+      "alternate": "c1([nH]nc(c1)NC(=O)C(C)c1ccc(cc1)N1C(CCC1)=O)C1CC1",
+      "formula": "C19H22N4O2",
+      "negatives": [
+        "CC(C)(C)c1[nH]cnc1/C=C1\\NC(=O)C(Cc2ccccc2)NC1=O"
+      ],
+      "positive_histogram_cosine": 0.9401267170906067,
+      "negative_histogram_cosines": [
+        0.9559376239776611
+      ]
+    },
+    {
+      "canonical": "CC(C)(C)c1[nH]cnc1/C=C1\\NC(=O)C(Cc2ccccc2)NC1=O",
+      "alternate": "CC(c1c(nc[nH]1)/C=C1\\NC(=O)C(NC1=O)Cc1ccccc1)(C)C",
+      "formula": "C19H22N4O2",
+      "negatives": [
+        "CC(C(=O)Nc1cc(C2CC2)[nH]n1)c1ccc(N2CCCC2=O)cc1"
+      ],
+      "positive_histogram_cosine": 0.9837518930435181,
+      "negative_histogram_cosines": [
+        0.956413745880127
+      ]
+    },
+    {
+      "canonical": "CCc1ccc(NC(=O)N2CCN(c3ncnc4[nH]ccc34)CC2)cc1",
+      "alternate": "c12c(ncnc2N2CCN(CC2)C(Nc2ccc(cc2)CC)=O)[nH]cc1",
+      "formula": "C19H22N6O",
+      "negatives": [
+        "Cc1cccc(NC(=O)N2CCN(c3ncnc4[nH]cc(C)c34)CC2)c1"
+      ],
+      "positive_histogram_cosine": 0.9540557861328125,
+      "negative_histogram_cosines": [
+        0.9574272632598877
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(NC(=O)N2CCN(c3ncnc4[nH]cc(C)c34)CC2)c1",
+      "alternate": "C1N(C(=O)Nc2cc(ccc2)C)CCN(C1)c1c2c(ncn1)[nH]cc2C",
+      "formula": "C19H22N6O",
+      "negatives": [
+        "CCc1ccc(NC(=O)N2CCN(c3ncnc4[nH]ccc34)CC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9697478413581848,
+      "negative_histogram_cosines": [
+        0.9598938226699829
+      ]
+    },
+    {
+      "canonical": "Cc1nccn1-c1ccc(NC(=O)C2CCCN2CC2CC2)cc1",
+      "alternate": "c1c(ccc(c1)NC(C1N(CCC1)CC1CC1)=O)-n1ccnc1C",
+      "formula": "C19H24N4O",
+      "negatives": [
+        "Cn1nccc1CNC(=O)NCC1CC12CCCc1ccccc12"
+      ],
+      "positive_histogram_cosine": 0.9284767508506775,
+      "negative_histogram_cosines": [
+        0.9535046219825745
+      ]
+    },
+    {
+      "canonical": "Cn1nccc1CNC(=O)NCC1CC12CCCc1ccccc12",
+      "alternate": "C(NC(=O)NCC1CC21CCCc1ccccc21)c1ccnn1C",
+      "formula": "C19H24N4O",
+      "negatives": [
+        "Cc1nccn1-c1ccc(NC(=O)C2CCCN2CC2CC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.995843231678009,
+      "negative_histogram_cosines": [
+        0.9810000658035278
+      ]
+    },
+    {
+      "canonical": "O=C(NCCn1cccn1)C1CCC(=O)N(CCc2ccccc2)C1",
+      "alternate": "c1cnn(c1)CCNC(C1CN(C(CC1)=O)CCc1ccccc1)=O",
+      "formula": "C19H24N4O2",
+      "negatives": [
+        "O=C(NCc1nn(-c2ccccc2)c2c1CCC2)N1CCCC(O)C1"
+      ],
+      "positive_histogram_cosine": 0.9817688465118408,
+      "negative_histogram_cosines": [
+        0.9536747932434082
+      ]
+    },
+    {
+      "canonical": "O=C(NCc1nn(-c2ccccc2)c2c1CCC2)N1CCCC(O)C1",
+      "alternate": "C(c1c2c(CCC2)n(n1)-c1ccccc1)NC(=O)N1CC(O)CCC1",
+      "formula": "C19H24N4O2",
+      "negatives": [
+        "O=C(NCCn1cccn1)C1CCC(=O)N(CCc2ccccc2)C1"
+      ],
+      "positive_histogram_cosine": 0.9725852012634277,
+      "negative_histogram_cosines": [
+        0.9776067733764648
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(-c2nc(C(=O)N(C)C3CCN(C)CC3)cs2)c(C)c1",
+      "alternate": "n1c(-c2c(C)cc(cc2)C)scc1C(=O)N(C1CCN(CC1)C)C",
+      "formula": "C19H25N3OS",
+      "negatives": [
+        "CN(Cc1cc(C(N)=O)cs1)[C@H]1CCCN(Cc2ccccc2)C1"
+      ],
+      "positive_histogram_cosine": 0.9857134819030762,
+      "negative_histogram_cosines": [
+        0.9698596000671387
+      ]
+    },
+    {
+      "canonical": "CCN1CCN(C(c2cccc(OC)c2)c2sc3nc(C)nn3c2O)CC1",
+      "alternate": "n1c2sc(C(c3cc(ccc3)OC)N3CCN(CC)CC3)c(O)n2nc1C",
+      "formula": "C19H25N5O2S",
+      "negatives": [
+        "CC(=O)Nc1nnc(N2CCN(C(C)c3ccc4c(c3)O[C@H](C)C4)CC2)s1"
+      ],
+      "positive_histogram_cosine": 0.9816312193870544,
+      "negative_histogram_cosines": [
+        0.9568452835083008
+      ]
+    },
+    {
+      "canonical": "O=c1c2cc(Nc3ccc(OC(F)(F)F)cc3)ccc2[nH]c2cc(F)cc(F)c12",
+      "alternate": "c1(cc(c2c([nH]c3c(c2=O)cc(Nc2ccc(OC(F)(F)F)cc2)cc3)c1)F)F",
+      "formula": "C20H11F5N2O2",
+      "negatives": [
+        "O=c1c2cc(Nc3cccc(OC(F)(F)F)c3)ccc2[nH]c2cc(F)cc(F)c12"
+      ],
+      "positive_histogram_cosine": 0.9937586784362793,
+      "negative_histogram_cosines": [
+        0.9937586784362793
+      ]
+    },
+    {
+      "canonical": "O=c1c2cc(Nc3cccc(OC(F)(F)F)c3)ccc2[nH]c2cc(F)cc(F)c12",
+      "alternate": "c1ccc(cc1OC(F)(F)F)Nc1cc2c(=O)c3c(cc(cc3[nH]c2cc1)F)F",
+      "formula": "C20H11F5N2O2",
+      "negatives": [
+        "O=c1c2cc(Nc3ccc(OC(F)(F)F)cc3)ccc2[nH]c2cc(F)cc(F)c12"
+      ],
+      "positive_histogram_cosine": 0.9918863773345947,
+      "negative_histogram_cosines": [
+        0.9918863773345947
+      ]
+    },
+    {
+      "canonical": "Oc1ccc(-c2nc(-c3ccc(Oc4ccc(Br)cc4)cc3)no2)cc1",
+      "alternate": "c1c(-c2nc(on2)-c2ccc(O)cc2)ccc(c1)Oc1ccc(Br)cc1",
+      "formula": "C20H13BrN2O3",
+      "negatives": [
+        "Oc1ccc(-c2nc(-c3ccc(Oc4cccc(Br)c4)cc3)no2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9818660020828247,
+      "negative_histogram_cosines": [
+        0.9818660020828247
+      ]
+    },
+    {
+      "canonical": "Oc1ccc(-c2nc(-c3ccc(Oc4cccc(Br)c4)cc3)no2)cc1",
+      "alternate": "c1cc(-c2noc(-c3ccc(O)cc3)n2)ccc1Oc1cccc(c1)Br",
+      "formula": "C20H13BrN2O3",
+      "negatives": [
+        "Oc1ccc(-c2nc(-c3ccc(Oc4ccc(Br)cc4)cc3)no2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9914711117744446,
+      "negative_histogram_cosines": [
+        0.9914711117744446
+      ]
+    },
+    {
+      "canonical": "CN(C)C(=O)c1cccnc1Nc1nc(-c2ccccc2)cc2nccn12",
+      "alternate": "n1ccn2c(nc(-c3ccccc3)cc12)Nc1ncccc1C(N(C)C)=O",
+      "formula": "C20H18N6O",
+      "negatives": [
+        "Cn1nc(-c2ccc(NC(=O)NCc3ccncc3)cc2)c2cnccc21"
+      ],
+      "positive_histogram_cosine": 0.9866626858711243,
+      "negative_histogram_cosines": [
+        0.9866629838943481
+      ]
+    },
+    {
+      "canonical": "Cn1nc(-c2ccc(NC(=O)NCc3ccncc3)cc2)c2cnccc21",
+      "alternate": "c1cnccc1CNC(Nc1ccc(-c2nn(c3ccncc23)C)cc1)=O",
+      "formula": "C20H18N6O",
+      "negatives": [
+        "CN(C)C(=O)c1cccnc1Nc1nc(-c2ccccc2)cc2nccn12"
+      ],
+      "positive_histogram_cosine": 0.9889806509017944,
+      "negative_histogram_cosines": [
+        0.9891595840454102
+      ]
+    },
+    {
+      "canonical": "CCOc1ccc(C(=O)Nc2c3c(nn2-c2ccccc2)CS(=O)(=O)C3)cc1",
+      "alternate": "c1(NC(c2ccc(OCC)cc2)=O)n(nc2CS(=O)(=O)Cc21)-c1ccccc1",
+      "formula": "C20H19N3O4S",
+      "negatives": [
+        "CC(=O)Nc1cccc(Oc2cncc(-c3ccc(NS(C)(=O)=O)cc3)c2)c1"
+      ],
+      "positive_histogram_cosine": 0.9873302578926086,
+      "negative_histogram_cosines": [
+        0.9730961918830872
+      ]
+    },
+    {
+      "canonical": "COc1cc(OC)c(N(C)C(=O)Nc2cn(C)c(=O)c3ccccc23)cc1Cl",
+      "alternate": "O=C(N(C)c1cc(c(OC)cc1OC)Cl)Nc1cn(C)c(c2c1cccc2)=O",
+      "formula": "C20H20ClN3O4",
+      "negatives": [
+        "COc1ccc(-c2c(-c3cc(Cl)c(O)cc3O)n[nH]c2C(=O)NC(C)C)cc1"
+      ],
+      "positive_histogram_cosine": 0.9893896579742432,
+      "negative_histogram_cosines": [
+        0.976141095161438
+      ]
+    },
+    {
+      "canonical": "COc1ccc(-c2c(-c3cc(Cl)c(O)cc3O)n[nH]c2C(=O)NC(C)C)cc1",
+      "alternate": "c1(Cl)c(O)cc(O)c(-c2c(-c3ccc(OC)cc3)c(C(=O)NC(C)C)[nH]n2)c1",
+      "formula": "C20H20ClN3O4",
+      "negatives": [
+        "COc1cc(OC)c(N(C)C(=O)Nc2cn(C)c(=O)c3ccccc23)cc1Cl"
+      ],
+      "positive_histogram_cosine": 0.9842370748519897,
+      "negative_histogram_cosines": [
+        0.9726754426956177
+      ]
+    },
+    {
+      "canonical": "CCN(CC)CC(=O)Nc1cc2c(cc1O)C(=O)c1ccccc1C2=O",
+      "alternate": "c1cc2c(C(=O)c3c(C2=O)cc(c(c3)O)NC(CN(CC)CC)=O)cc1",
+      "formula": "C20H20N2O4",
+      "negatives": [
+        "COc1ccc(C2CC(c3ccccc3)=NN2C(=O)CCC(=O)O)cc1"
+      ],
+      "positive_histogram_cosine": 0.9631327986717224,
+      "negative_histogram_cosines": [
+        0.976746678352356
+      ]
+    },
+    {
+      "canonical": "COc1ccc(C2CC(c3ccccc3)=NN2C(=O)CCC(=O)O)cc1",
+      "alternate": "c1c(ccc(c1)C1CC(c2ccccc2)=NN1C(CCC(=O)O)=O)OC",
+      "formula": "C20H20N2O4",
+      "negatives": [
+        "CCN(CC)CC(=O)Nc1cc2c(cc1O)C(=O)c1ccccc1C2=O"
+      ],
+      "positive_histogram_cosine": 0.9839556217193604,
+      "negative_histogram_cosines": [
+        0.9970991611480713
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(/C(=N/O)N2CCSCC2)c(Oc2cccc3cnccc23)n1",
+      "alternate": "c1cc(c2c(cncc2)c1)Oc1c(/C(=N/O)N2CCSCC2)ccc(n1)C",
+      "formula": "C20H20N4O2S",
+      "negatives": [
+        "CCc1nc(SCC(=O)NNC(=O)c2ccc(C)cc2)c2ccccc2n1"
+      ],
+      "positive_histogram_cosine": 0.9763671159744263,
+      "negative_histogram_cosines": [
+        0.983802855014801
+      ]
+    },
+    {
+      "canonical": "OC[C@@H]1CCN(c2nccnc2Oc2ccc(Nc3ccccn3)cc2)C1",
+      "alternate": "c1(Oc2nccnc2N2C[C@H](CO)CC2)ccc(cc1)Nc1ncccc1",
+      "formula": "C20H21N5O2",
+      "negatives": [
+        "OC[C@@H]1CCCN1c1nccnc1Oc1ccc(Nc2ccccn2)cc1",
+        "CCNC(=O)c1ccc(C)c(NC(=O)c2cnn(-c3ccccc3)c2N)c1"
+      ],
+      "positive_histogram_cosine": 0.9827374815940857,
+      "negative_histogram_cosines": [
+        0.9733424186706543,
+        0.9528594613075256
+      ]
+    },
+    {
+      "canonical": "Cc1cn(-c2ncc(CNC[C@H](O)c3ccc4c(c3C)COC4=O)cn2)cn1",
+      "alternate": "C(NCc1cnc(-n2cc(nc2)C)nc1)[C@@H](c1ccc2C(=O)OCc2c1C)O",
+      "formula": "C20H21N5O3",
+      "negatives": [
+        "Cc1cccc(CN2CC(=O)N(c3cnn(Cc4c(C)noc4C)c3)C2=O)c1"
+      ],
+      "positive_histogram_cosine": 0.9716454744338989,
+      "negative_histogram_cosines": [
+        0.952692985534668
+      ]
+    },
+    {
+      "canonical": "Cn1nc(CC(=O)Nc2cccnc2N2CCOCC2)c2ccccc2c1=O",
+      "alternate": "c1ccnc(c1NC(Cc1nn(c(c2c1cccc2)=O)C)=O)N1CCOCC1",
+      "formula": "C20H21N5O3",
+      "negatives": [
+        "Cc1cccc(CN2CC(=O)N(c3cnn(Cc4c(C)noc4C)c3)C2=O)c1"
+      ],
+      "positive_histogram_cosine": 0.9349391460418701,
+      "negative_histogram_cosines": [
+        0.9514886140823364
+      ]
+    },
+    {
+      "canonical": "O=C(O)CCCNC(=O)c1ccccc1NC(=O)CCc1ccccc1",
+      "alternate": "c1c(C(=O)NCCCC(=O)O)c(ccc1)NC(=O)CCc1ccccc1",
+      "formula": "C20H22N2O4",
+      "negatives": [
+        "Cc1ccc(C)c(NC(=O)CN(C)C(=O)C2COc3ccccc3O2)c1"
+      ],
+      "positive_histogram_cosine": 0.9875985980033875,
+      "negative_histogram_cosines": [
+        0.9783356189727783
+      ]
+    },
+    {
+      "canonical": "CN(C)CCCN1C(=O)C(O)=C(C(=O)c2ccncc2)C1c1cccnc1",
+      "alternate": "c1cncc(c1)C1C(C(=O)c2ccncc2)=C(C(N1CCCN(C)C)=O)O",
+      "formula": "C20H22N4O3",
+      "negatives": [
+        "Cc1cc(/C=C2/NC(=O)NC2=O)c(C)n1-c1ccc(N2CCOCC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9973831176757812,
+      "negative_histogram_cosines": [
+        0.9696711897850037
+      ]
+    },
+    {
+      "canonical": "Cc1cc(/C=C2/NC(=O)NC2=O)c(C)n1-c1ccc(N2CCOCC2)cc1",
+      "alternate": "c1(N2CCOCC2)ccc(-n2c(cc(c2C)/C=C2/NC(NC2=O)=O)C)cc1",
+      "formula": "C20H22N4O3",
+      "negatives": [
+        "CN(C)CCCN1C(=O)C(O)=C(C(=O)c2ccncc2)C1c1cccnc1"
+      ],
+      "positive_histogram_cosine": 0.9847372770309448,
+      "negative_histogram_cosines": [
+        0.9572924375534058
+      ]
+    },
+    {
+      "canonical": "O=C(c1ccco1)N1CCCN(Cc2nc(Cc3ccccc3)no2)CC1",
+      "alternate": "c1(CN2CCN(C(=O)c3ccco3)CCC2)nc(no1)Cc1ccccc1",
+      "formula": "C20H22N4O3",
+      "negatives": [
+        "CN(C)CCCN1C(=O)C(O)=C(C(=O)c2ccncc2)C1c1cccnc1"
+      ],
+      "positive_histogram_cosine": 0.9966424703598022,
+      "negative_histogram_cosines": [
+        0.9551736116409302
+      ]
+    },
+    {
+      "canonical": "COc1n[nH]c2cc(NC(=O)N[C@@H](c3ccccc3)C3(O)CCCC3)ncc12",
+      "alternate": "N([C@@H](c1ccccc1)C1(O)CCCC1)C(=O)Nc1ncc2c([nH]nc2OC)c1",
+      "formula": "C20H23N5O3",
+      "negatives": [
+        "C[C@H](Nc1nn(C)c(=O)c2cccnc12)[C@H](c1ccc(C(=O)O)cc1)N(C)C"
+      ],
+      "positive_histogram_cosine": 0.9482141733169556,
+      "negative_histogram_cosines": [
+        0.9806345701217651
+      ]
+    },
+    {
+      "canonical": "C[C@H](Nc1nn(C)c(=O)c2cccnc12)[C@H](c1ccc(C(=O)O)cc1)N(C)C",
+      "alternate": "c1c2c(n(nc(N[C@@H](C)[C@H](c3ccc(cc3)C(=O)O)N(C)C)c2ncc1)C)=O",
+      "formula": "C20H23N5O3",
+      "negatives": [
+        "COc1n[nH]c2cc(NC(=O)N[C@@H](c3ccccc3)C3(O)CCCC3)ncc12"
+      ],
+      "positive_histogram_cosine": 0.9865382313728333,
+      "negative_histogram_cosines": [
+        0.9534494280815125
+      ]
+    },
+    {
+      "canonical": "CC(C)(C)c1ccccc1C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
+      "alternate": "OC(=O)[C@@H](NC(=O)c1c(cccc1)C(C)(C)C)Cc1ccccc1",
+      "formula": "C20H23NO3",
+      "negatives": [
+        "CCCCNCc1cc2c(cc1O)OC=C(c1ccc(O)cc1)C2"
+      ],
+      "positive_histogram_cosine": 0.9973767995834351,
+      "negative_histogram_cosines": [
+        0.9529557824134827
+      ]
+    },
+    {
+      "canonical": "CCCCNCc1cc2c(cc1O)OC=C(c1ccc(O)cc1)C2",
+      "alternate": "c1(c(O)cc2c(c1)CC(=CO2)c1ccc(O)cc1)CNCCCC",
+      "formula": "C20H23NO3",
+      "negatives": [
+        "CC(C)(C)c1ccccc1C(=O)N[C@@H](Cc1ccccc1)C(=O)O"
+      ],
+      "positive_histogram_cosine": 0.9870446920394897,
+      "negative_histogram_cosines": [
+        0.9795037508010864
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(C)c1NC(=O)C1CCN(Cc2ccccc2)C1",
+      "alternate": "C1N(CC(C1)C(Nc1c(cccc1C)C)=O)Cc1ccccc1",
+      "formula": "C20H24N2O",
+      "negatives": [
+        "Cc1ccncc1-c1ccc(C(=O)N2CCCCCCC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9828255772590637,
+      "negative_histogram_cosines": [
+        0.963370144367218
+      ]
+    },
+    {
+      "canonical": "Cc1ccncc1-c1ccc(C(=O)N2CCCCCCC2)cc1",
+      "alternate": "c1(-c2c(ccnc2)C)ccc(cc1)C(N1CCCCCCC1)=O",
+      "formula": "C20H24N2O",
+      "negatives": [
+        "Cc1cccc(C)c1NC(=O)C1CCN(Cc2ccccc2)C1"
+      ],
+      "positive_histogram_cosine": 0.9849686622619629,
+      "negative_histogram_cosines": [
+        0.9863938093185425
+      ]
+    },
+    {
+      "canonical": "COc1ccc(C(=O)NCc2ccc(C)cc2)cc1S(=O)(=O)N1CCCC1",
+      "alternate": "C1CCCN1S(c1cc(ccc1OC)C(=O)NCc1ccc(cc1)C)(=O)=O",
+      "formula": "C20H24N2O4S",
+      "negatives": [
+        "Cc1ccccc1OC(C)C(=O)Nc1ccc(S(=O)(=O)N2CCCC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9876583814620972,
+      "negative_histogram_cosines": [
+        0.9876583814620972
+      ]
+    },
+    {
+      "canonical": "Cc1ccccc1OC(C)C(=O)Nc1ccc(S(=O)(=O)N2CCCC2)cc1",
+      "alternate": "O=S(c1ccc(cc1)NC(C(Oc1c(cccc1)C)C)=O)(=O)N1CCCC1",
+      "formula": "C20H24N2O4S",
+      "negatives": [
+        "COc1ccc(C(=O)NCc2ccc(C)cc2)cc1S(=O)(=O)N1CCCC1"
+      ],
+      "positive_histogram_cosine": 0.9863759279251099,
+      "negative_histogram_cosines": [
+        0.9863759279251099
+      ]
+    },
+    {
+      "canonical": "CC(C)(C)[C@H](NC(=O)n1c(=O)n(CCN2CCCC2)c2ccccc21)C(N)=O",
+      "alternate": "O=c1n(CCN2CCCC2)c2c(n1C(N[C@H](C(=O)N)C(C)(C)C)=O)cccc2",
+      "formula": "C20H29N5O3",
+      "negatives": [
+        "C=Cn1cc(CN2CCC(O)(c3cnc(OCC)nc3OCC)CC2)c(C)n1"
+      ],
+      "positive_histogram_cosine": 1.0,
+      "negative_histogram_cosines": [
+        0.9570759534835815
+      ]
+    },
+    {
+      "canonical": "CC(C)C[C@H](N)C(=O)NS(=O)(=O)OC[C@H]1O[C@@H](CCn2nnc(-c3ccccc3)n2)[C@H](O)[C@@H]1O",
+      "alternate": "C(Cn1nc(nn1)-c1ccccc1)[C@@H]1O[C@H](COS(=O)(=O)NC([C@@H](N)CC(C)C)=O)[C@H]([C@H]1O)O",
+      "formula": "C20H30N6O7S",
+      "negatives": [
+        "CCC(C)C(N)C(=O)NS(=O)(=O)OC[C@H]1O[C@@H](CCn2nnc(-c3ccccc3)n2)[C@H](O)[C@@H]1O"
+      ],
+      "positive_histogram_cosine": 0.9791829586029053,
+      "negative_histogram_cosines": [
+        0.9773356318473816
+      ]
+    },
+    {
+      "canonical": "CCC(C)C(N)C(=O)NS(=O)(=O)OC[C@H]1O[C@@H](CCn2nnc(-c3ccccc3)n2)[C@H](O)[C@@H]1O",
+      "alternate": "N(S(=O)(=O)OC[C@H]1O[C@@H](CCn2nnc(n2)-c2ccccc2)[C@H](O)[C@@H]1O)C(=O)C(N)C(CC)C",
+      "formula": "C20H30N6O7S",
+      "negatives": [
+        "CC(C)C[C@H](N)C(=O)NS(=O)(=O)OC[C@H]1O[C@@H](CCn2nnc(-c3ccccc3)n2)[C@H](O)[C@@H]1O"
+      ],
+      "positive_histogram_cosine": 0.9915337562561035,
+      "negative_histogram_cosines": [
+        0.9875681400299072
+      ]
+    },
+    {
+      "canonical": "Cc1ccc2nc(-c3ccc(F)cc3)n(-c3ccc4c(c3)CC(=O)N4)c2n1",
+      "alternate": "O=C1Nc2ccc(-n3c(nc4ccc(C)nc34)-c3ccc(cc3)F)cc2C1",
+      "formula": "C21H15FN4O",
+      "negatives": [
+        "O=C(N/N=C/c1ccc(F)cc1)c1ccc(-c2nc3ccccc3[nH]2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9978436231613159,
+      "negative_histogram_cosines": [
+        0.9680670499801636
+      ]
+    },
+    {
+      "canonical": "COc1cc(C(=O)Nc2cccc(-c3cn4ccsc4n3)c2)cc(OC)c1OC",
+      "alternate": "c1c(NC(c2cc(c(c(OC)c2)OC)OC)=O)cc(cc1)-c1nc2sccn2c1",
+      "formula": "C21H19N3O4S",
+      "negatives": [
+        "CC(=O)c1cccc(-c2nc(C)c(C(=O)N(CC(=O)O)Cc3ccccn3)s2)c1"
+      ],
+      "positive_histogram_cosine": 0.9726977348327637,
+      "negative_histogram_cosines": [
+        0.9576054215431213
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(C)c(NC(=O)Nc2nnc(SCc3cc(=O)n4cc(C)ccc4n3)s2)c1",
+      "alternate": "c1(cc(C)ccc1C)NC(Nc1nnc(s1)SCc1cc(n2c(ccc(C)c2)n1)=O)=O",
+      "formula": "C21H20N6O2S2",
+      "negatives": [
+        "Cc1cccc(NC(=O)Nc2nnc(SCc3cc(=O)n4cccc(C)c4n3)s2)c1C"
+      ],
+      "positive_histogram_cosine": 0.9710289239883423,
+      "negative_histogram_cosines": [
+        0.964931845664978
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(NC(=O)Nc2nnc(SCc3cc(=O)n4cccc(C)c4n3)s2)c1C",
+      "alternate": "c1(NC(=O)Nc2c(C)c(C)ccc2)sc(SCc2cc(n3c(n2)c(ccc3)C)=O)nn1",
+      "formula": "C21H20N6O2S2",
+      "negatives": [
+        "Cc1ccc(C)c(NC(=O)Nc2nnc(SCc3cc(=O)n4cc(C)ccc4n3)s2)c1"
+      ],
+      "positive_histogram_cosine": 0.9741665124893188,
+      "negative_histogram_cosines": [
+        0.9841547012329102
+      ]
+    },
+    {
+      "canonical": "CON=C(c1ccco1)c1ccccc1COc1cc(C)ccc1C",
+      "alternate": "c1oc(cc1)C(c1c(COc2c(C)ccc(C)c2)cccc1)=NOC",
+      "formula": "C21H21NO3",
+      "negatives": [
+        "COc1c(C)c2c(c3c1c(=O)c1ccccc1n3C)C=CC(C)(C)O2"
+      ],
+      "positive_histogram_cosine": 0.9630028009414673,
+      "negative_histogram_cosines": [
+        0.9616645574569702
+      ]
+    },
+    {
+      "canonical": "O=C(O)C1CCCN(CCN/N=C/c2ccccc2-c2ccccc2Cl)C1",
+      "alternate": "c1(c(/C=N/NCCN2CCCC(C(=O)O)C2)cccc1)-c1ccccc1Cl",
+      "formula": "C21H24ClN3O2",
+      "negatives": [
+        "O=C(CN1CCC(NC(=O)c2ccccc2Cl)CC1)NCc1ccccc1"
+      ],
+      "positive_histogram_cosine": 0.9746862649917603,
+      "negative_histogram_cosines": [
+        0.9891574382781982
+      ]
+    },
+    {
+      "canonical": "CC(C)CCNC(=O)c1ccc2nc(CCc3ccccc3)oc2c1",
+      "alternate": "O=C(NCCC(C)C)c1cc2c(cc1)nc(CCc1ccccc1)o2",
+      "formula": "C21H24N2O2",
+      "negatives": [
+        "CCOc1ccc(-c2nc(CNC(C)c3ccc(C)cc3)co2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9828430414199829,
+      "negative_histogram_cosines": [
+        0.9705392718315125
+      ]
+    },
+    {
+      "canonical": "CCOc1ccc(-c2nc(CNC(C)c3ccc(C)cc3)co2)cc1",
+      "alternate": "c1(OCC)ccc(-c2occ(CNC(C)c3ccc(C)cc3)n2)cc1",
+      "formula": "C21H24N2O2",
+      "negatives": [
+        "CC(C)CCNC(=O)c1ccc2nc(CCc3ccccc3)oc2c1"
+      ],
+      "positive_histogram_cosine": 0.9972621202468872,
+      "negative_histogram_cosines": [
+        0.9747506380081177
+      ]
+    },
+    {
+      "canonical": "CCCn1c(=O)cc(C(=O)NC2CC3CCC(C2)N3C)c2ccccc21",
+      "alternate": "c1cccc2n(c(cc(c12)C(=O)NC1CC2CCC(N2C)C1)=O)CCC",
+      "formula": "C21H27N3O2",
+      "negatives": [
+        "Cc1cc(NC(=O)C2CC2)ncc1NC(=O)C12CC3CC(CC(C3)C1)C2"
+      ],
+      "positive_histogram_cosine": 0.9845963716506958,
+      "negative_histogram_cosines": [
+        0.9520752429962158
+      ]
+    },
+    {
+      "canonical": "O=C(/C=C/c1ccccc1)Nc1ccc2oc(-c3ccccc3Cl)nc2c1",
+      "alternate": "Clc1c(cccc1)-c1oc2c(n1)cc(cc2)NC(=O)/C=C/c1ccccc1",
+      "formula": "C22H15ClN2O2",
+      "negatives": [
+        "O=C(Nc1cccnc1Oc1ccc(Cl)cc1)c1cccc2ccccc12"
+      ],
+      "positive_histogram_cosine": 0.9829435348510742,
+      "negative_histogram_cosines": [
+        0.9758621454238892
+      ]
+    },
+    {
+      "canonical": "O=C(Nc1cccnc1Oc1ccc(Cl)cc1)c1cccc2ccccc12",
+      "alternate": "c1c(C(=O)Nc2c(Oc3ccc(Cl)cc3)nccc2)c2ccccc2cc1",
+      "formula": "C22H15ClN2O2",
+      "negatives": [
+        "O=C(/C=C/c1ccccc1)Nc1ccc2oc(-c3ccccc3Cl)nc2c1"
+      ],
+      "positive_histogram_cosine": 0.9683471918106079,
+      "negative_histogram_cosines": [
+        0.9698028564453125
+      ]
+    },
+    {
+      "canonical": "COc1ccc(NC(=O)c2ccccc2NC(=O)c2ccccc2C(=O)O)cc1",
+      "alternate": "c1(C(O)=O)c(cccc1)C(=O)Nc1c(cccc1)C(=O)Nc1ccc(cc1)OC",
+      "formula": "C22H18N2O5",
+      "negatives": [
+        "COc1ccccc1NC(=O)c1ccccc1NC(=O)c1ccccc1C(=O)O"
+      ],
+      "positive_histogram_cosine": 0.9505296945571899,
+      "negative_histogram_cosines": [
+        0.9695897698402405
+      ]
+    },
+    {
+      "canonical": "COc1ccccc1NC(=O)c1ccccc1NC(=O)c1ccccc1C(=O)O",
+      "alternate": "C(Nc1c(cccc1)OC)(=O)c1c(NC(c2ccccc2C(=O)O)=O)cccc1",
+      "formula": "C22H18N2O5",
+      "negatives": [
+        "COc1ccc(NC(=O)c2ccccc2NC(=O)c2ccccc2C(=O)O)cc1"
+      ],
+      "positive_histogram_cosine": 0.9720381498336792,
+      "negative_histogram_cosines": [
+        0.9831938743591309
+      ]
+    },
+    {
+      "canonical": "CC(=O)Nc1ccc(Nc2cc(C)nc3c(-c4ccc(Cl)cc4)c(C)nn23)cc1",
+      "alternate": "c1(nn2c(cc(nc2c1-c1ccc(cc1)Cl)C)Nc1ccc(cc1)NC(C)=O)C",
+      "formula": "C22H20ClN5O",
+      "negatives": [
+        "Cc1cc(/C=N/n2cnnc2)c(C)n1-c1ccc(OCc2ccc(Cl)cc2)cc1",
+        "Cc1cccc2cc([C@H](C)Nc3nc(N)ncc3Cl)n(-c3ccccc3)c(=O)c12"
+      ],
+      "positive_histogram_cosine": 0.9745721220970154,
+      "negative_histogram_cosines": [
+        0.9769144058227539,
+        0.9579138159751892
+      ]
+    },
+    {
+      "canonical": "Cc1cccc2cc([C@H](C)Nc3nc(N)ncc3Cl)n(-c3ccccc3)c(=O)c12",
+      "alternate": "c1cc(ccc1)-n1c(=O)c2c(cc1[C@H](C)Nc1c(Cl)cnc(n1)N)cccc2C",
+      "formula": "C22H20ClN5O",
+      "negatives": [
+        "Cc1cc(/C=N/n2cnnc2)c(C)n1-c1ccc(OCc2ccc(Cl)cc2)cc1",
+        "CC(=O)Nc1ccc(Nc2cc(C)nc3c(-c4ccc(Cl)cc4)c(C)nn23)cc1"
+      ],
+      "positive_histogram_cosine": 0.9661003947257996,
+      "negative_histogram_cosines": [
+        0.9732752442359924,
+        0.9705186486244202
+      ]
+    },
+    {
+      "canonical": "Cc1n[nH]c(C)c1-c1cccc(C(=O)N2CC(c3ccc(C#N)cc3)C2)c1",
+      "alternate": "c1cc(ccc1C#N)C1CN(C(c2cccc(c2)-c2c(C)[nH]nc2C)=O)C1",
+      "formula": "C22H20N4O",
+      "negatives": [
+        "Cc1nc2c(C)cccc2cc1C(=O)N/N=C/c1c(C)[nH]c2ccccc12",
+        "O=C(N/N=C/C1CC=CCC1)c1cc(-c2cccnc2)nc2ccccc12"
+      ],
+      "positive_histogram_cosine": 0.9891595840454102,
+      "negative_histogram_cosines": [
+        0.9696801900863647,
+        0.956180214881897
+      ]
+    },
+    {
+      "canonical": "Cc1nc2c(C)cccc2cc1C(=O)N/N=C/c1c(C)[nH]c2ccccc12",
+      "alternate": "c1(C)[nH]c2c(cccc2)c1/C=N/NC(c1cc2c(c(C)ccc2)nc1C)=O",
+      "formula": "C22H20N4O",
+      "negatives": [
+        "Cc1n[nH]c(C)c1-c1cccc(C(=O)N2CC(c3ccc(C#N)cc3)C2)c1",
+        "O=C(N/N=C/C1CC=CCC1)c1cc(-c2cccnc2)nc2ccccc12"
+      ],
+      "positive_histogram_cosine": 0.9907929301261902,
+      "negative_histogram_cosines": [
+        0.972728967666626,
+        0.9520888328552246
+      ]
+    },
+    {
+      "canonical": "O=C(N/N=C/C1CC=CCC1)c1cc(-c2cccnc2)nc2ccccc12",
+      "alternate": "c1(cc(C(N/N=C/C2CC=CCC2)=O)c2ccccc2n1)-c1cccnc1",
+      "formula": "C22H20N4O",
+      "negatives": [
+        "Cc1nc2c(C)cccc2cc1C(=O)N/N=C/c1c(C)[nH]c2ccccc12",
+        "Cc1n[nH]c(C)c1-c1cccc(C(=O)N2CC(c3ccc(C#N)cc3)C2)c1"
+      ],
+      "positive_histogram_cosine": 0.9970671534538269,
+      "negative_histogram_cosines": [
+        0.9703797698020935,
+        0.9577867388725281
+      ]
+    },
+    {
+      "canonical": "Nc1ncc(-c2ccc(C(=O)O)cc2)nc1-c1ccc(C(=O)N2CCOCC2)cc1",
+      "alternate": "c1cc(ccc1C(N1CCOCC1)=O)-c1c(ncc(n1)-c1ccc(C(=O)O)cc1)N",
+      "formula": "C22H20N4O4",
+      "negatives": [
+        "CC(=O)N1N=C(c2ccc(-n3c(C)ccc3C)cc2)OC1c1cccc([N+](=O)[O-])c1"
+      ],
+      "positive_histogram_cosine": 0.9626123905181885,
+      "negative_histogram_cosines": [
+        0.9601659774780273
+      ]
+    },
+    {
+      "canonical": "CCC(C)NS(=O)(=O)c1ccc(-c2ccsc2)c(NC(=O)Nc2cccc(C(F)(F)F)c2)c1",
+      "alternate": "FC(F)(F)c1cccc(NC(=O)Nc2c(-c3ccsc3)ccc(c2)S(=O)(=O)NC(CC)C)c1",
+      "formula": "C22H22F3N3O3S2",
+      "negatives": [
+        "CCCCNS(=O)(=O)c1ccc(-c2ccsc2)c(NC(=O)Nc2cccc(C(F)(F)F)c2)c1"
+      ],
+      "positive_histogram_cosine": 0.9921720623970032,
+      "negative_histogram_cosines": [
+        0.9901830554008484
+      ]
+    },
+    {
+      "canonical": "CCCCNS(=O)(=O)c1ccc(-c2ccsc2)c(NC(=O)Nc2cccc(C(F)(F)F)c2)c1",
+      "alternate": "N(C(Nc1cc(S(NCCCC)(=O)=O)ccc1-c1ccsc1)=O)c1cc(ccc1)C(F)(F)F",
+      "formula": "C22H22F3N3O3S2",
+      "negatives": [
+        "CCC(C)NS(=O)(=O)c1ccc(-c2ccsc2)c(NC(=O)Nc2cccc(C(F)(F)F)c2)c1"
+      ],
+      "positive_histogram_cosine": 0.9672762155532837,
+      "negative_histogram_cosines": [
+        0.9664238691329956
+      ]
+    },
+    {
+      "canonical": "COc1ccc2c(c1)CC[C@H]1C2CCCN1C(=O)c1ccc2nc[nH]c2c1",
+      "alternate": "c1(cc2c(cc1)nc[nH]2)C(N1CCCC2c3c(cc(cc3)OC)CC[C@@H]21)=O",
+      "formula": "C22H23N3O2",
+      "negatives": [
+        "CCCCCCC(C)c1ccc2c(c1)C(=O)c1nc3ccncc3c(=O)n1-2"
+      ],
+      "positive_histogram_cosine": 0.9619888067245483,
+      "negative_histogram_cosines": [
+        0.9635785222053528
+      ]
+    },
+    {
+      "canonical": "OCC1CCCN(c2cccnc2Oc2ccc(Nc3ccccn3)cc2)C1",
+      "alternate": "c1cnc(c(N2CCCC(C2)CO)c1)Oc1ccc(cc1)Nc1ncccc1",
+      "formula": "C22H24N4O2",
+      "negatives": [
+        "COc1ncccc1C(=O)NC1CCCc2c1cnn2-c1cc(C)cc(C)c1"
+      ],
+      "positive_histogram_cosine": 0.9565668106079102,
+      "negative_histogram_cosines": [
+        0.9820013642311096
+      ]
+    },
+    {
+      "canonical": "CCc1c(C)nc2ncnn2c1N1CCC(C(=O)NCc2ccc3c(c2)OCO3)CC1",
+      "alternate": "c12n(ncn2)c(N2CCC(C(NCc3ccc4c(c3)OCO4)=O)CC2)c(CC)c(n1)C",
+      "formula": "C22H26N6O3",
+      "negatives": [
+        "Cc1noc(C)c1Cn1cc(N2C(=O)CN(Cc3cccc(CN(C)C)c3)C2=O)cn1"
+      ],
+      "positive_histogram_cosine": 0.9677629470825195,
+      "negative_histogram_cosines": [
+        0.9733484983444214
+      ]
+    },
+    {
+      "canonical": "Cc1noc(C)c1Cn1cc(N2C(=O)CN(Cc3cccc(CN(C)C)c3)C2=O)cn1",
+      "alternate": "c1(N2C(CN(C2=O)Cc2cc(CN(C)C)ccc2)=O)cnn(Cc2c(C)noc2C)c1",
+      "formula": "C22H26N6O3",
+      "negatives": [
+        "CCc1c(C)nc2ncnn2c1N1CCC(C(=O)NCc2ccc3c(c2)OCO3)CC1"
+      ],
+      "positive_histogram_cosine": 0.9679136276245117,
+      "negative_histogram_cosines": [
+        0.9546602964401245
+      ]
+    },
+    {
+      "canonical": "CCCN1CCc2cc(OC)c(OC)c3c2C1Cc1ccccc1C3",
+      "alternate": "c1c(c(c2Cc3c(cccc3)CC3N(CCc1c23)CCC)OC)OC",
+      "formula": "C22H27NO2",
+      "negatives": [
+        "COCOc1ccc2c(c1)C1(c3ccccc3)CCN(C)C(C2)C1C"
+      ],
+      "positive_histogram_cosine": 0.9735130667686462,
+      "negative_histogram_cosines": [
+        0.9868852496147156
+      ]
+    },
+    {
+      "canonical": "COCOc1ccc2c(c1)C1(c3ccccc3)CCN(C)C(C2)C1C",
+      "alternate": "O(c1cc2C3(c4ccccc4)CCN(C(Cc2cc1)C3C)C)COC",
+      "formula": "C22H27NO2",
+      "negatives": [
+        "CCCN1CCc2cc(OC)c(OC)c3c2C1Cc1ccccc1C3"
+      ],
+      "positive_histogram_cosine": 0.986798107624054,
+      "negative_histogram_cosines": [
+        0.9726911187171936
+      ]
+    },
+    {
+      "canonical": "CN(C)S(=O)(=O)c1ccc(CCNC(=O)N2CCC(c3ccccc3)CC2)cc1",
+      "alternate": "c1cc(ccc1)C1CCN(CC1)C(NCCc1ccc(S(N(C)C)(=O)=O)cc1)=O",
+      "formula": "C22H29N3O3S",
+      "negatives": [
+        "Cc1ccc(-c2nn(C)c(=O)c3c2CCCC3)cc1S(=O)(=O)NC1CCCCC1"
+      ],
+      "positive_histogram_cosine": 0.9679653644561768,
+      "negative_histogram_cosines": [
+        0.9539815187454224
+      ]
+    },
+    {
+      "canonical": "Cc1ccc(-c2nn(C)c(=O)c3c2CCCC3)cc1S(=O)(=O)NC1CCCCC1",
+      "alternate": "c1(c2CCCCc2c(nn1C)-c1cc(c(cc1)C)S(NC1CCCCC1)(=O)=O)=O",
+      "formula": "C22H29N3O3S",
+      "negatives": [
+        "CN(C)S(=O)(=O)c1ccc(CCNC(=O)N2CCC(c3ccccc3)CC2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9875491261482239,
+      "negative_histogram_cosines": [
+        0.9503434896469116
+      ]
+    },
+    {
+      "canonical": "CCCCCCc1nc2cc(/C=C/C(=O)NO)ccn2c1NCCC(=O)N(C)CC#N",
+      "alternate": "c1(CCCCCC)c(n2ccc(cc2n1)/C=C/C(NO)=O)NCCC(N(C)CC#N)=O",
+      "formula": "C22H30N6O3",
+      "negatives": [
+        "O=C(CCCCCCNC(=O)c1cnc(N2CCN(c3ccccc3)CC2)nc1)NO"
+      ],
+      "positive_histogram_cosine": 0.9907851219177246,
+      "negative_histogram_cosines": [
+        0.9552270174026489
+      ]
+    },
+    {
+      "canonical": "O=C(CCCCCCNC(=O)c1cnc(N2CCN(c3ccccc3)CC2)nc1)NO",
+      "alternate": "O=C(NCCCCCCC(NO)=O)c1cnc(N2CCN(CC2)c2ccccc2)nc1",
+      "formula": "C22H30N6O3",
+      "negatives": [
+        "CCCCCCc1nc2cc(/C=C/C(=O)NO)ccn2c1NCCC(=O)N(C)CC#N"
+      ],
+      "positive_histogram_cosine": 0.9877671003341675,
+      "negative_histogram_cosines": [
+        0.9599836468696594
+      ]
+    },
+    {
+      "canonical": "Cc1nccc2c1[nH]c1ccc(OCCNC(=O)/C=C/c3ccc(F)cc3)cc12",
+      "alternate": "c1(ccc(cc1)/C=C/C(NCCOc1ccc2[nH]c3c(ccnc3C)c2c1)=O)F",
+      "formula": "C23H20FN3O2",
+      "negatives": [
+        "O=C(CN1C(=O)c2cccc3cccc1c23)N1CCN(c2ccc(F)cc2)CC1"
+      ],
+      "positive_histogram_cosine": 0.9976249933242798,
+      "negative_histogram_cosines": [
+        0.9736118912696838
+      ]
+    },
+    {
+      "canonical": "O=C(CN1C(=O)c2cccc3cccc1c23)N1CCN(c2ccc(F)cc2)CC1",
+      "alternate": "c1ccc2c3c(cccc31)N(CC(=O)N1CCN(c3ccc(cc3)F)CC1)C2=O",
+      "formula": "C23H20FN3O2",
+      "negatives": [
+        "Cc1nccc2c1[nH]c1ccc(OCCNC(=O)/C=C/c3ccc(F)cc3)cc12"
+      ],
+      "positive_histogram_cosine": 0.9877500534057617,
+      "negative_histogram_cosines": [
+        0.9639481902122498
+      ]
+    },
+    {
+      "canonical": "COc1ccc(C2(c3cccc(-c4cccnc4)c3)N=C(N)N(C)C2=O)cc1C",
+      "alternate": "CN1C(C(c2cc(ccc2)-c2cnccc2)(c2cc(C)c(cc2)OC)N=C1N)=O",
+      "formula": "C23H22N4O2",
+      "negatives": [
+        "O=C(NCCc1ccccn1)c1ccc(NC(=O)N2Cc3ccccc3C2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9713481664657593,
+      "negative_histogram_cosines": [
+        0.9522700309753418
+      ]
+    },
+    {
+      "canonical": "O=C(NCCc1ccccn1)c1ccc(NC(=O)N2Cc3ccccc3C2)cc1",
+      "alternate": "c1cccc(CCNC(=O)c2ccc(NC(=O)N3Cc4c(C3)cccc4)cc2)n1",
+      "formula": "C23H22N4O2",
+      "negatives": [
+        "COc1ccc(C2(c3cccc(-c4cccnc4)c3)N=C(N)N(C)C2=O)cc1C"
+      ],
+      "positive_histogram_cosine": 0.9802967309951782,
+      "negative_histogram_cosines": [
+        0.9987796545028687
+      ]
+    },
+    {
+      "canonical": "O=S(=O)(c1ccc2c(c1)c(Nc1ccc(F)cc1)nn2C1CC1)N1CCC2(CC1)OCCO2",
+      "alternate": "C1C(n2c3ccc(S(=O)(=O)N4CCC5(CC4)OCCO5)cc3c(n2)Nc2ccc(cc2)F)C1",
+      "formula": "C23H25FN4O4S",
+      "negatives": [
+        "COC[C@@H]1[C@H](C)n2cc(-c3nnc(Cc4ccc(F)cc4)s3)c(=O)c(O)c2C(=O)N1C(C)C"
+      ],
+      "positive_histogram_cosine": 0.943476676940918,
+      "negative_histogram_cosines": [
+        0.9606857299804688
+      ]
+    },
+    {
+      "canonical": "CN1CC(c2ccccc2)CC2(CCN(C(=O)c3ccccc3)CC2)C1",
+      "alternate": "c1cc(ccc1)C(=O)N1CCC2(CC(c3ccccc3)CN(C2)C)CC1",
+      "formula": "C23H28N2O",
+      "negatives": [
+        "Cc1cc(C)c2c(c1)c(=O)c1ccccc1n2CCCN1CCCCC1"
+      ],
+      "positive_histogram_cosine": 0.9854726791381836,
+      "negative_histogram_cosines": [
+        0.9706224203109741
+      ]
+    },
+    {
+      "canonical": "Cc1cc(C)c2c(c1)c(=O)c1ccccc1n2CCCN1CCCCC1",
+      "alternate": "c12c(cccc2)n(c2c(cc(C)cc2C)c1=O)CCCN1CCCCC1",
+      "formula": "C23H28N2O",
+      "negatives": [
+        "CN1CC(c2ccccc2)CC2(CCN(C(=O)c3ccccc3)CC2)C1"
+      ],
+      "positive_histogram_cosine": 0.9850696921348572,
+      "negative_histogram_cosines": [
+        0.9820391535758972
+      ]
+    },
+    {
+      "canonical": "CCC(C)(C(=O)Nc1ccccc1C)N(C(=O)CNC(C)=O)c1ccc(C)cc1",
+      "alternate": "c1cc(C)ccc1N(C(=O)CNC(C)=O)C(C)(C(=O)Nc1ccccc1C)CC",
+      "formula": "C23H29N3O3",
+      "negatives": [
+        "CN(C(=O)CC(=O)NCc1ccccc1)[C@H](CN1CC[C@H](O)C1)c1ccccc1"
+      ],
+      "positive_histogram_cosine": 1.0,
+      "negative_histogram_cosines": [
+        0.9637423753738403
+      ]
+    },
+    {
+      "canonical": "Cc1ccn2c(CNC(C)CCn3cccn3)c(C(=O)N3CCCCCC3)nc2c1",
+      "alternate": "c1(C(N2CCCCCC2)=O)nc2cc(C)ccn2c1CNC(CCn1nccc1)C",
+      "formula": "C23H32N6O",
+      "negatives": [
+        "NC(=O)NCCCCN(C[C@H]1Cc2ncccc2CN1)[C@H]1CCCc2cccnc21"
+      ],
+      "positive_histogram_cosine": 0.9658746719360352,
+      "negative_histogram_cosines": [
+        0.9544779658317566
+      ]
+    },
+    {
+      "canonical": "NC(=O)NCCCCN(C[C@H]1Cc2ncccc2CN1)[C@H]1CCCc2cccnc21",
+      "alternate": "C1c2cccnc2C[C@H](CN(CCCCNC(=O)N)[C@H]2CCCc3cccnc23)N1",
+      "formula": "C23H32N6O",
+      "negatives": [
+        "Cc1ccn2c(CNC(C)CCn3cccn3)c(C(=O)N3CCCCCC3)nc2c1"
+      ],
+      "positive_histogram_cosine": 0.9856362342834473,
+      "negative_histogram_cosines": [
+        0.9511533379554749
+      ]
+    },
+    {
+      "canonical": "O=C(COc1ccc(F)cc1)Nc1ccccc1C(=O)OCc1cc(=O)n2nc(C3CC3)sc2n1",
+      "alternate": "s1c2nc(cc(=O)n2nc1C1CC1)COC(=O)c1c(NC(=O)COc2ccc(F)cc2)cccc1",
+      "formula": "C24H19FN4O5S",
+      "negatives": [
+        "O=C(COc1ccccc1F)Nc1ccccc1C(=O)OCc1cc(=O)n2nc(C3CC3)sc2n1"
+      ],
+      "positive_histogram_cosine": 0.9903165698051453,
+      "negative_histogram_cosines": [
+        0.9846823811531067
+      ]
+    },
+    {
+      "canonical": "O=C(COc1ccccc1F)Nc1ccccc1C(=O)OCc1cc(=O)n2nc(C3CC3)sc2n1",
+      "alternate": "O(c1c(cccc1)F)CC(=O)Nc1ccccc1C(=O)OCc1nc2sc(nn2c(c1)=O)C1CC1",
+      "formula": "C24H19FN4O5S",
+      "negatives": [
+        "O=C(COc1ccc(F)cc1)Nc1ccccc1C(=O)OCc1cc(=O)n2nc(C3CC3)sc2n1"
+      ],
+      "positive_histogram_cosine": 0.9858272075653076,
+      "negative_histogram_cosines": [
+        0.9910649061203003
+      ]
+    },
+    {
+      "canonical": "Nc1nn(Cc2ccc(COc3ncccn3)cc2)cc1C(=O)NCCOc1cccc(Cl)c1",
+      "alternate": "c1cc(ccc1COc1ncccn1)Cn1nc(c(c1)C(=O)NCCOc1cc(Cl)ccc1)N",
+      "formula": "C24H23ClN6O3",
+      "negatives": [
+        "Nc1nn(Cc2ccc(Cn3cccnc3=O)cc2)cc1C(=O)NCCOc1cccc(Cl)c1"
+      ],
+      "positive_histogram_cosine": 0.9762200117111206,
+      "negative_histogram_cosines": [
+        0.9751548767089844
+      ]
+    },
+    {
+      "canonical": "Nc1nn(Cc2ccc(Cn3cccnc3=O)cc2)cc1C(=O)NCCOc1cccc(Cl)c1",
+      "alternate": "c1(ccc(Cn2nc(c(C(=O)NCCOc3cccc(c3)Cl)c2)N)cc1)Cn1cccnc1=O",
+      "formula": "C24H23ClN6O3",
+      "negatives": [
+        "Nc1nn(Cc2ccc(COc3ncccn3)cc2)cc1C(=O)NCCOc1cccc(Cl)c1"
+      ],
+      "positive_histogram_cosine": 0.9928832054138184,
+      "negative_histogram_cosines": [
+        0.9919955730438232
+      ]
+    },
+    {
+      "canonical": "Cc1[nH]n(-c2ccc([N+](=O)[O-])cc2)c(=O)c1/C=N/CCN1CCN(C(=O)c2ccc(F)cc2)CC1",
+      "alternate": "c1c(ccc(c1)F)C(=O)N1CCN(CC/N=C/c2c([nH]n(c2=O)-c2ccc([N+](=O)[O-])cc2)C)CC1",
+      "formula": "C24H25FN6O4",
+      "negatives": [
+        "Cc1nn(-c2ccc([N+](=O)[O-])cc2)c(O)c1/C=N/CCN1CCN(C(=O)c2ccccc2F)CC1"
+      ],
+      "positive_histogram_cosine": 0.9985171556472778,
+      "negative_histogram_cosines": [
+        0.9908462762832642
+      ]
+    },
+    {
+      "canonical": "Cc1nn(-c2ccc([N+](=O)[O-])cc2)c(O)c1/C=N/CCN1CCN(C(=O)c2ccccc2F)CC1",
+      "alternate": "n1(-c2ccc(cc2)[N+]([O-])=O)c(c(/C=N/CCN2CCN(C(c3ccccc3F)=O)CC2)c(C)n1)O",
+      "formula": "C24H25FN6O4",
+      "negatives": [
+        "Cc1[nH]n(-c2ccc([N+](=O)[O-])cc2)c(=O)c1/C=N/CCN1CCN(C(=O)c2ccc(F)cc2)CC1"
+      ],
+      "positive_histogram_cosine": 0.9850525856018066,
+      "negative_histogram_cosines": [
+        0.9865198135375977
+      ]
+    },
+    {
+      "canonical": "COc1ccc(CNC(=O)C(=O)c2cn(CC(=O)N3CCCC3)c3ccccc23)cc1",
+      "alternate": "C(C(=O)NCc1ccc(OC)cc1)(c1c2c(n(CC(=O)N3CCCC3)c1)cccc2)=O",
+      "formula": "C24H25N3O4",
+      "negatives": [
+        "CC1(C)OC2(CCN(C3=NC(=O)C4(Cc5cccc(O)c5C4)O3)CC2)c2cccnc21"
+      ],
+      "positive_histogram_cosine": 0.982707679271698,
+      "negative_histogram_cosines": [
+        0.9578601121902466
+      ]
+    },
+    {
+      "canonical": "CC[C@@H](NCCCn1ccc(NC(=O)OCc2ccccc2)nc1=O)c1ccccc1",
+      "alternate": "C(n1ccc(NC(=O)OCc2ccccc2)nc1=O)CCN[C@@H](c1ccccc1)CC",
+      "formula": "C24H28N4O3",
+      "negatives": [
+        "COCC[C@H]1CN(C(=O)c2cccc3ccccc23)CCN1C(=O)CCc1c[nH]cn1",
+        "CCn1c(=O)c(C)nc2cc(C(=O)N3CCN(Cc4ccc(OC)cc4)CC3)ccc21"
+      ],
+      "positive_histogram_cosine": 0.997613787651062,
+      "negative_histogram_cosines": [
+        0.9643969535827637,
+        0.9565402269363403
+      ]
+    },
+    {
+      "canonical": "COCC[C@H]1CN(C(=O)c2cccc3ccccc23)CCN1C(=O)CCc1c[nH]cn1",
+      "alternate": "c1cccc2c1cccc2C(=O)N1CCN(C(=O)CCc2nc[nH]c2)[C@H](C1)CCOC",
+      "formula": "C24H28N4O3",
+      "negatives": [
+        "CC[C@@H](NCCCn1ccc(NC(=O)OCc2ccccc2)nc1=O)c1ccccc1",
+        "CCn1c(=O)c(C)nc2cc(C(=O)N3CCN(Cc4ccc(OC)cc4)CC3)ccc21"
+      ],
+      "positive_histogram_cosine": 0.9871576428413391,
+      "negative_histogram_cosines": [
+        0.9638274908065796,
+        0.9510382413864136
+      ]
+    },
+    {
+      "canonical": "Cc1cccc2c(CCCN3CCN(c4cccc5c4OCCO5)CC3)c[nH]c12",
+      "alternate": "C(CCc1c[nH]c2c(cccc12)C)N1CCN(c2cccc3c2OCCO3)CC1",
+      "formula": "C24H29N3O2",
+      "negatives": [
+        "C=CCN1CC(CN2CCN(C(c3ccccc3)c3ccccc3)CC2)OC1=O"
+      ],
+      "positive_histogram_cosine": 0.9748885631561279,
+      "negative_histogram_cosines": [
+        0.9593119621276855
+      ]
+    },
+    {
+      "canonical": "CCCOc1ccc(N2CCC(Oc3ccc([C@H](C)NC(C)=O)cc3)C2)c(C)c1",
+      "alternate": "c1cc(ccc1[C@H](C)NC(C)=O)OC1CCN(c2c(cc(OCCC)cc2)C)C1",
+      "formula": "C24H32N2O3",
+      "negatives": [
+        "CCc1ccc(CN2CCCC(CNC(=O)c3cccc(OC)c3OC)C2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9898988008499146,
+      "negative_histogram_cosines": [
+        0.9755038022994995
+      ]
+    },
+    {
+      "canonical": "CCc1ccc(CN2CCCC(CNC(=O)c3cccc(OC)c3OC)C2)cc1",
+      "alternate": "C1CN(CC(CNC(=O)c2c(OC)c(OC)ccc2)C1)Cc1ccc(cc1)CC",
+      "formula": "C24H32N2O3",
+      "negatives": [
+        "CCCOc1ccc(N2CCC(Oc3ccc([C@H](C)NC(C)=O)cc3)C2)c(C)c1"
+      ],
+      "positive_histogram_cosine": 0.9804431200027466,
+      "negative_histogram_cosines": [
+        0.9847067594528198
+      ]
+    },
+    {
+      "canonical": "C=CC(=O)N1CC[C@@H](n2c(=O)n(-c3ccc(Oc4ccccc4)c(Cl)c3)c3cnccc32)C1",
+      "alternate": "c1cc2c(n(-c3ccc(c(Cl)c3)Oc3ccccc3)c(n2[C@@H]2CCN(C2)C(=O)C=C)=O)cn1",
+      "formula": "C25H21ClN4O3",
+      "negatives": [
+        "COc1ccc(Cl)cc1NC(=O)CN(C)C(=O)c1cc(-c2ccncc2)nc2ccccc12"
+      ],
+      "positive_histogram_cosine": 0.991262674331665,
+      "negative_histogram_cosines": [
+        0.9583101272583008
+      ]
+    },
+    {
+      "canonical": "COc1ccc(Cl)cc1NC(=O)CN(C)C(=O)c1cc(-c2ccncc2)nc2ccccc12",
+      "alternate": "c1c(ccnc1)-c1nc2c(c(C(N(C)CC(=O)Nc3cc(ccc3OC)Cl)=O)c1)cccc2",
+      "formula": "C25H21ClN4O3",
+      "negatives": [
+        "C=CC(=O)N1CC[C@@H](n2c(=O)n(-c3ccc(Oc4ccccc4)c(Cl)c3)c3cnccc32)C1"
+      ],
+      "positive_histogram_cosine": 0.9863667488098145,
+      "negative_histogram_cosines": [
+        0.9723140597343445
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(CC(=O)Nc2ccc(NC(=O)[C@@H](N)CS)cc2C(=O)c2ccccc2)c1",
+      "alternate": "c1c(cccc1CC(=O)Nc1ccc(NC(=O)[C@@H](N)CS)cc1C(c1ccccc1)=O)C",
+      "formula": "C25H25N3O3S",
+      "negatives": [
+        "O=S(=O)(c1cccc2ccccc12)c1cccc2oc(N3CCN(C4CCC4)CC3)nc12"
+      ],
+      "positive_histogram_cosine": 0.9686240553855896,
+      "negative_histogram_cosines": [
+        0.9507076740264893
+      ]
+    },
+    {
+      "canonical": "O=S(=O)(c1cccc2ccccc12)c1cccc2oc(N3CCN(C4CCC4)CC3)nc12",
+      "alternate": "c1c(c2c(cc1)oc(N1CCN(CC1)C1CCC1)n2)S(=O)(=O)c1c2c(cccc2)ccc1",
+      "formula": "C25H25N3O3S",
+      "negatives": [
+        "Cc1cccc(CC(=O)Nc2ccc(NC(=O)[C@@H](N)CS)cc2C(=O)c2ccccc2)c1"
+      ],
+      "positive_histogram_cosine": 0.962984561920166,
+      "negative_histogram_cosines": [
+        0.9512070417404175
+      ]
+    },
+    {
+      "canonical": "COc1cccc2c1CCC1CN(CCn3c(=O)[nH]c4c([nH]c5ccccc54)c3=O)CC21",
+      "alternate": "C12c3c(CCC2CN(CCn2c(=O)[nH]c4c([nH]c5ccccc54)c2=O)C1)c(OC)ccc3",
+      "formula": "C25H26N4O3",
+      "negatives": [
+        "Cc1ccc(/C(=N/O)N2CCCN(C)CC2)c(Oc2ccc3oc4ccccc4c3c2)n1"
+      ],
+      "positive_histogram_cosine": 0.982390820980072,
+      "negative_histogram_cosines": [
+        0.9608104228973389
+      ]
+    },
+    {
+      "canonical": "O=C(CN1CCN(Cc2ccccc2)CC1)Nc1ccccc1Oc1ccccc1",
+      "alternate": "c1c(NC(CN2CCN(Cc3ccccc3)CC2)=O)c(Oc2ccccc2)ccc1",
+      "formula": "C25H27N3O2",
+      "negatives": [
+        "Cc1ccc(CCNC(=O)c2cccc(Cc3n[nH]c(=O)c4c3CCCC4)c2)cc1"
+      ],
+      "positive_histogram_cosine": 0.9635934829711914,
+      "negative_histogram_cosines": [
+        0.968023955821991
+      ]
+    },
+    {
+      "canonical": "CC1(C)Oc2ccc(C(=O)N3CCCCC3)cc2N(CC(=O)NCc2ccccc2)C1=O",
+      "alternate": "O=C1C(C)(C)Oc2ccc(C(=O)N3CCCCC3)cc2N1CC(NCc1ccccc1)=O",
+      "formula": "C25H29N3O4",
+      "negatives": [
+        "COc1ccc(-c2ccccc2)cc1C(=O)CCCCN1CCC2(CC1)NC(=O)NC2=O"
+      ],
+      "positive_histogram_cosine": 0.9904989004135132,
+      "negative_histogram_cosines": [
+        0.9868524074554443
+      ]
+    },
+    {
+      "canonical": "COc1ccc(-c2ccccc2)cc1C(=O)CCCCN1CCC2(CC1)NC(=O)NC2=O",
+      "alternate": "N1C(=O)C2(CCN(CC2)CCCCC(c2c(ccc(-c3ccccc3)c2)OC)=O)NC1=O",
+      "formula": "C25H29N3O4",
+      "negatives": [
+        "CC1(C)Oc2ccc(C(=O)N3CCCCC3)cc2N(CC(=O)NCc2ccccc2)C1=O"
+      ],
+      "positive_histogram_cosine": 0.9819947481155396,
+      "negative_histogram_cosines": [
+        0.996884286403656
+      ]
+    },
+    {
+      "canonical": "Cc1cc(-c2nnc(NC3N=C(c4ccccc4)c4ccccc4NC3=O)o2)ccc1-n1cncn1",
+      "alternate": "c12c(C(=NC(C(=O)N2)Nc2oc(-c3ccc(-n4cncn4)c(c3)C)nn2)c2ccccc2)cccc1",
+      "formula": "C26H20N8O2",
+      "negatives": [
+        "Cc1cc(-n2cncn2)ccc1-c1nnc(NC2N=C(c3ccccc3)c3ccccc3NC2=O)o1"
+      ],
+      "positive_histogram_cosine": 0.9588831067085266,
+      "negative_histogram_cosines": [
+        0.9649057388305664
+      ]
+    },
+    {
+      "canonical": "Cc1cc(-n2cncn2)ccc1-c1nnc(NC2N=C(c3ccccc3)c3ccccc3NC2=O)o1",
+      "alternate": "N1C(Nc2oc(-c3ccc(-n4cncn4)cc3C)nn2)C(=O)Nc2ccccc2C=1c1ccccc1",
+      "formula": "C26H20N8O2",
+      "negatives": [
+        "Cc1cc(-c2nnc(NC3N=C(c4ccccc4)c4ccccc4NC3=O)o2)ccc1-n1cncn1"
+      ],
+      "positive_histogram_cosine": 0.991855263710022,
+      "negative_histogram_cosines": [
+        0.991855263710022
+      ]
+    },
+    {
+      "canonical": "CC1=CC(C)(C)Nc2ccc3c(c21)/C(=C/c1ccc(Br)cc1)Oc1ccccc1-3",
+      "alternate": "c12c(-c3ccc4NC(C=C(C)c4c3/C(=C/c3ccc(cc3)Br)O1)(C)C)cccc2",
+      "formula": "C26H22BrNO",
+      "negatives": [
+        "CC1=CC(C)(C)Nc2ccc3c(c21)/C(=C/c1ccccc1Br)Oc1ccccc1-3"
+      ],
+      "positive_histogram_cosine": 0.9739131927490234,
+      "negative_histogram_cosines": [
+        0.967571496963501
+      ]
+    },
+    {
+      "canonical": "CC1=CC(C)(C)Nc2ccc3c(c21)/C(=C/c1ccccc1Br)Oc1ccccc1-3",
+      "alternate": "c1cc2c(C(C)=CC(C)(N2)C)c2c1-c1c(cccc1)O/C2=C\\c1ccccc1Br",
+      "formula": "C26H22BrNO",
+      "negatives": [
+        "CC1=CC(C)(C)Nc2ccc3c(c21)/C(=C/c1ccc(Br)cc1)Oc1ccccc1-3"
+      ],
+      "positive_histogram_cosine": 0.9880275726318359,
+      "negative_histogram_cosines": [
+        0.9899777770042419
+      ]
+    },
+    {
+      "canonical": "Cc1cccc(-c2nc3n(c2-c2ccnc(-c4ccc(C(N)=O)cc4)c2)C2CCC3C2)n1",
+      "alternate": "n1c(C)cccc1-c1nc2C3CCC(n2c1-c1cc(ncc1)-c1ccc(C(=O)N)cc1)C3",
+      "formula": "C26H23N5O",
+      "negatives": [
+        "O=c1c2ncn3nc(-c4ccccc4)cc3c2c(C2CCCC2)nn1Cc1ccccc1"
+      ],
+      "positive_histogram_cosine": 0.9491326212882996,
+      "negative_histogram_cosines": [
+        0.9543153047561646
+      ]
+    },
+    {
+      "canonical": "O=c1c2ncn3nc(-c4ccccc4)cc3c2c(C2CCCC2)nn1Cc1ccccc1",
+      "alternate": "c1c(-c2ccccc2)nn2c1c1c(nc2)c(n(Cc2ccccc2)nc1C1CCCC1)=O",
+      "formula": "C26H23N5O",
+      "negatives": [
+        "Cc1cccc(-c2nc3n(c2-c2ccnc(-c4ccc(C(N)=O)cc4)c2)C2CCC3C2)n1"
+      ],
+      "positive_histogram_cosine": 0.9790948629379272,
+      "negative_histogram_cosines": [
+        0.969610333442688
+      ]
+    },
+    {
+      "canonical": "CCOC(=O)/C(=C/c1ccc(-c2nc3cc(C(=N)NC(C)C)ccc3[nH]2)o1)c1ccc(C#N)cc1",
+      "alternate": "N#Cc1ccc(cc1)/C(C(=O)OCC)=C\\c1ccc(-c2nc3cc(ccc3[nH]2)C(NC(C)C)=N)o1",
+      "formula": "C27H25N5O3",
+      "negatives": [
+        "COc1ccc(C2C(C(=O)Nc3ccccc3)=C(C)Nc3nc(-c4ccccc4)nn32)cc1OC"
+      ],
+      "positive_histogram_cosine": 0.9981700778007507,
+      "negative_histogram_cosines": [
+        0.9554460048675537
+      ]
+    },
+    {
+      "canonical": "COc1ccc(C2C(C(=O)Nc3ccccc3)=C(C)Nc3nc(-c4ccccc4)nn32)cc1OC",
+      "alternate": "c1c(OC)c(cc(c1)C1C(C(Nc2ccccc2)=O)=C(Nc2n1nc(n2)-c1ccccc1)C)OC",
+      "formula": "C27H25N5O3",
+      "negatives": [
+        "CCOC(=O)/C(=C/c1ccc(-c2nc3cc(C(=N)NC(C)C)ccc3[nH]2)o1)c1ccc(C#N)cc1"
+      ],
+      "positive_histogram_cosine": 0.9611127376556396,
+      "negative_histogram_cosines": [
+        0.965533971786499
+      ]
+    },
+    {
+      "canonical": "N#CCC(=O)N1CCC([C@@H]2CCNc3c(C(N)=O)c(-c4ccc(Oc5ccccc5)cc4)nn32)CC1",
+      "alternate": "O(c1ccc(-c2c(C(=O)N)c3NCC[C@H](n3n2)C2CCN(C(CC#N)=O)CC2)cc1)c1ccccc1",
+      "formula": "C27H28N6O3",
+      "negatives": [
+        "O=C([C@@H]1CCCO1)N1CCN(Cc2ccc3cc(Oc4ccc(-c5ccn[nH]5)cn4)ccc3n2)CC1"
+      ],
+      "positive_histogram_cosine": 0.9825026392936707,
+      "negative_histogram_cosines": [
+        0.9508687257766724
+      ]
+    },
+    {
+      "canonical": "O=C([C@@H]1CCCO1)N1CCN(Cc2ccc3cc(Oc4ccc(-c5ccn[nH]5)cn4)ccc3n2)CC1",
+      "alternate": "O(c1cc2c(nc(cc2)CN2CCN(C([C@@H]3CCCO3)=O)CC2)cc1)c1ccc(cn1)-c1[nH]ncc1",
+      "formula": "C27H28N6O3",
+      "negatives": [
+        "N#CCC(=O)N1CCC([C@@H]2CCNc3c(C(N)=O)c(-c4ccc(Oc5ccccc5)cc4)nn32)CC1"
+      ],
+      "positive_histogram_cosine": 0.9792166352272034,
+      "negative_histogram_cosines": [
+        0.9556397795677185
+      ]
+    },
+    {
+      "canonical": "Cc1ccccc1N1CCN(C(=O)c2cc(-c3ccccc3)nc3c2cnn3C(C)C)CC1",
+      "alternate": "CC(C)n1c2nc(cc(C(=O)N3CCN(CC3)c3c(C)cccc3)c2cn1)-c1ccccc1",
+      "formula": "C27H29N5O",
+      "negatives": [
+        "N#CC(c1cccnc1)N1CCN(C(=O)CNCC(c2ccccc2)c2ccccc2)CC1"
+      ],
+      "positive_histogram_cosine": 0.992908239364624,
+      "negative_histogram_cosines": [
+        0.9615827202796936
+      ]
+    },
+    {
+      "canonical": "N#CC(c1cccnc1)N1CCN(C(=O)CNCC(c2ccccc2)c2ccccc2)CC1",
+      "alternate": "c1cc(C(c2ccccc2)CNCC(N2CCN(C(c3cccnc3)C#N)CC2)=O)ccc1",
+      "formula": "C27H29N5O",
+      "negatives": [
+        "Cc1ccccc1N1CCN(C(=O)c2cc(-c3ccccc3)nc3c2cnn3C(C)C)CC1"
+      ],
+      "positive_histogram_cosine": 0.9895938634872437,
+      "negative_histogram_cosines": [
+        0.9732695817947388
+      ]
+    },
+    {
+      "canonical": "CC(=O)Nc1ccc2c(c1)NC(=O)CC/C=C\\C[C@H](NC(=O)c1ccc3c(c1)CCC[C@@H]3N)c1nc-2c[nH]1",
+      "alternate": "c12-c3c(NC(CC/C=C\\C[C@@H](c([nH]c2)n1)NC(=O)c1cc2c([C@H](CCC2)N)cc1)=O)cc(cc3)NC(=O)C",
+      "formula": "C29H32N6O3",
+      "negatives": [
+        "CN(C)C/C=C/C(=O)N1CCCC(n2cc(-c3ccc(Oc4ccccc4)cc3)c3c(N)n[nH]c(=O)c32)C1"
+      ],
+      "positive_histogram_cosine": 0.9822481870651245,
+      "negative_histogram_cosines": [
+        0.9505277872085571
+      ]
+    },
+    {
+      "canonical": "CCOC(=O)[C@]1(C)CCC[C@@]2(C)[C@@H]3CC[C@@]4(C)C[C@]3(CC[C@@H]21)c1cnn(-c2ccc(Cl)cc2Cl)c14",
+      "alternate": "c1(Cl)c(-n2ncc3[C@]45CC[C@H]6[C@@]([C@@H]4CC[C@](C5)(C)c23)(C)CCC[C@@]6(C)C(OCC)=O)ccc(c1)Cl",
+      "formula": "C29H36Cl2N2O2",
+      "negatives": [
+        "CCOC(=O)[C@]1(C)CCC[C@@]2(C)[C@@H]3CC[C@@]4(C)C[C@]3(CC[C@@H]21)c1cnn(-c2cccc(Cl)c2Cl)c14"
+      ],
+      "positive_histogram_cosine": 0.9863518476486206,
+      "negative_histogram_cosines": [
+        0.9863518476486206
+      ]
+    },
+    {
+      "canonical": "CCOC(=O)[C@]1(C)CCC[C@@]2(C)[C@@H]3CC[C@@]4(C)C[C@]3(CC[C@@H]21)c1cnn(-c2cccc(Cl)c2Cl)c14",
+      "alternate": "C(=O)([C@]1([C@H]2CC[C@]34C[C@](C)(CC[C@H]3[C@@]2(CCC1)C)c1c4cnn1-c1cccc(c1Cl)Cl)C)OCC",
+      "formula": "C29H36Cl2N2O2",
+      "negatives": [
+        "CCOC(=O)[C@]1(C)CCC[C@@]2(C)[C@@H]3CC[C@@]4(C)C[C@]3(CC[C@@H]21)c1cnn(-c2ccc(Cl)cc2Cl)c14"
+      ],
+      "positive_histogram_cosine": 0.9905481338500977,
+      "negative_histogram_cosines": [
+        0.9905481338500977
+      ]
+    },
+    {
+      "canonical": "C[C@@H](NC(=O)c1ccc2c(c1)nc(-c1ccoc1)n2C1CCCCC1)C(=O)Nc1ccc(/C=C/C(=O)O)cc1",
+      "alternate": "OC(=O)/C=C/c1ccc(cc1)NC(=O)[C@@H](C)NC(c1ccc2n(C3CCCCC3)c(-c3ccoc3)nc2c1)=O",
+      "formula": "C30H30N4O5",
+      "negatives": [
+        "COc1ccc2c(c1)C(=O)N(c1ccc(N3CCCCC3=O)cc1)CN2C(=O)Cc1ccc(NC(C)=O)cc1"
+      ],
+      "positive_histogram_cosine": 0.9760802388191223,
+      "negative_histogram_cosines": [
+        0.9757468104362488
+      ]
+    },
+    {
+      "canonical": "CC(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CO)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
+      "alternate": "O=C([C@@H](NC(=O)[C@@H](NC([C@@H](NC([C@H](Cc1ccccc1)NC(C)=O)=O)CO)=O)CC(C)C)CC(O)=O)N[C@H](C(=O)N[C@H](C(N[C@@H](Cc1ccccc1)C(=O)O)=O)CC(O)=O)C",
+      "formula": "C40H53N7O14",
+      "negatives": [
+        "CC(C)C[C@H](NC(=O)[C@@H](NC(=O)[C@H](Cc1ccccc1)NC=O)[C@H](C)O)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O"
+      ],
+      "positive_histogram_cosine": 0.9981329441070557,
+      "negative_histogram_cosines": [
+        0.9986584782600403
+      ]
+    },
+    {
+      "canonical": "CC(C)C[C@H](NC(=O)[C@@H](NC(=O)[C@H](Cc1ccccc1)NC=O)[C@H](C)O)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
+      "alternate": "c1ccc(cc1)C[C@@H](C(O)=O)NC([C@H](CC(=O)O)NC(=O)[C@@H](NC([C@@H](NC(=O)[C@@H](NC(=O)[C@H]([C@H](C)O)NC(=O)[C@@H](NC=O)Cc1ccccc1)CC(C)C)CC(O)=O)=O)C)=O",
+      "formula": "C40H53N7O14",
+      "negatives": [
+        "CC(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CO)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O"
+      ],
+      "positive_histogram_cosine": 0.9996973276138306,
+      "negative_histogram_cosines": [
+        0.9989056587219238
+      ]
+    },
+    {
+      "canonical": "CC(=O)O[C@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccc(F)cc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "alternate": "O=C(N[C@H]([C@@H](O)C(O[C@@H]1C(C)=C2C(C)([C@]([C@H]([C@H]3[C@]([C@H](C[C@@H]4[C@@]3(OC(=O)C)CO4)O)(C)C(=O)[C@@H]2OC(C)=O)OC(c2ccccc2)=O)(C1)O)C)=O)c1ccccc1)c1ccc(cc1)F",
+      "formula": "C47H50FNO14",
+      "negatives": [
+        "CC(=O)O[C@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccc(F)cc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+      ],
+      "positive_histogram_cosine": 0.99589604139328,
+      "negative_histogram_cosines": [
+        0.99589604139328
+      ]
+    },
+    {
+      "canonical": "CC(=O)O[C@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccc(F)cc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "alternate": "c1cc(F)ccc1[C@H](NC(=O)c1ccccc1)[C@H](C(O[C@@H]1C(C)=C2C(C)(C)[C@@](O)(C1)[C@@H](OC(c1ccccc1)=O)[C@H]1[C@@](C)([C@@H](O)C[C@@H]3[C@]1(CO3)OC(=O)C)C(=O)[C@@H]2OC(=O)C)=O)O",
+      "formula": "C47H50FNO14",
+      "negatives": [
+        "CC(=O)O[C@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccc(F)cc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+      ],
+      "positive_histogram_cosine": 0.9880840182304382,
+      "negative_histogram_cosines": [
+        0.9880840182304382
+      ]
+    },
+    {
+      "canonical": "CC(=O)CCN1C(=O)CCC1=O",
+      "alternate": "O=C1N(CCC(C)=O)C(CC1)=O",
+      "formula": "C8H11NO3",
+      "negatives": [
+        "O=C1CC2(CCCC2)C(=O)N1O"
+      ],
+      "positive_histogram_cosine": 0.9912397265434265,
+      "negative_histogram_cosines": [
+        0.966301441192627
+      ]
+    }
+  ]
+}
