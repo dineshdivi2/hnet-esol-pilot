@@ -1,0 +1,85 @@
+{
+  "source": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_36/chembl_36_chemreps.txt.gz",
+  "source_sha256": "f9c2fa730ac5000da9b0c0d4033c99bfd8fe2b99950f19df1d842c6e73dd7cc4",
+  "rdkit": "2026.09.2",
+  "sample_per_thousand": 650,
+  "available": {
+    "train": 1424581,
+    "validation": 168504,
+    "test": 171357
+  },
+  "counts": {
+    "source_rows": 2854815,
+    "sampled_rows": 1855937,
+    "filtered_input": 91425,
+    "duplicates": 66,
+    "filtered_canonical": 1,
+    "invalid": 3
+  },
+  "limits": {
+    "train": 100000,
+    "validation": 4096,
+    "test": 4096
+  },
+  "full_limits": {
+    "train": 1000000,
+    "validation": 4096,
+    "test": 4096
+  },
+  "subset_sha256": "2fe0d30fbc7676b39683355c771c781fb58cef8eee603aaad51281fdcc584a7b",
+  "full_gzip_sha256": "12a6b459f8f6890c7fa6678c1559bba2e85fcb89b3428ef3a50b672203448dd7",
+  "checks": {
+    "subset_is_exact_training_prefix": true,
+    "validation_and_test_identical": true,
+    "all_canonical_identities_unique": true,
+    "scaffold_groups_disjoint": true
+  },
+  "bytes": {
+    "100k": {
+      "train": {
+        "total": 5532413,
+        "mean": 55.32413,
+        "median": 50.0,
+        "max": 256
+      },
+      "validation": {
+        "total": 230256,
+        "mean": 56.21484375,
+        "median": 51.0,
+        "max": 233
+      },
+      "test": {
+        "total": 234571,
+        "mean": 57.268310546875,
+        "median": 51.0,
+        "max": 256
+      }
+    },
+    "1m": {
+      "train": {
+        "total": 55277691,
+        "mean": 55.277691,
+        "median": 50.0,
+        "max": 256
+      },
+      "validation": {
+        "total": 230256,
+        "mean": 56.21484375,
+        "median": 51.0,
+        "max": 233
+      },
+      "test": {
+        "total": 234571,
+        "mean": 57.268310546875,
+        "median": 51.0,
+        "max": 256
+      }
+    }
+  },
+  "modal_preparation_app": "ap-3NnmifF9H8VxbbEEd9cZnM",
+  "workspace_billing_snapshots_usd": {
+    "metered_before": 0.67,
+    "metered_after": 0.77,
+    "billed_after": 0.0
+  }
+}

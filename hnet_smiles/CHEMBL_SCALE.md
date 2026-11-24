@@ -4,6 +4,8 @@ The input is the ChEMBL 36 chemical-representations archive. Preprocessing uses 
 
 The preprocessing pipeline uses stable hash sampling across ChEMBL IDs. It assigns each scaffold group to one partition before selecting the training subset. The 100,000 training molecules are the first 100,000 entries of the ranked 1,000,000-molecule training manifest. Both manifests share the same 4,096 validation molecules and 4,096 test molecules. The training run reads only the 100K manifest and scores validation only. Raw molecular data and checkpoints stay in the Modal Volume.
 
+The prepared manifests passed checks for exact nesting, unique canonical structures, and disjoint scaffold groups. Training contains 5,532,413 bytes in the 100K subset and 55,277,691 bytes at 1M. The median is 50 bytes per molecule in both. Before and after CPU preparation, the workspace showed $0.67 and $0.77 of metered credit usage, with $0.00 billed. [Prepared manifest metadata](../results/chembl36-nested-manifest.json) · [Modal preparation run](https://modal.com/apps/dineshdivi377/main/ap-3NnmifF9H8VxbbEEd9cZnM)
+
 ```bash
 python -m modal run hnet_smiles/modal_chembl.py
 python -m modal run hnet_smiles/modal_smoke.py --run-id chembl36-100k-01 --chembl
