@@ -1,5 +1,7 @@
 # Reconstruction handoff
 
+The [deep H-Net batch calibration](hnet_smiles/BATCH_CALIBRATION.md) completed all four five-pass ChEMBL arms on the L40S. Batch 512 at a base learning rate of 0.0003 gave the lowest validation BPB, 0.9066. All eight best and latest checkpoints are in the Modal Volume. The next experiment is the separately calibrated, equal-byte and equal-time comparison against deep fixed routing and the near-matched byte Transformer.
+
 The masked molecular encoder–decoder, source-bundled Colab notebook, unit tests, and five-epoch CPU benchmark are ready. The CPU run passed checkpoint resumption, input-leakage, variable-batch, and router-gradient checks. See the [experiment README](mol_reconstruction/README.md) and [measured results](results/reconstruction-initial-cpu.json).
 
 Colab browser access was denied by the saved site permission. When access is restored, run the smoke and training cells in [the notebook](Molecular_Graph_Reconstruction.ipynb) on a T4 and record GPU timing and peak memory at the matched position budget.
