@@ -68,9 +68,9 @@ def build_cuda_dependencies():
         ["git", "-C", str(UPSTREAM), "checkout", "--detach", "FETCH_HEAD"],
         [sys.executable, "-m", "pip", "install", "--no-cache-dir", "--no-build-isolation",
          "-e", str(UPSTREAM)],
-        [sys.executable, "-c", "import torch, flash_attn, mamba_ssm, causal_conv1d; "
-         "assert flash_attn.__version__ == '2.8.0.post2'; "
-         "from hnet.models.mixer_seq import HNetForCausalLM"],
+        # Verify binary linkage on CPU. Importing Mamba's Python package also
+        # initializes Triton's CUDA driver, which needs the L4.
+        [sys.executable, "-c", "import torch, causal_conv1d_cuda, selective_scan_cuda"],
     ]
     for command in steps:
         subprocess.run(command, check=True, env=env)
