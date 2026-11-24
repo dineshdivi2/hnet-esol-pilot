@@ -30,6 +30,7 @@ CHEMBL_TIMEOUT = 6600
 REPLAY_HNET_TIMEOUT = 5400
 REPLAY_BYTE_TIMEOUT = 2700
 TRANSFER_TIMEOUT = 1800
+PROFILE_TIMEOUT = 900
 
 
 def install_cuda_toolchain():
@@ -113,6 +114,17 @@ replay_image = chembl_image.add_local_file(
 transfer_image = replay_image.add_local_file(
     ROOT / "hnet_smiles/downstream.py", str(REMOTE / "hnet_smiles/downstream.py"), copy=True
 )
+profile_image = replay_image.add_local_file(
+    ROOT / "hnet_smiles/profile_scale.py", str(REMOTE / "hnet_smiles/profile_scale.py"), copy=True
+)
+depth_image = profile_image.add_local_file(
+    ROOT / "hnet_smiles/architectures.py", str(REMOTE / "hnet_smiles/architectures.py"), copy=True
+)
+hierarchy_image = transfer_image
+for module in ("boundary_audit.py", "decoder_audit.py", "hierarchical_probe.py"):
+    hierarchy_image = hierarchy_image.add_local_file(
+        ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
+    )
 
 
 def valid_run_id(run_id):
@@ -202,9 +214,20 @@ def comparison_controls(run_id: str):
 
 @app.local_entrypoint()
 def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
-         chembl: bool = False, replay: str = "", transfer: str = ""):
-    if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer))) > 1:
+         chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
+         depth_profile: bool = False, hierarchy_audit: bool = False):
+    if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
+            depth_profile, hierarchy_audit)) > 1:
         raise ValueError("Select one training mode.")
+    if hierarchy_audit:
+        print(json.dumps(audit_hierarchy.remote(valid_run_id(run_id)), indent=2))
+        return
+    if depth_profile:
+        print(json.dumps(profile_deep_chembl.remote(valid_run_id(run_id)), indent=2))
+        return
+    if profile:
+        print(json.dumps(profile_chembl.remote(valid_run_id(run_id)), indent=2))
+        return
     if transfer:
         if transfer not in ("common", "best"):
             raise ValueError("Select common or best transfer checkpoints.")
@@ -293,3 +316,53 @@ def transfer_checkpoints(run_id: str, selection: str):
              checkpoint_selection=checkpoints)
     volume.commit()
     return {"output": str(output)}
+
+
+@app.function(image=profile_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=PROFILE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def profile_chembl(run_id: str):
+    from hnet_smiles.profile_scale import profile
+
+    deadline = time.monotonic() + PROFILE_TIMEOUT - 30
+    root = Path(RUNS)
+    directory = root / valid_run_id(run_id)
+    directory.mkdir(exist_ok=False)
+    volume.commit()
+    profile(root / "chembl36-nested-v1" / "manifest.json", directory, deadline, volume.commit)
+    volume.commit()
+    return {"output": str(directory / "profiling.json")}
+
+
+@app.function(image=depth_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=PROFILE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def profile_deep_chembl(run_id: str):
+    from hnet_smiles.architectures import profile_depths
+
+    deadline = time.monotonic() + PROFILE_TIMEOUT - 30
+    root = Path(RUNS)
+    directory = root / valid_run_id(run_id)
+    directory.mkdir(exist_ok=False)
+    volume.commit()
+    return profile_depths(root / "chembl36-nested-v1" / "manifest.json", directory, deadline, volume.commit)
+
+
+@app.function(image=hierarchy_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=PROFILE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def audit_hierarchy(run_id: str):
+    from hnet_smiles.decoder_audit import audit
+    from hnet_smiles.hierarchical_probe import evaluate
+
+    deadline = time.monotonic() + PROFILE_TIMEOUT - 30
+    root = Path(RUNS)
+    directory = root / valid_run_id(run_id)
+    directory.mkdir(exist_ok=False)
+    checkpoint_path = root / "chembl36-ceiling-01" / "learned-best.pt"
+    audit(root / "chembl36-nested-v1" / "manifest.json", checkpoint_path,
+          directory / "decoder-audit.json", deadline=deadline, commit=volume.commit)
+    evaluate(root / "chembl36-transfer-v1.json", checkpoint_path,
+             directory / "hierarchical-probe.json", deadline=deadline, commit=volume.commit)
+    volume.commit()
+    return {"output": str(directory)}
