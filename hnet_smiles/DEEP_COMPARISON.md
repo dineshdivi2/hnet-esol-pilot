@@ -8,6 +8,8 @@ Every main arm targets 20 total passes, logs validation BPB and routing distribu
 python -m modal run --detach hnet_smiles/modal_smoke.py --run-id chembl36-deep-comparison-01 --deep-comparison
 ```
 
+A separate three-pass extension is eligible only when pass 20 is the current best, both final pass-to-pass changes improve validation BPB, and the combined improvement from passes 18 to 20 is at least 0.002 BPB. Each eligible arm resumes from its pass-20 optimizer checkpoint with a 12-minute timeout. The primary comparison remains at 20 passes.
+
 ## Structure-sensitive retrieval
 
 The validation benchmark matches an alternate SMILES to its canonical serialization in a gallery of one to four constitutional isomers. RDKit verifies that the alternatives preserve the isomeric molecule. Negatives share molecular formula and connected-component count, differ in connectivity after stripping stereochemistry, and have byte-histogram cosine of at least 0.95 with the query. Within those constraints, the nearest histogram matches are retained. A stricter reported subset requires at least one negative whose cosine is within 0.01 of the positive or exceeds it. Ties count against the positive. Top-1 chance varies with gallery size.
@@ -17,3 +19,7 @@ The frozen validation split supplies 202 queries. The byte-histogram control rea
 ```bash
 python -m hnet_smiles.structure_retrieval --manifest path/to/100k/manifest.json --output structure-retrieval-validation.json
 ```
+
+## First-pass timing investigation
+
+As a separate CPU check, shuffling and packing all 196 batches with the first two training seeds took 0.88 and 0.94 seconds on the local workstation with Torch limited to one thread. This isolates local record preparation. It does not measure CUDA transfer, compilation, synchronization, or GPU-worker contention. Phase 6 reports the first pass on each fresh worker separately so the cold overhead remains visible in cumulative comparisons.

@@ -23,6 +23,15 @@ BASE_RATE = 3e-4
 BYTE_RATES = (3e-4, 6e-4)
 START_PASS = 5
 END_PASS = 20
+EXTENSION_PASSES = 3
+
+
+def needs_extension(report):
+    history = report["history"]
+    if report["status"] != "complete" or len(history) != END_PASS or report["best_pass"] != END_PASS:
+        return False
+    scores = [row["validation_bpb"] for row in history[-3:]]
+    return scores[0] > scores[1] > scores[2] and scores[0] - scores[2] >= .002
 
 
 def fresh(name, rate, warmup):
@@ -175,4 +184,38 @@ def compare(name, manifest, calibration, directory, deadline, commit):
         report.update(status="deadline_reached" if isinstance(error, TimeoutError) else "unstable",
                       stop_reason=str(error))
         save(active_directory, report, commit)
+    return {key: report[key] for key in ("status", "best_pass", "best_validation_bpb") if key in report}
+
+
+def extend(name, manifest, previous, directory, deadline, commit):
+    content = manifest.read_bytes()
+    if hashlib.sha256(content).hexdigest() != MANIFEST_SHA:
+        raise ValueError("The frozen ChEMBL 100K manifest is required")
+    report = json.loads((previous / "metrics.json").read_bytes())
+    if not needs_extension(report):
+        return {"status": "extension_not_indicated"}
+    state = load_checkpoint(previous / "latest.pt")
+    identity = report["identity"]
+    if (state["epoch"], state["identity"]) != (END_PASS, identity):
+        raise ValueError("Expected the matching pass-20 optimizer checkpoint")
+    if json.loads(json.dumps(state["report"]["history"])) != report["history"]:
+        raise ValueError("Pass-20 checkpoint and metrics disagree")
+    splits = json.loads(content)["splits"]
+    training, validation = ([row["smiles"] for row in splits[split]] for split in ("train", "validation"))
+    model, optimizer, _ = fresh(name, identity["base_lr"], identity["warmup_bytes"])
+    model.load_state_dict(state["model"])
+    optimizer.load_state_dict(state["optimizer"])
+    del state
+    if name == "fixed":
+        for (_, module), stride in zip(routing_modules(model), report["fixed_calibration"]["strides"], strict=True):
+            module.register_forward_hook(partial(fix_boundary_selection, stride), with_kwargs=True)
+    checkpoint(directory / "best.pt", torch.load(previous / "best.pt", weights_only=True, map_location="cpu"))
+    report["extension_from_pass"] = END_PASS
+    try:
+        run_to(model, optimizer, report, training, validation, directory, END_PASS + EXTENSION_PASSES,
+               deadline, commit)
+    except (TimeoutError, FloatingPointError) as error:
+        report.update(status="deadline_reached" if isinstance(error, TimeoutError) else "unstable",
+                      stop_reason=str(error))
+        save(directory, report, commit)
     return {key: report[key] for key in ("status", "best_pass", "best_validation_bpb") if key in report}

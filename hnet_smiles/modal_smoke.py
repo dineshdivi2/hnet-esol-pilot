@@ -33,6 +33,7 @@ TRANSFER_TIMEOUT = 1800
 PROFILE_TIMEOUT = 900
 CALIBRATION_TIMEOUT = 1500
 DEEP_COMPARISON_TIMEOUT = 2100
+DEEP_EXTENSION_TIMEOUT = 720
 
 
 def install_cuda_toolchain():
@@ -226,10 +227,18 @@ def comparison_controls(run_id: str):
 def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
          chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
          depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False,
-         deep_comparison: bool = False):
+         deep_comparison: bool = False, deep_extension: str = ""):
     if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
-            depth_profile, hierarchy_audit, calibrate_batches, deep_comparison)) > 1:
+            depth_profile, hierarchy_audit, calibrate_batches, deep_comparison, bool(deep_extension))) > 1:
         raise ValueError("Select one training mode.")
+    if deep_extension:
+        names = deep_extension.split(",")
+        if set(names) - {"learned", "fixed", "byte"} or len(names) != len(set(names)):
+            raise ValueError("Select unique comparison arms separated by commas.")
+        inputs = [(valid_run_id(run_id), name) for name in names]
+        for (_, name), result in zip(inputs, extend_deep.starmap(inputs, return_exceptions=True), strict=True):
+            print(json.dumps({name: result if isinstance(result, dict) else str(result)}, indent=2))
+        return
     if deep_comparison:
         inputs = [(valid_run_id(run_id), name) for name in ("learned", "fixed", "byte")]
         for (_, name), result in zip(inputs, compare_deep.starmap(inputs, return_exceptions=True), strict=True):
@@ -420,3 +429,18 @@ def compare_deep(run_id: str, name: str):
     volume.commit()
     return compare(name, root / "chembl36-nested-v1" / "manifest.json", calibration, directory,
                    deadline, volume.commit)
+
+
+@app.function(image=comparison_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=DEEP_EXTENSION_TIMEOUT, startup_timeout=90, retries=0, max_containers=3,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def extend_deep(run_id: str, name: str):
+    from hnet_smiles.deep_comparison import extend
+
+    deadline = time.monotonic() + DEEP_EXTENSION_TIMEOUT - 60
+    root = Path(RUNS)
+    previous = root / f"chembl36-deep-comparison-01-{name}"
+    directory = root / f"{valid_run_id(run_id)}-{name}"
+    directory.mkdir(exist_ok=False)
+    return extend(name, root / "chembl36-nested-v1" / "manifest.json", previous, directory,
+                  deadline, volume.commit)

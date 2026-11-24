@@ -1,7 +1,7 @@
 from collections import Counter
 import unittest
 
-from hnet_smiles.deep_comparison import imported_history
+from hnet_smiles.deep_comparison import imported_history, needs_extension
 
 
 class ResumeHistoryTest(unittest.TestCase):
@@ -18,3 +18,11 @@ class ResumeHistoryTest(unittest.TestCase):
             imported_history(state, metrics, identity | {"batch_size": 1024}, 1000)
         with self.assertRaisesRegex(ValueError, "incomplete"):
             imported_history(state, metrics, identity, 999)
+
+    def test_extension_requires_a_meaningful_decline_through_pass_twenty(self):
+        history = [{"validation_bpb": value} for value in [1.0] * 17 + [.912, .909, .906]]
+        report = dict(history=history, status="complete", best_pass=20)
+        self.assertTrue(needs_extension(report))
+        self.assertFalse(needs_extension(report | {"best_pass": 19}))
+        history[-2]["validation_bpb"] = .913
+        self.assertFalse(needs_extension(report))
