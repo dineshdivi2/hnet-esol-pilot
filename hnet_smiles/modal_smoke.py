@@ -80,6 +80,7 @@ image = (
     .apt_install("git", "build-essential")
     .env({"CUDA_HOME": "/usr/local/cuda"})
     .run_function(install_cuda_toolchain, cpu=(2, 2), memory=(8192, 8192), timeout=600)
+    .apt_install("clang")  # The image's Python uses clang++ to link native extensions.
     .env({"TORCH_CUDA_ARCH_LIST": "8.9", "MAX_JOBS": "2",
           "MAMBA_FORCE_BUILD": "TRUE", "CAUSAL_CONV1D_FORCE_BUILD": "TRUE"})
     .run_function(build_cuda_dependencies, cpu=(2, 2), memory=(8192, 8192), timeout=1200)
