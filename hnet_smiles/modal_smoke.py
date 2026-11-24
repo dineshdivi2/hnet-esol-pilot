@@ -31,6 +31,7 @@ REPLAY_HNET_TIMEOUT = 5400
 REPLAY_BYTE_TIMEOUT = 2700
 TRANSFER_TIMEOUT = 1800
 PROFILE_TIMEOUT = 900
+CALIBRATION_TIMEOUT = 1500
 
 
 def install_cuda_toolchain():
@@ -125,6 +126,11 @@ for module in ("boundary_audit.py", "decoder_audit.py", "hierarchical_probe.py")
     hierarchy_image = hierarchy_image.add_local_file(
         ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
     )
+calibration_image = depth_image
+for module in ("downstream.py", "hierarchical_probe.py", "batch_calibration.py"):
+    calibration_image = calibration_image.add_local_file(
+        ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
+    )
 
 
 def valid_run_id(run_id):
@@ -215,10 +221,15 @@ def comparison_controls(run_id: str):
 @app.local_entrypoint()
 def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
          chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
-         depth_profile: bool = False, hierarchy_audit: bool = False):
+         depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False):
     if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
-            depth_profile, hierarchy_audit)) > 1:
+            depth_profile, hierarchy_audit, calibrate_batches)) > 1:
         raise ValueError("Select one training mode.")
+    if calibrate_batches:
+        inputs = [(valid_run_id(run_id), name) for name in ("a", "b", "c", "d")]
+        for (_, name), result in zip(inputs, calibrate_deep.starmap(inputs, return_exceptions=True), strict=True):
+            print(json.dumps({name: result if isinstance(result, dict) else str(result)}, indent=2))
+        return
     if hierarchy_audit:
         print(json.dumps(audit_hierarchy.remote(valid_run_id(run_id)), indent=2))
         return
@@ -366,3 +377,20 @@ def audit_hierarchy(run_id: str):
              directory / "hierarchical-probe.json", deadline=deadline, commit=volume.commit)
     volume.commit()
     return {"output": str(directory)}
+
+
+@app.function(image=calibration_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=CALIBRATION_TIMEOUT, startup_timeout=90, retries=0, max_containers=4,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def calibrate_deep(run_id: str, name: str):
+    from hnet_smiles.batch_calibration import SETTINGS, calibrate
+
+    if name not in SETTINGS:
+        raise ValueError("Unknown calibration configuration")
+    deadline = time.monotonic() + CALIBRATION_TIMEOUT - 90
+    root = Path(RUNS)
+    # Use independent top-level paths so concurrent Volume writers share no files.
+    directory = root / f"{valid_run_id(run_id)}-{name}"
+    directory.mkdir(exist_ok=False)
+    volume.commit()
+    return calibrate(name, root / "chembl36-nested-v1" / "manifest.json", directory, deadline, volume.commit)
