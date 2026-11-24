@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -24,8 +25,8 @@ FLASH_WHEEL = (
 VOLUME_NAME = "original-hnet-smiles-smoke"
 
 
-def build_cuda_dependencies():
-    """Build extensions and validate the wheel ABI on CPU before GPU allocation."""
+def install_cuda_toolchain():
+    """Install the binary dependencies and validate the wheel ABI on CPU."""
     pip = [sys.executable, "-m", "pip", "install", "--no-cache-dir"]
     steps = [
         [*pip, "torch==2.6.0", "--index-url", "https://download.pytorch.org/whl/cu124"],
@@ -34,24 +35,53 @@ def build_cuda_dependencies():
         [sys.executable, "-c", "import torch; assert torch.version.cuda == '12.4'; "
          "assert not torch.compiled_with_cxx11_abi()"],
         [*pip, "--no-deps", FLASH_WHEEL],
-        ["git", "init", str(UPSTREAM)],
-        ["git", "-C", str(UPSTREAM), "fetch", "--depth", "1",
-         "https://github.com/goombalab/hnet.git", REVISION],
-        ["git", "-C", str(UPSTREAM), "checkout", "--detach", "FETCH_HEAD"],
-        [*pip, "--no-build-isolation", "-e", str(UPSTREAM)],
-        [sys.executable, "-c", "import torch, flash_attn, mamba_ssm, causal_conv1d; "
-         "assert flash_attn.__version__ == '2.8.0.post2'; "
-         "from hnet.models.mixer_seq import HNetForCausalLM"],
     ]
     for command in steps:
         subprocess.run(command, check=True)
 
 
+def build_cuda_dependencies():
+    """Build the pinned source extensions for the L4 before GPU allocation."""
+    # The pinned setup scripts pass explicit -gencode arguments, overriding
+    # TORCH_CUDA_ARCH_LIST. Restrict Ninja's NVCC invocation at build time.
+    wrapper = Path("/tmp/hnet-nvcc-l4")
+    wrapper.write_text(
+        "#!/bin/bash\n"
+        "args=()\n"
+        'while (( $# )); do\n'
+        '  case "$1" in\n'
+        "    -gencode|--threads) shift 2 ;;\n"
+        "    --ptxas-options=-v) shift ;;\n"
+        '    *) args+=("$1"); shift ;;\n'
+        "  esac\n"
+        "done\n"
+        'exec /usr/local/cuda/bin/nvcc "${args[@]}" -gencode arch=compute_89,code=sm_89\n',
+        encoding="utf-8",
+    )
+    wrapper.chmod(0o755)
+    env = dict(os.environ, PYTORCH_NVCC=str(wrapper))
+    steps = [
+        ["git", "init", str(UPSTREAM)],
+        ["git", "-C", str(UPSTREAM), "fetch", "--depth", "1",
+         "https://github.com/goombalab/hnet.git", REVISION],
+        ["git", "-C", str(UPSTREAM), "checkout", "--detach", "FETCH_HEAD"],
+        [sys.executable, "-m", "pip", "install", "--no-cache-dir", "--no-build-isolation",
+         "-e", str(UPSTREAM)],
+        [sys.executable, "-c", "import torch, flash_attn, mamba_ssm, causal_conv1d; "
+         "assert flash_attn.__version__ == '2.8.0.post2'; "
+         "from hnet.models.mixer_seq import HNetForCausalLM"],
+    ]
+    for command in steps:
+        subprocess.run(command, check=True, env=env)
+
+
 image = (
     modal.Image.from_registry("nvidia/cuda:12.4.1-devel-ubuntu22.04", add_python="3.11")
     .apt_install("git", "build-essential")
-    .env({"CUDA_HOME": "/usr/local/cuda", "TORCH_CUDA_ARCH_LIST": "8.9",
-          "MAX_JOBS": "2", "MAMBA_FORCE_BUILD": "TRUE", "CAUSAL_CONV1D_FORCE_BUILD": "TRUE"})
+    .env({"CUDA_HOME": "/usr/local/cuda"})
+    .run_function(install_cuda_toolchain, cpu=(2, 2), memory=(8192, 8192), timeout=600)
+    .env({"TORCH_CUDA_ARCH_LIST": "8.9", "MAX_JOBS": "2",
+          "MAMBA_FORCE_BUILD": "TRUE", "CAUSAL_CONV1D_FORCE_BUILD": "TRUE"})
     .run_function(build_cuda_dependencies, cpu=(2, 2), memory=(8192, 8192), timeout=1200)
 )
 for file in (
