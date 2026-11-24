@@ -86,4 +86,16 @@ python -m modal run hnet_smiles/modal_smoke.py --run-id two-stage-controls-examp
 
 The controls run independently from seed 17 in one container and share a 30-minute function limit. The model saves validation BPB, training time, throughput, peak allocated CUDA memory, and realized compression. The test split stays held out.
 
+Both controls completed five epochs. All three models processed 181,425 training bytes per epoch with the same split, GPU type, and PyTorch build. The fixed and learned models had identical parameter counts. The uncompressed Transformer had 6.55% more parameters under the nearest-depth rule. The fixed schedule retained 12,566 and 4,118 validation positions, compared with 12,579 and 4,116 for learned routing. Matching aggregate positions leaves room for differences in how each router allocates chunks across molecules. [Modal control run](https://modal.com/apps/dineshdivi377/main/ap-WoUOnKaVpzp8KxEoonUMwr) · [Measured comparison](../results/original-hnet-modal-seed17-controls.json)
+
+| Model | Best validation BPB | Training loops (s) | Median bytes/s, epochs 2–5 | Peak allocated CUDA memory (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Two-stage learned | 1.4112 | 100.84 | 11,297 | 90.6 |
+| Two-stage fixed | 1.4545 | 93.13 | 12,512 | 88.8 |
+| Uncompressed byte Transformer | 1.4724 | 26.18 | 34,595 | 87.3 |
+
+At the same training-byte budget, learned routing improved BPB by 2.98% relative to fixed routing. The byte Transformer processed about 3.06× as many bytes per second in epochs 2–5 as the learned model. It reached 1.50 validation BPB after 26.18 training seconds, compared with 68.75 seconds for learned routing and 64.30 for fixed routing. Timings exclude startup, validation, and checkpoint I/O. The learned run used its own container, while the controls ran sequentially in a single container.
+
+Both control checkpoints loaded on CPU. Workspace usage increased from $0.46 to $0.67 between the control job's billing checks, and Modal showed $0.00 billed. This is a single-seed validation comparison. A comparison at matched accelerator time can test whether the learned model still has a quality advantage when the faster byte Transformer is given more training steps.
+
 [Pinned upstream H-Net](https://github.com/goombalab/hnet/tree/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2) · [FlashAttention wheel and checksum](https://github.com/Dao-AILab/flash-attention/releases/expanded_assets/v2.8.0.post2) · [Modal GPU access](https://modal.com/docs/guide/gpu)

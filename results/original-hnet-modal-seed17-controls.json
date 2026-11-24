@@ -1,0 +1,975 @@
+{
+  "learned_report": "original-hnet-modal-two-stage.json",
+  "modal_app": "ap-WoUOnKaVpzp8KxEoonUMwr",
+  "run_id": "two-stage-controls-01",
+  "parameters_difference_pct": 6.548171729230234,
+  "workspace_billing_snapshots_usd": {
+    "metered_before": 0.46,
+    "metered_after": 0.67,
+    "billed_before": 0.0,
+    "billed_after": 0.0
+  },
+  "summary": {
+    "learned": {
+      "parameters": 2171232,
+      "best_validation_bpb": 1.4112155644745905,
+      "training_seconds": 100.84187808199994,
+      "peak_allocated_mib": 90.640625,
+      "median_bytes_per_second_epochs_2_to_5": 11296.641762638003,
+      "validation_stage_output_positions": [
+        12579,
+        4116
+      ],
+      "validation_stage_compression": [
+        2.1166229430002383,
+        3.056122448979592
+      ]
+    },
+    "fixed": {
+      "parameters": 2171232,
+      "best_validation_bpb": 1.454493396379145,
+      "training_seconds": 93.13148539700003,
+      "peak_allocated_mib": 88.79296875,
+      "median_bytes_per_second_epochs_2_to_5": 12511.870800502595,
+      "validation_stage_output_positions": [
+        12566,
+        4118
+      ],
+      "validation_stage_compression": [
+        2.1188126691071143,
+        3.0514813016027196
+      ]
+    },
+    "uncompressed": {
+      "parameters": 2313408,
+      "best_validation_bpb": 1.472365075674952,
+      "training_seconds": 26.184598652000034,
+      "peak_allocated_mib": 87.345703125,
+      "median_bytes_per_second_epochs_2_to_5": 34595.029603880146,
+      "validation_stage_output_positions": [],
+      "validation_stage_compression": []
+    }
+  },
+  "controls": {
+    "fixed": {
+      "identity": {
+        "upstream": "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2",
+        "variant": "two_fixed",
+        "ratios": [
+          2,
+          3
+        ],
+        "config": {
+          "arch_layout": [
+            "m1",
+            [
+              "T1m1",
+              [
+                "T2"
+              ],
+              "m1T1"
+            ],
+            "m1"
+          ],
+          "d_model": [
+            128,
+            128,
+            192
+          ],
+          "d_intermediate": [
+            0,
+            256,
+            384
+          ],
+          "vocab_size": 258,
+          "ssm_cfg": {
+            "d_conv": 4,
+            "expand": 4,
+            "d_state": 128,
+            "chunk_size": 256
+          },
+          "attn_cfg": {
+            "num_heads": [
+              4,
+              4,
+              4
+            ],
+            "rotary_emb_dim": [
+              32,
+              32,
+              32
+            ],
+            "window_size": [
+              1023,
+              1023,
+              -1
+            ]
+          },
+          "tie_embeddings": false
+        },
+        "seed": 17,
+        "batch_size": 16,
+        "learning_rate": 0.0003,
+        "corpus_sha256": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "torch": "2.6.0+cu126",
+        "gpu": "NVIDIA L40S",
+        "fixed_strides_milli": [
+          2121,
+          3134
+        ]
+      },
+      "parameters": 2171232,
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 34.92843890200001,
+          "bytes": 181425,
+          "bytes_per_second": 5194.191487029544,
+          "peak_gpu_bytes": 93106176,
+          "validation_bpb": 1.6759682869660053
+        },
+        {
+          "epoch": 2,
+          "seconds": 14.356456170000001,
+          "bytes": 181425,
+          "bytes_per_second": 12637.17158689309,
+          "peak_gpu_bytes": 91457536,
+          "validation_bpb": 1.5411293362984373
+        },
+        {
+          "epoch": 3,
+          "seconds": 15.01232027499998,
+          "bytes": 181425,
+          "bytes_per_second": 12085.073904406843,
+          "peak_gpu_bytes": 90616320,
+          "validation_bpb": 1.4707034858472467
+        },
+        {
+          "epoch": 4,
+          "seconds": 14.646911921000026,
+          "bytes": 181425,
+          "bytes_per_second": 12386.570014112101,
+          "peak_gpu_bytes": 89081344,
+          "validation_bpb": 1.4748697166592852
+        },
+        {
+          "epoch": 5,
+          "seconds": 14.187358129000017,
+          "bytes": 181425,
+          "bytes_per_second": 12787.793072563227,
+          "peak_gpu_bytes": 91607040,
+          "validation_bpb": 1.454493396379145
+        }
+      ],
+      "best_epoch": 5,
+      "resumed_from_epoch": 0,
+      "smoke": {
+        "router_gradient_l1": 4.492640674114227,
+        "router_gradient_l1_by_stage": [
+          1.1426119208335876,
+          3.3500287532806396
+        ],
+        "causal_prefix": true,
+        "packed_record_isolation": true
+      },
+      "stop_reason": "epoch_limit",
+      "validation": {
+        "bits_per_byte": 1.454493396379145,
+        "byte_cross_entropy": 1.0081779968432634,
+        "bytes_scored": 26069,
+        "stages": [
+          {
+            "input_positions": 26625,
+            "output_positions": 12566,
+            "span_histogram": {
+              "2": 11115,
+              "3": 1194,
+              "1": 257
+            },
+            "chunks_per_molecule": {
+              "21": 24,
+              "25": 44,
+              "40": 2,
+              "33": 10,
+              "29": 26,
+              "30": 18,
+              "22": 29,
+              "17": 36,
+              "16": 22,
+              "5": 2,
+              "13": 21,
+              "14": 24,
+              "15": 25,
+              "10": 8,
+              "55": 1,
+              "32": 5,
+              "28": 22,
+              "24": 22,
+              "19": 26,
+              "18": 24,
+              "117": 1,
+              "26": 29,
+              "27": 24,
+              "34": 7,
+              "7": 2,
+              "20": 19,
+              "36": 6,
+              "11": 4,
+              "9": 1,
+              "31": 15,
+              "12": 8,
+              "23": 37,
+              "35": 4,
+              "65": 1,
+              "37": 1,
+              "39": 4,
+              "8": 1,
+              "59": 1
+            },
+            "effective_compression": 2.1188126691071143,
+            "source_bytes_per_chunk": 2.0745662899888586
+          },
+          {
+            "input_positions": 12566,
+            "output_positions": 4118,
+            "span_histogram": {
+              "8": 572,
+              "6": 2014,
+              "7": 961,
+              "4": 68,
+              "9": 167,
+              "3": 81,
+              "2": 101,
+              "5": 77,
+              "1": 77
+            },
+            "chunks_per_molecule": {
+              "7": 72,
+              "8": 132,
+              "13": 6,
+              "11": 21,
+              "9": 72,
+              "10": 38,
+              "6": 86,
+              "5": 71,
+              "2": 4,
+              "4": 33,
+              "3": 10,
+              "18": 1,
+              "38": 1,
+              "12": 7,
+              "21": 1,
+              "19": 1
+            },
+            "effective_compression": 3.0514813016027196,
+            "source_bytes_per_chunk": 6.330500242836329
+          }
+        ],
+        "examples": [
+          {
+            "smiles": "O=C1CC2(CCCC2)CC(=O)N1CCCCN1CCN(c2ncccn2)CC1",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42
+                ],
+                "chunks": "O= | C1 | CC | 2( | CC | CC | 2) | CC | (=O | )N | 1C | CC | CN | 1C | CN | (c | 2nc | cc | n2 | )C | C1"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40
+                ],
+                "chunks": "O=C1CC2( | CCCC2) | CC(=O)N | 1CCCCN | 1CCN(c | 2ncccn2 | )CC1"
+              }
+            ]
+          },
+          {
+            "smiles": "CC(C)(C)Cn1c(CN2C(=O)CC3(CCNCC3)C2=O)cc2cnc(C#N)nc21",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50
+                ],
+                "chunks": "CC | (C | )( | C) | Cn | 1c | (C | N2 | C(= | O) | CC | 3( | CC | NC | C3 | )C | 2=O | )c | c2 | cn | c( | C# | N) | nc | 21"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40,
+                  46
+                ],
+                "chunks": "CC(C)(C) | Cn1c(C | N2C(=O) | CC3(CC | NCC3)C | 2=O)cc2 | cnc(C# | N)nc21"
+              }
+            ]
+          },
+          {
+            "smiles": "C[C@@H](O)[C@H]1C(=O)N2C(C(=O)OCOC(=O)C(C)(C)C)=C(SC3CN(C4=NCCS4)C3)[C@H](C)[C@H]12",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50,
+                  53,
+                  55,
+                  57,
+                  59,
+                  61,
+                  63,
+                  65,
+                  67,
+                  69,
+                  72,
+                  74,
+                  76,
+                  78,
+                  80,
+                  82
+                ],
+                "chunks": "C[ | C@ | @H | ]( | O) | [C | @H | ]1 | C(= | O) | N2 | C( | C( | =O | )O | CO | C(= | O) | C( | C) | (C | )C | )= | C( | SC3 | CN | (C | 4= | NC | CS | 4) | C3 | )[ | C@H | ]( | C) | [C | @H | ]1 | 2"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40,
+                  46,
+                  55,
+                  61,
+                  67,
+                  74,
+                  80
+                ],
+                "chunks": "C[C@@H]( | O)[C@H | ]1C(=O) | N2C(C( | =O)OCO | C(=O)C( | C)(C)C | )=C(SC3CN | (C4=NC | CS4)C3 | )[C@H]( | C)[C@H | ]12"
+              }
+            ]
+          },
+          {
+            "smiles": "CC1(C)[C@@H]2CC[C@@]1(CS(=O)(=O)NC1CCN(c3ccc(C(F)(F)F)cn3)CC1)C(=O)C2",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50,
+                  53,
+                  55,
+                  57,
+                  59,
+                  61,
+                  63,
+                  65,
+                  67
+                ],
+                "chunks": "CC | 1( | C) | [C | @@ | H] | 2C | C[ | C@@ | ]1 | (C | S( | =O | )( | =O | )N | C1C | CN | (c | 3c | cc | (C | (F | )( | F)F | )c | n3 | )C | C1 | )C | (= | O) | C2"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40,
+                  46,
+                  55,
+                  61,
+                  67
+                ],
+                "chunks": "CC1(C)[C | @@H]2C | C[C@@]1 | (CS(=O | )(=O)N | C1CCN(c | 3ccc(C | (F)(F)F)c | n3)CC1 | )C(=O) | C2"
+              }
+            ]
+          },
+          {
+            "smiles": "O=C1CCC(=O)N1C(CCc1ccncc1)COc1ccc(-c2cccc([N+](=O)[O-])c2)cc1",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50,
+                  53,
+                  55,
+                  57,
+                  59
+                ],
+                "chunks": "O= | C1 | CC | C( | =O | )N | 1C | (C | Cc1 | cc | nc | c1 | )C | Oc | 1c | cc | (-c | 2c | cc | c( | [N | +] | (= | O) | [O- | ]) | c2 | )c | c1"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40,
+                  46,
+                  55
+                ],
+                "chunks": "O=C1CCC( | =O)N1C | (CCc1cc | ncc1)C | Oc1ccc | (-c2ccc | c([N+] | (=O)[O-]) | c2)cc1"
+              }
+            ]
+          },
+          {
+            "smiles": "CCS(=O)(=O)c1ccc(Oc2cc3nc(-c4ccccn4)[nH]c3cc2CN2C(=O)CCC2=O)cc1",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50,
+                  53,
+                  55,
+                  57,
+                  59,
+                  61
+                ],
+                "chunks": "CC | S( | =O | )( | =O | )c | 1c | cc | (Oc | 2c | c3 | nc | (- | c4 | cc | cc | n4) | [n | H] | c3 | cc | 2C | N2 | C( | =O) | CC | C2 | =O | )c | c1"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40,
+                  46,
+                  55,
+                  61
+                ],
+                "chunks": "CCS(=O)( | =O)c1c | cc(Oc2c | c3nc(- | c4cccc | n4)[nH] | c3cc2C | N2C(=O)CC | C2=O)c | c1"
+              }
+            ]
+          },
+          {
+            "smiles": "O=C1CCC(=O)N1c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44
+                ],
+                "chunks": "O= | C1 | CC | C( | =O | )N | 1c | 1c | c(C | c2 | n[ | nH | ]c | (= | O) | c3 | ccc | cc | 23 | )c | cc | 1F"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40
+                ],
+                "chunks": "O=C1CCC( | =O)N1c | 1cc(Cc2 | n[nH]c | (=O)c3 | ccccc23 | )ccc1F"
+              }
+            ]
+          },
+          {
+            "smiles": "CS(=O)(=O)c1ccc([C@@H](C[C@H]2CCC(=O)C2)C(=O)Nc2cnccn2)cc1Cl",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33,
+                  36,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50,
+                  53,
+                  55,
+                  57,
+                  59
+                ],
+                "chunks": "CS | (= | O) | (= | O) | c1 | cc | c( | [C@ | @H | ]( | C[ | C@ | H] | 2C | CC | (=O | )C | 2) | C( | =O | )N | c2 | cn | ccn | 2) | cc | 1C | l"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33,
+                  40,
+                  46,
+                  55
+                ],
+                "chunks": "CS(=O)(= | O)c1cc | c([C@@H | ](C[C@ | H]2CCC | (=O)C2) | C(=O)N | c2cnccn2) | cc1Cl"
+              }
+            ]
+          },
+          {
+            "smiles": "O=C1CCC(N2C(=O)c3ccccc3C2=O)C(=O)N1",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33
+                ],
+                "chunks": "O= | C1 | CC | C( | N2 | C( | =O | )c | 3cc | cc | c3 | C2 | =O | )C | (= | O) | N1"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33
+                ],
+                "chunks": "O=C1CCC( | N2C(=O | )c3cccc | c3C2=O | )C(=O) | N1"
+              }
+            ]
+          },
+          {
+            "smiles": "CC12CCC3C(CCC4CC(=O)CCC43C)C1CCC2O",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33
+                ],
+                "chunks": "CC | 12 | CC | C3 | C( | CC | C4 | CC | (=O | )C | CC | 43 | C) | C1 | CC | C2 | O"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33
+                ],
+                "chunks": "CC12CCC3 | C(CCC4 | CC(=O)C | CC43C) | C1CCC2 | O"
+              }
+            ]
+          },
+          {
+            "smiles": "CC12CCC3C(CC=C4CC(O)CCC43C)C1CCC2=O",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33
+                ],
+                "chunks": "CC | 12 | CC | C3 | C( | CC | =C | 4C | C(O | )C | CC | 43 | C) | C1 | CC | C2 | =O"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33
+                ],
+                "chunks": "CC12CCC3 | C(CC=C | 4CC(O)C | CC43C) | C1CCC2 | =O"
+              }
+            ]
+          },
+          {
+            "smiles": "CC12CCC3C(CCC4CC(O)CCC43C)C1CCC2=O",
+            "stages": [
+              {
+                "byte_boundaries": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31,
+                  33
+                ],
+                "chunks": "CC | 12 | CC | C3 | C( | CC | C4 | CC | (O) | CC | C4 | 3C | )C | 1C | CC | 2= | O"
+              },
+              {
+                "byte_boundaries": [
+                  8,
+                  14,
+                  21,
+                  27,
+                  33
+                ],
+                "chunks": "CC12CCC3 | C(CCC4 | CC(O)CC | C43C)C | 1CCC2= | O"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "uncompressed": {
+      "identity": {
+        "upstream": "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2",
+        "variant": "byte_2",
+        "ratios": [],
+        "config": {
+          "arch_layout": [
+            "T6"
+          ],
+          "d_model": [
+            192
+          ],
+          "d_intermediate": [
+            384
+          ],
+          "vocab_size": 258,
+          "ssm_cfg": {
+            "d_conv": 4,
+            "expand": 4,
+            "d_state": 128,
+            "chunk_size": 256
+          },
+          "attn_cfg": {
+            "num_heads": [
+              4
+            ],
+            "rotary_emb_dim": [
+              32
+            ],
+            "window_size": [
+              -1
+            ]
+          },
+          "tie_embeddings": false
+        },
+        "seed": 17,
+        "batch_size": 16,
+        "learning_rate": 0.0003,
+        "corpus_sha256": "98c13950d0275216647bd13302c723fe33df5352fdd67a6b5fab239d7f5fe748",
+        "torch": "2.6.0+cu126",
+        "gpu": "NVIDIA L40S"
+      },
+      "parameters": 2313408,
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 5.209406220999995,
+          "bytes": 181425,
+          "bytes_per_second": 34826.42595016784,
+          "peak_gpu_bytes": 91588608,
+          "validation_bpb": 1.8906490711522723
+        },
+        {
+          "epoch": 2,
+          "seconds": 5.326221347000001,
+          "bytes": 181425,
+          "bytes_per_second": 34062.60990302024,
+          "peak_gpu_bytes": 90464768,
+          "validation_bpb": 1.6667771486157592
+        },
+        {
+          "epoch": 3,
+          "seconds": 5.160458167999991,
+          "bytes": 181425,
+          "bytes_per_second": 35156.76207299125,
+          "peak_gpu_bytes": 88587264,
+          "validation_bpb": 1.5361919400563095
+        },
+        {
+          "epoch": 4,
+          "seconds": 5.2386491420000425,
+          "bytes": 181425,
+          "bytes_per_second": 34632.019645189386,
+          "peak_gpu_bytes": 86866432,
+          "validation_bpb": 1.5185647235728565
+        },
+        {
+          "epoch": 5,
+          "seconds": 5.249863774000005,
+          "bytes": 181425,
+          "bytes_per_second": 34558.03956257091,
+          "peak_gpu_bytes": 90611200,
+          "validation_bpb": 1.472365075674952
+        }
+      ],
+      "best_epoch": 5,
+      "resumed_from_epoch": 0,
+      "smoke": {
+        "router_gradient_l1": 0,
+        "router_gradient_l1_by_stage": [],
+        "causal_prefix": true,
+        "packed_record_isolation": true
+      },
+      "stop_reason": "epoch_limit",
+      "validation": {
+        "bits_per_byte": 1.472365075674952,
+        "byte_cross_entropy": 1.0205657009590234,
+        "bytes_scored": 26069,
+        "stages": [],
+        "examples": [
+          {
+            "smiles": "O=C1CC2(CCCC2)CC(=O)N1CCCCN1CCN(c2ncccn2)CC1",
+            "stages": []
+          },
+          {
+            "smiles": "CC(C)(C)Cn1c(CN2C(=O)CC3(CCNCC3)C2=O)cc2cnc(C#N)nc21",
+            "stages": []
+          },
+          {
+            "smiles": "C[C@@H](O)[C@H]1C(=O)N2C(C(=O)OCOC(=O)C(C)(C)C)=C(SC3CN(C4=NCCS4)C3)[C@H](C)[C@H]12",
+            "stages": []
+          },
+          {
+            "smiles": "CC1(C)[C@@H]2CC[C@@]1(CS(=O)(=O)NC1CCN(c3ccc(C(F)(F)F)cn3)CC1)C(=O)C2",
+            "stages": []
+          },
+          {
+            "smiles": "O=C1CCC(=O)N1C(CCc1ccncc1)COc1ccc(-c2cccc([N+](=O)[O-])c2)cc1",
+            "stages": []
+          },
+          {
+            "smiles": "CCS(=O)(=O)c1ccc(Oc2cc3nc(-c4ccccn4)[nH]c3cc2CN2C(=O)CCC2=O)cc1",
+            "stages": []
+          },
+          {
+            "smiles": "O=C1CCC(=O)N1c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F",
+            "stages": []
+          },
+          {
+            "smiles": "CS(=O)(=O)c1ccc([C@@H](C[C@H]2CCC(=O)C2)C(=O)Nc2cnccn2)cc1Cl",
+            "stages": []
+          },
+          {
+            "smiles": "O=C1CCC(N2C(=O)c3ccccc3C2=O)C(=O)N1",
+            "stages": []
+          },
+          {
+            "smiles": "CC12CCC3C(CCC4CC(=O)CCC43C)C1CCC2O",
+            "stages": []
+          },
+          {
+            "smiles": "CC12CCC3C(CC=C4CC(O)CCC43C)C1CCC2=O",
+            "stages": []
+          },
+          {
+            "smiles": "CC12CCC3C(CCC4CC(O)CCC43C)C1CCC2=O",
+            "stages": []
+          }
+        ]
+      }
+    }
+  }
+}
