@@ -76,4 +76,14 @@ python -m hnet_smiles.bond_audit --boundaries results/original-hnet-modal-two-st
 
 This run establishes that the jointly trained model can sustain distinct compression levels on this split. The validation curve comes from one initialization. A separately trained fixed-routing baseline and an uncompressed baseline are needed to attribute any prediction or efficiency advantage to learned routing.
 
+## Seed-17 routing controls
+
+Both controls use the same canonical scaffold split, seed 17, batches of 16, five training epochs, and an L40S. The fixed control uses the learned model's architecture and confidence-based dechunking. It replaces only the hard selection masks with a position-only schedule that restarts at each molecule, so extending a suffix cannot move earlier cuts. The fractional strides 2.121 and 3.134 were chosen using training lengths to approximate the learned keep rates. The fixed control trains with next-byte loss, leaving out the learned router's auxiliary ratio loss. The uncompressed control uses the nearest parameter count among the upstream byte Transformer configurations at width 192.
+
+```bash
+python -m modal run hnet_smiles/modal_smoke.py --run-id two-stage-controls-example --controls
+```
+
+The controls run independently from seed 17 in one container and share a 30-minute function limit. The model saves validation BPB, training time, throughput, peak allocated CUDA memory, and realized compression. The test split stays held out.
+
 [Pinned upstream H-Net](https://github.com/goombalab/hnet/tree/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2) · [FlashAttention wheel and checksum](https://github.com/Dao-AILab/flash-attention/releases/expanded_assets/v2.8.0.post2) · [Modal GPU access](https://modal.com/docs/guide/gpu)

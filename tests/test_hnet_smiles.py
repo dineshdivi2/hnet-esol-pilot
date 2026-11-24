@@ -5,7 +5,7 @@ from unittest.mock import patch
 import torch
 
 from hnet_smiles.corpus import BOS, EOS, VOCAB, packed
-from hnet_smiles.train import ratio_penalty, smoke_check, trace
+from hnet_smiles.train import FIXED_STRIDES_MILLI, fixed_boundary_mask, ratio_penalty, smoke_check, trace
 
 
 class HNetSmilesTests(unittest.TestCase):
@@ -28,6 +28,18 @@ class HNetSmilesTests(unittest.TestCase):
                                 boundary_prob=torch.stack((1 - probability, probability), dim=-1))
         ratio_penalty([route], (2,)).backward()
         self.assertTrue((probability.grad < 0).all())
+
+    def test_fixed_routing_resets_at_bos_and_ignores_future_length(self):
+        short = torch.tensor([0, 8, 13], dtype=torch.int32)
+        extended = torch.tensor([0, 12, 17], dtype=torch.int32)
+        for stride in FIXED_STRIDES_MILLI:
+            before = fixed_boundary_mask(short, 13, stride)
+            after = fixed_boundary_mask(extended, 17, stride)
+            self.assertTrue(torch.equal(before[:8], after[:8]))
+            self.assertTrue(torch.equal(before[8:], after[12:]))
+            self.assertTrue(before[0] and before[8])
+            self.assertEqual(before[:8].sum().item(), 1 + 7000 // stride)
+            self.assertEqual(before[8:].sum().item(), 1 + 4000 // stride)
 
     def test_smoke_requires_a_prediction_gradient_at_each_router(self):
         model = torch.nn.Module()

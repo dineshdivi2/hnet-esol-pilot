@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -19,6 +20,8 @@ from .corpus import VOCAB, batches, manifest, packed
 
 UPSTREAM = "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2"
 PRESETS = {"one_2": (2,), "one_3": (3,), "one_4": (4,), "two_23": (2, 3), "two_32": (3, 2)}
+FIXED_VARIANT = "two_fixed"
+FIXED_STRIDES_MILLI = (2121, 3134)
 DEVICE = torch.device("cuda")
 
 
@@ -69,6 +72,26 @@ def ratio_penalty(routes, ratios):
         soft = route.boundary_prob[..., 1].float().mean()
         total += target / (target - 1) * ((target - 1) * actual * soft + (1 - actual) * (1 - soft))
     return total
+
+
+def routing_modules(model):
+    modules = [(key, module) for key, module in model.named_modules()
+               if key.rsplit(".", 1)[-1] == "routing_module"]
+    return sorted(modules, key=lambda item: item[0].count("."))
+
+
+def fixed_boundary_mask(ends, positions, stride_milli):
+    """Spread cuts evenly using only the position since the start of each molecule."""
+    starts = torch.repeat_interleave(ends[:-1], ends.diff().long(), output_size=positions)
+    offset = torch.arange(positions, device=ends.device) - starts
+    return (offset == 0) | (offset * 1000 // stride_milli != (offset - 1) * 1000 // stride_milli)
+
+
+def fix_boundary_selection(stride_milli, module, args, kwargs, output):
+    # Keep the original differentiable confidences and dechunker. Only the retained
+    # positions switch from content-dependent decisions to the fixed schedule.
+    output.boundary_mask = fixed_boundary_mask(kwargs["cu_seqlens"], args[0].shape[0], stride_milli)
+    return output
 
 
 def trace(records, routes):
@@ -155,9 +178,7 @@ def smoke_check(model, ratios, gradient_records=None):
         logits, _ = forward(model, ids, ends, length)
     loss = F.cross_entropy(logits.float(), labels)
     loss.backward()
-    routers = [(key, module) for key, module in model.named_modules()
-               if key.rsplit(".", 1)[-1] == "routing_module"]
-    routers.sort(key=lambda item: item[0].count("."))
+    routers = routing_modules(model)
     if len(routers) != len(ratios):
         raise RuntimeError("Unexpected number of upstream router modules.")
     norms = []
@@ -185,6 +206,10 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash, on_pro
     torch.manual_seed(args.seed)
     model = create_model(len(ratios), baseline_layers)
     model.init_weights()
+    fixed = name == FIXED_VARIANT
+    if fixed:
+        for (_, module), stride in zip(routing_modules(model), FIXED_STRIDES_MILLI, strict=True):
+            module.register_forward_hook(partial(fix_boundary_selection, stride), with_kwargs=True)
     multiplier = (3.0, 1.7, 0.9)[-len(ratios) - 1:]
     model.apply_lr_multiplier(list(multiplier))
     groups = {}
@@ -197,6 +222,8 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash, on_pro
     identity = dict(upstream=UPSTREAM, variant=name, ratios=list(ratios), config=asdict(model.config),
                     seed=args.seed, batch_size=args.batch_size, learning_rate=args.learning_rate,
                     corpus_sha256=corpus_hash, torch=str(torch.__version__), gpu=torch.cuda.get_device_name())
+    if fixed:
+        identity["fixed_strides_milli"] = list(FIXED_STRIDES_MILLI)
     path = args.output / (name + ".pt")
     state = {"identity": identity, "epoch": 0, "best_bpb": float("inf"), "best": None, "history": []}
     if path.exists():
@@ -227,7 +254,9 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash, on_pro
             ids, labels, ends, length = packed(lines, DEVICE)
             optimizer.zero_grad(set_to_none=True)
             logits, routes = forward(model, ids, ends, length)
-            loss = F.cross_entropy(logits.float(), labels) + 0.03 * ratio_penalty(routes, ratios)
+            loss = F.cross_entropy(logits.float(), labels)
+            if ratios and not fixed:
+                loss = loss + 0.03 * ratio_penalty(routes, ratios)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
@@ -278,7 +307,7 @@ def main(argv=None, *, on_progress=None, deadline=None):
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--variants", nargs="+", default=["byte_1", "one_2", "one_3", "one_4", "byte_2", "two_23", "two_32"],
-                        choices=["byte_1", "byte_2", *PRESETS])
+                        choices=["byte_1", "byte_2", *PRESETS, FIXED_VARIANT])
     parser.add_argument("--test", action="store_true", help="Score the held-out test split after choosing the protocol.")
     parser.add_argument("--epoch-diagnostics", action="store_true", help="Save full validation boundary traces per epoch.")
     args = parser.parse_args(argv)
@@ -311,7 +340,8 @@ def main(argv=None, *, on_progress=None, deadline=None):
     sys.path.insert(0, str(args.upstream.resolve()))
     for variant in args.variants:
         baseline_layers = matched_depth(int(variant[-1])) if variant.startswith("byte_") else 2
-        train_variant(variant, PRESETS.get(variant, ()), baseline_layers, rows, args, corpus_hash,
+        ratios = PRESETS["two_23"] if variant == FIXED_VARIANT else PRESETS.get(variant, ())
+        train_variant(variant, ratios, baseline_layers, rows, args, corpus_hash,
                       on_progress=on_progress, deadline=deadline)
 
 

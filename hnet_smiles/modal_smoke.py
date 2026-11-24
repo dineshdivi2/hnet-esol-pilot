@@ -25,6 +25,7 @@ FLASH_WHEEL = (
 )
 VOLUME_NAME = "original-hnet-smiles-smoke"
 TWO_STAGE_TIMEOUT = 7200
+CONTROL_TIMEOUT = 1800
 
 
 def install_cuda_toolchain():
@@ -154,27 +155,43 @@ def smoke(run_id: str):
     return run_smoke(Path(RUNS) / valid_run_id(run_id), volume.commit)
 
 
-@app.function(image=image, gpu=["L4", "L40S"], cpu=(1, 1), memory=(8192, 8192),
-              timeout=TWO_STAGE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
-              scaledown_window=2, volumes={str(RUNS): volume})
-def two_stage(run_id: str):
+def run_full_training(run_id, variants, timeout, diagnostics=()):
     from hnet_smiles.train import main as train
 
-    deadline = time.monotonic() + TWO_STAGE_TIMEOUT - 180
+    deadline = time.monotonic() + timeout - 180
     directory = Path(RUNS) / valid_run_id(run_id)
     directory.mkdir(exist_ok=False)
     (directory / "started.txt").write_text(REVISION + "\n", encoding="utf-8")
     shutil.copyfile("/opt/prepared-smiles/manifest.json", directory / "manifest.json")
     volume.commit()
     train(["--upstream", str(UPSTREAM), "--output", str(directory),
-           "--variants", "two_23", "--batch-size", "16", "--epochs", "5",
-           "--epoch-diagnostics"], on_progress=volume.commit, deadline=deadline)
+           "--batch-size", "16", "--epochs", "5", *diagnostics,
+           "--variants", *variants], on_progress=volume.commit, deadline=deadline)
     volume.commit()
-    report = json.loads((directory / "two_23.json").read_text(encoding="utf-8"))
+    return {variant: json.loads((directory / f"{variant}.json").read_text(encoding="utf-8"))
+            for variant in variants}
+
+
+@app.function(image=image, gpu=["L4", "L40S"], cpu=(1, 1), memory=(8192, 8192),
+              timeout=TWO_STAGE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def two_stage(run_id: str):
+    report = run_full_training(run_id, ("two_23",), TWO_STAGE_TIMEOUT, ("--epoch-diagnostics",))["two_23"]
     return {key: report[key] for key in ("identity", "smoke", "history", "best_epoch", "stop_reason")}
 
 
+@app.function(image=image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=CONTROL_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def comparison_controls(run_id: str):
+    reports = run_full_training(run_id, ("two_fixed", "byte_2"), CONTROL_TIMEOUT)
+    return {variant: {key: report[key] for key in ("identity", "parameters", "smoke", "history", "best_epoch")}
+            for variant, report in reports.items()}
+
+
 @app.local_entrypoint()
-def main(run_id: str, full_two_stage: bool = False):
-    task = two_stage if full_two_stage else smoke
+def main(run_id: str, full_two_stage: bool = False, controls: bool = False):
+    if full_two_stage and controls:
+        raise ValueError("Select one training mode.")
+    task = comparison_controls if controls else two_stage if full_two_stage else smoke
     print(json.dumps(task.remote(valid_run_id(run_id)), indent=2))
