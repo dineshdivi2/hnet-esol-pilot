@@ -1,5 +1,7 @@
 # Original H-Net on SMILES bytes
 
+[Bounded Modal L4 smoke launcher](MODAL_SMOKE.md)
+
 This experiment uses the released 2025 H-Net at `3673fe1217ebeb0d1438c7c71d58d32bdd190ec2`. The code calls the upstream embedding, recursive encoder, routing, downsampler, main network, dechunker, residual gate, decoder and output head. The training wrapper supplies unequal-length packed molecule offsets to the upstream backbone. It implements the paper's ratio penalty on each returned router output. [Pinned upstream source](https://github.com/goombalab/hnet/tree/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2) · [Architecture and objective](https://arxiv.org/html/2507.07955v2#S2)
 
 ## Experimental differences

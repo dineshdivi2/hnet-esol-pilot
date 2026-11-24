@@ -148,10 +148,12 @@ def smoke_check(model, ratios):
     loss = F.cross_entropy(logits.float(), labels)
     loss.backward()
     router = [p for key, p in model.named_parameters() if "routing_module" in key]
-    if ratios and (not router or any(p.grad is None or not torch.isfinite(p.grad).all() for p in router)
-                   or sum(float(p.grad.abs().sum()) for p in router) == 0):
+    finite = bool(router) and all(p.grad is not None and torch.isfinite(p.grad).all() for p in router)
+    norm = sum(float(p.grad.abs().sum()) for p in router) if finite else 0.0
+    if ratios and (norm <= 0 or not math.isfinite(norm)):
         raise RuntimeError("Causal byte loss did not backpropagate into the upstream router.")
     model.zero_grad(set_to_none=True)
+    return {"router_gradient_l1": norm, "causal_prefix": True, "packed_record_isolation": True}
 
 
 def checkpoint(path, state):
@@ -186,7 +188,8 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
             raise ValueError(f"Checkpoint configuration mismatch: {path}")
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
-    smoke_check(model, ratios)
+    resumed_from = state["epoch"]
+    smoke = smoke_check(model, ratios)
     for epoch in range(state["epoch"] + 1, args.epochs + 1):
         model.train()
         torch.cuda.synchronize()
@@ -216,7 +219,8 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
         print(f"{name} epoch {epoch}: {valid['bits_per_byte']:.4f} validation BPB", flush=True)
     model.load_state_dict(state["best"])
     report = dict(identity=identity, parameters=parameter_count(model), history=state["history"],
-                  best_epoch=state["best_epoch"], validation=evaluate(model, rows["validation"], args.batch_size, True))
+                  best_epoch=state["best_epoch"], resumed_from_epoch=resumed_from, smoke=smoke,
+                  validation=evaluate(model, rows["validation"], args.batch_size, True))
     if args.test:
         report["test"] = evaluate(model, rows["test"], args.batch_size, True)
     write_json(args.output / (name + ".json"), report)

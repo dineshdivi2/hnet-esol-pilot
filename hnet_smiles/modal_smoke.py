@@ -1,0 +1,123 @@
+"""Run one bounded, pinned original H-Net smoke test on a Modal L4."""
+
+import json
+import math
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import sys
+
+import modal
+
+
+ROOT = Path(__file__).resolve().parents[1]
+REMOTE = PurePosixPath("/opt/hnet-smiles")
+UPSTREAM = PurePosixPath("/opt/original-hnet")
+RUNS = PurePosixPath("/runs")
+REVISION = "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2"
+FLASH_WHEEL = (
+    "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.0.post2/"
+    "flash_attn-2.8.0.post2+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl"
+    "#sha256=e7e8fd0d50112e3302a96fcd5b5ae4606bd38c20a1149fc666fed5c87ba5a9c7"
+)
+VOLUME_NAME = "original-hnet-smiles-smoke"
+
+
+def build_cuda_dependencies():
+    """Build extensions and validate the wheel ABI on CPU before GPU allocation."""
+    pip = [sys.executable, "-m", "pip", "install", "--no-cache-dir"]
+    steps = [
+        [*pip, "torch==2.6.0", "--index-url", "https://download.pytorch.org/whl/cu124"],
+        [*pip, "triton==3.2.0", "setuptools==75.8.2", "wheel", "packaging", "ninja",
+         "rdkit==2026.9.2", "selfies==2.2.0", "transformers==4.53.2"],
+        [sys.executable, "-c", "import torch; assert torch.version.cuda == '12.4'; "
+         "assert not torch.compiled_with_cxx11_abi()"],
+        [*pip, "--no-deps", FLASH_WHEEL],
+        ["git", "init", str(UPSTREAM)],
+        ["git", "-C", str(UPSTREAM), "fetch", "--depth", "1",
+         "https://github.com/goombalab/hnet.git", REVISION],
+        ["git", "-C", str(UPSTREAM), "checkout", "--detach", "FETCH_HEAD"],
+        [*pip, "--no-build-isolation", "-e", str(UPSTREAM)],
+        [sys.executable, "-c", "import torch, flash_attn, mamba_ssm, causal_conv1d; "
+         "assert flash_attn.__version__ == '2.8.0.post2'; "
+         "from hnet.models.mixer_seq import HNetForCausalLM"],
+    ]
+    for command in steps:
+        subprocess.run(command, check=True)
+
+
+image = (
+    modal.Image.from_registry("nvidia/cuda:12.4.1-devel-ubuntu22.04", add_python="3.11")
+    .apt_install("git", "build-essential")
+    .env({"CUDA_HOME": "/usr/local/cuda", "TORCH_CUDA_ARCH_LIST": "8.9",
+          "MAX_JOBS": "2", "MAMBA_FORCE_BUILD": "TRUE", "CAUSAL_CONV1D_FORCE_BUILD": "TRUE"})
+    .run_function(build_cuda_dependencies, cpu=(2, 2), memory=(8192, 8192), timeout=1200)
+)
+for file in (
+    "hnet_smiles/__init__.py", "hnet_smiles/corpus.py", "hnet_smiles/train.py",
+    "mol_reconstruction/__init__.py", "mol_reconstruction/data.py", "profile_entities.py",
+):
+    image = image.add_local_file(ROOT / file, str(REMOTE / file), copy=True)
+image = image.env({"PYTHONPATH": str(REMOTE)}).run_commands(
+    "timeout 120s python -u -m hnet_smiles.train --prepare-only --output /opt/prepared-smiles"
+)
+
+app = modal.App("original-hnet-smiles-smoke")
+volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
+
+
+def valid_run_id(run_id):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_id):
+        raise ValueError("Use a lowercase run ID of up to 48 letters, digits, and dashes.")
+    return run_id
+
+
+def run_smoke(directory, persist):
+    directory.mkdir(exist_ok=False)
+    (directory / "started.txt").write_text(REVISION + "\n", encoding="utf-8")
+    persist()
+    # Persist the marker before expensive work so a replay cannot restart this run.
+    report = {"run_id": directory.name, "revision": REVISION, "epochs_completed": 0}
+    try:
+        shutil.copyfile("/opt/prepared-smiles/manifest.json", directory / "manifest.json")
+        for epoch in (1, 2):
+            command = [sys.executable, "-u", "-m", "hnet_smiles.train",
+                       "--upstream", str(UPSTREAM), "--output", str(directory),
+                       "--variants", "one_2", "--limit", "48", "--batch-size", "8",
+                       "--epochs", str(epoch)]
+            with (directory / f"epoch-{epoch}.log").open("w", encoding="utf-8") as log:
+                subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT, timeout=360)
+            measured = json.loads((directory / "one_2.json").read_text(encoding="utf-8"))
+            if [row["epoch"] for row in measured["history"]] != list(range(1, epoch + 1)):
+                raise RuntimeError("Expected training to advance one epoch per fresh process.")
+            if measured["resumed_from_epoch"] != epoch - 1:
+                raise RuntimeError("The training process did not start from the expected checkpoint.")
+            gradient = measured["smoke"]["router_gradient_l1"]
+            if not math.isfinite(gradient) or gradient <= 0 or not (directory / "one_2.pt").is_file():
+                raise RuntimeError("Router gradient or checkpoint evidence is missing.")
+            report.update(epochs_completed=epoch, training=measured)
+            if epoch == 1:
+                shutil.copyfile(directory / "one_2.pt", directory / "epoch-1.pt")
+            (directory / f"epoch-{epoch}.json").write_text(json.dumps(measured, indent=2), encoding="utf-8")
+            persist()
+            print(f"Original H-Net epoch {epoch} completed", flush=True)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        report["error"] = f"{type(error).__name__}: {error}"
+        raise
+    finally:
+        (directory / "smoke-status.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        persist()
+    return report
+
+
+@app.function(image=image, gpu="L4", cpu=(1, 1), memory=(8192, 8192),
+              timeout=900, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def smoke(run_id: str):
+    return run_smoke(Path(RUNS) / valid_run_id(run_id), volume.commit)
+
+
+@app.local_entrypoint()
+def main(run_id: str):
+    print(json.dumps(smoke.remote(valid_run_id(run_id)), indent=2))
