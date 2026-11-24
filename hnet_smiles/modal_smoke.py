@@ -36,6 +36,7 @@ DEEP_COMPARISON_TIMEOUT = 2100
 DEEP_EXTENSION_TIMEOUT = 720
 MILLION_TIMEOUT = 2700
 MILLION_TRANSFER_TIMEOUT = 720
+CONSISTENCY_TIMEOUT = 1500
 
 
 def install_cuda_toolchain():
@@ -146,6 +147,11 @@ for module in ("structure_retrieval.py", "million_transfer.py"):
     million_transfer_image = million_transfer_image.add_local_file(
         ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
     )
+consistency_image = million_transfer_image
+for module in ("boundary_audit.py", "molecular_consistency.py", "consistency_experiment.py"):
+    consistency_image = consistency_image.add_local_file(
+        ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
+    )
 
 
 def valid_run_id(run_id):
@@ -238,11 +244,14 @@ def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
          chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
          depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False,
          deep_comparison: bool = False, deep_extension: str = "", million: bool = False,
-         million_transfer: str = ""):
+         million_transfer: str = "", molecular_consistency: bool = False):
     if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
             depth_profile, hierarchy_audit, calibrate_batches, deep_comparison, bool(deep_extension), million,
-            bool(million_transfer))) > 1:
+            bool(million_transfer), molecular_consistency)) > 1:
         raise ValueError("Select one training mode.")
+    if molecular_consistency:
+        print(json.dumps(compare_molecular_consistency.remote(valid_run_id(run_id)), indent=2))
+        return
     if million_transfer:
         print(json.dumps(transfer_million.remote(valid_run_id(run_id), valid_run_id(million_transfer)), indent=2))
         return
@@ -491,3 +500,16 @@ def transfer_million(run_id: str, source_id: str):
     output.mkdir(exist_ok=False)
     return evaluate(root, valid_run_id(source_id), root / "chembl36-nested-v1" / "manifest-full.json.gz",
                     root / "chembl36-million-transfer-v1.json", output / "transfer.json", deadline, volume.commit)
+
+
+@app.function(image=consistency_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=CONSISTENCY_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def compare_molecular_consistency(run_id: str):
+    from hnet_smiles.consistency_experiment import compare
+
+    deadline = time.monotonic() + CONSISTENCY_TIMEOUT - 60
+    root = Path(RUNS)
+    directory = root / valid_run_id(run_id)
+    directory.mkdir(exist_ok=False)
+    return compare(root, run_id, root / "chembl36-nested-v1", directory, deadline, volume.commit)
