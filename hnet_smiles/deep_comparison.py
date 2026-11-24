@@ -90,7 +90,8 @@ def load_checkpoint(path):
         return torch.load(path, weights_only=True, map_location="cpu")
 
 
-def run_to(model, optimizer, report, training, validation, directory, limit, deadline, commit):
+def run_to(model, optimizer, report, training, validation, directory, limit, deadline, commit, *,
+           archive_passes=False):
     identity = report["identity"]
     history = report["history"]
     previous = history[-1] if history else {}
@@ -111,12 +112,14 @@ def run_to(model, optimizer, report, training, validation, directory, limit, dea
                    validation_bpb=bpb, routing=validation_result["stages"],
                    chunk_examples=validation_result["examples"])
         history.append(row)
+        weights = dict(identity=identity, epoch=epoch, model=model.state_dict())
+        if archive_passes:
+            checkpoint(directory / f"pass-{epoch:02d}.pt", weights)
         if bpb < best:
             best = bpb
             report.update(best_pass=epoch, best_validation_bpb=bpb)
-            checkpoint(directory / "best.pt", dict(identity=identity, epoch=epoch, model=model.state_dict()))
-        checkpoint(directory / "latest.pt", dict(identity=identity, epoch=epoch, model=model.state_dict(),
-                                                  optimizer=optimizer.state_dict(), report=report))
+            checkpoint(directory / "best.pt", weights)
+        checkpoint(directory / "latest.pt", weights | dict(optimizer=optimizer.state_dict(), report=report))
         save(directory, report, commit)
         print(f"{identity['model']} lr={identity['base_lr']}: pass {epoch}/{limit}, "
               f"{bpb:.4f} BPB, {row['training_seconds']:.1f} cumulative train seconds", flush=True)

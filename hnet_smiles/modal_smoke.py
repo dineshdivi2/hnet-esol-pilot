@@ -34,6 +34,8 @@ PROFILE_TIMEOUT = 900
 CALIBRATION_TIMEOUT = 1500
 DEEP_COMPARISON_TIMEOUT = 2100
 DEEP_EXTENSION_TIMEOUT = 720
+MILLION_TIMEOUT = 2700
+MILLION_TRANSFER_TIMEOUT = 720
 
 
 def install_cuda_toolchain():
@@ -136,6 +138,14 @@ for module in ("downstream.py", "hierarchical_probe.py", "batch_calibration.py")
 comparison_image = calibration_image.add_local_file(
     ROOT / "hnet_smiles/deep_comparison.py", str(REMOTE / "hnet_smiles/deep_comparison.py"), copy=True
 )
+million_image = comparison_image.add_local_file(
+    ROOT / "hnet_smiles/million_pretraining.py", str(REMOTE / "hnet_smiles/million_pretraining.py"), copy=True
+)
+million_transfer_image = million_image
+for module in ("structure_retrieval.py", "million_transfer.py"):
+    million_transfer_image = million_transfer_image.add_local_file(
+        ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
+    )
 
 
 def valid_run_id(run_id):
@@ -227,10 +237,20 @@ def comparison_controls(run_id: str):
 def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
          chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
          depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False,
-         deep_comparison: bool = False, deep_extension: str = ""):
+         deep_comparison: bool = False, deep_extension: str = "", million: bool = False,
+         million_transfer: str = ""):
     if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
-            depth_profile, hierarchy_audit, calibrate_batches, deep_comparison, bool(deep_extension))) > 1:
+            depth_profile, hierarchy_audit, calibrate_batches, deep_comparison, bool(deep_extension), million,
+            bool(million_transfer))) > 1:
         raise ValueError("Select one training mode.")
+    if million_transfer:
+        print(json.dumps(transfer_million.remote(valid_run_id(run_id), valid_run_id(million_transfer)), indent=2))
+        return
+    if million:
+        inputs = [(valid_run_id(run_id), name) for name in ("learned", "fixed", "byte")]
+        for (_, name), result in zip(inputs, pretrain_million.starmap(inputs, return_exceptions=True), strict=True):
+            print(json.dumps({name: result if isinstance(result, dict) else str(result)}, indent=2))
+        return
     if deep_extension:
         names = deep_extension.split(",")
         if set(names) - {"learned", "fixed", "byte"} or len(names) != len(set(names)):
@@ -444,3 +464,30 @@ def extend_deep(run_id: str, name: str):
     directory.mkdir(exist_ok=False)
     return extend(name, root / "chembl36-nested-v1" / "manifest.json", previous, directory,
                   deadline, volume.commit)
+
+
+@app.function(image=million_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=MILLION_TIMEOUT, startup_timeout=90, retries=0, max_containers=3,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def pretrain_million(run_id: str, name: str):
+    from hnet_smiles.million_pretraining import pretrain
+
+    deadline = time.monotonic() + MILLION_TIMEOUT - 90
+    root = Path(RUNS)
+    output = root / f"{valid_run_id(run_id)}-{name}"
+    output.mkdir(exist_ok=False)
+    return pretrain(name, root / "chembl36-nested-v1", output, deadline, volume.commit)
+
+
+@app.function(image=million_transfer_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=MILLION_TRANSFER_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def transfer_million(run_id: str, source_id: str):
+    from hnet_smiles.million_transfer import evaluate
+
+    deadline = time.monotonic() + MILLION_TRANSFER_TIMEOUT - 60
+    root = Path(RUNS)
+    output = root / valid_run_id(run_id)
+    output.mkdir(exist_ok=False)
+    return evaluate(root, valid_run_id(source_id), root / "chembl36-nested-v1" / "manifest-full.json.gz",
+                    root / "chembl36-million-transfer-v1.json", output / "transfer.json", deadline, volume.commit)
