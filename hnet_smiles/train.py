@@ -25,33 +25,36 @@ FIXED_STRIDES_MILLI = (2121, 3134)
 DEVICE = torch.device("cuda")
 
 
-def config_for(depth, baseline_layers=2):
+def config_for(depth, baseline_layers=2, width_scale=1):
     from hnet.models.config_hnet import AttnConfig, HNetConfig, SSMConfig
 
     layouts = ([f"T{baseline_layers}"], ["m1", ["T2"], "m1"],
                ["m1", ["T1m1", ["T2"], "m1T1"], "m1"])
     # At width 128, expansion 4 gives Mamba eight heads and a projection
     # stride divisible by eight, required by causal-conv1d for packed seq_idx.
-    return HNetConfig(arch_layout=layouts[depth], d_model=[128] * depth + [192],
-                      d_intermediate=([0] + [256])[:depth] + [384], vocab_size=VOCAB,
+    return HNetConfig(arch_layout=layouts[depth],
+                      d_model=[128 * width_scale] * depth + [192 * width_scale],
+                      d_intermediate=([0] + [256 * width_scale])[:depth] + [384 * width_scale],
+                      vocab_size=VOCAB,
                       ssm_cfg=SSMConfig(expand=4), attn_cfg=AttnConfig(
-                          num_heads=[4] * (depth + 1), rotary_emb_dim=[32] * (depth + 1),
+                          num_heads=[4 * width_scale] * (depth + 1), rotary_emb_dim=[32] * (depth + 1),
                           window_size=[1023] * depth + [-1]))
 
 
-def create_model(depth, baseline_layers=2, device=DEVICE):
+def create_model(depth, baseline_layers=2, device=DEVICE, width_scale=1):
     from hnet.models.mixer_seq import HNetForCausalLM
 
-    return HNetForCausalLM(config_for(depth, baseline_layers), device=device, dtype=torch.float32)
+    return HNetForCausalLM(config_for(depth, baseline_layers, width_scale), device=device, dtype=torch.float32)
 
 
 def parameter_count(model):
     return sum(parameter.numel() for parameter in model.parameters())
 
 
-def matched_depth(hierarchy_depth):
-    target = parameter_count(create_model(hierarchy_depth, device="cpu"))
-    candidates = [(depth, parameter_count(create_model(0, depth, device="cpu"))) for depth in range(1, 9)]
+def matched_depth(hierarchy_depth, width_scale=1):
+    target = parameter_count(create_model(hierarchy_depth, device="cpu", width_scale=width_scale))
+    candidates = [(depth, parameter_count(create_model(0, depth, device="cpu", width_scale=width_scale)))
+                  for depth in range(1, 9)]
     return min(candidates, key=lambda item: abs(item[1] - target))[0]
 
 
@@ -200,6 +203,18 @@ def checkpoint(path, state):
     temp.replace(path)
 
 
+def make_optimizer(model, depth, learning_rate):
+    multiplier = (3.0, 1.7, 0.9)[-depth - 1:]
+    model.apply_lr_multiplier(list(multiplier))
+    groups = {}
+    for parameter in model.parameters():
+        settings = getattr(parameter, "_optim", {})
+        key = (learning_rate * settings.get("lr_multiplier", 1.0), settings.get("weight_decay", 0.1))
+        groups.setdefault(key, []).append(parameter)
+    return torch.optim.AdamW([{"params": values, "lr": key[0], "weight_decay": key[1]}
+                             for key, values in groups.items()])
+
+
 def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash, on_progress=None, deadline=None):
     from dataclasses import asdict
 
@@ -210,15 +225,7 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash, on_pro
     if fixed:
         for (_, module), stride in zip(routing_modules(model), FIXED_STRIDES_MILLI, strict=True):
             module.register_forward_hook(partial(fix_boundary_selection, stride), with_kwargs=True)
-    multiplier = (3.0, 1.7, 0.9)[-len(ratios) - 1:]
-    model.apply_lr_multiplier(list(multiplier))
-    groups = {}
-    for parameter in model.parameters():
-        settings = getattr(parameter, "_optim", {})
-        key = (args.learning_rate * settings.get("lr_multiplier", 1.0), settings.get("weight_decay", 0.1))
-        groups.setdefault(key, []).append(parameter)
-    optimizer = torch.optim.AdamW([{"params": values, "lr": key[0], "weight_decay": key[1]}
-                                  for key, values in groups.items()])
+    optimizer = make_optimizer(model, len(ratios), args.learning_rate)
     identity = dict(upstream=UPSTREAM, variant=name, ratios=list(ratios), config=asdict(model.config),
                     seed=args.seed, batch_size=args.batch_size, learning_rate=args.learning_rate,
                     corpus_sha256=corpus_hash, torch=str(torch.__version__), gpu=torch.cuda.get_device_name())

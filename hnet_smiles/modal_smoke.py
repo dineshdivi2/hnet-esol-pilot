@@ -26,6 +26,7 @@ FLASH_WHEEL = (
 VOLUME_NAME = "original-hnet-smiles-smoke"
 TWO_STAGE_TIMEOUT = 7200
 CONTROL_TIMEOUT = 1800
+CHEMBL_TIMEOUT = 6600
 
 
 def install_cuda_toolchain():
@@ -102,6 +103,7 @@ image = image.env({"PYTHONPATH": str(REMOTE)}).run_commands(
 
 app = modal.App("original-hnet-smiles-smoke")
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
+chembl_image = image.add_local_file(ROOT / "hnet_smiles/scale.py", str(REMOTE / "hnet_smiles/scale.py"), copy=True)
 
 
 def valid_run_id(run_id):
@@ -190,8 +192,30 @@ def comparison_controls(run_id: str):
 
 
 @app.local_entrypoint()
-def main(run_id: str, full_two_stage: bool = False, controls: bool = False):
-    if full_two_stage and controls:
+def main(run_id: str, full_two_stage: bool = False, controls: bool = False, chembl: bool = False):
+    if sum((full_two_stage, controls, chembl)) > 1:
         raise ValueError("Select one training mode.")
-    task = comparison_controls if controls else two_stage if full_two_stage else smoke
+    if chembl:
+        task = chembl_comparison
+    elif controls:
+        task = comparison_controls
+    else:
+        task = two_stage if full_two_stage else smoke
     print(json.dumps(task.remote(valid_run_id(run_id)), indent=2))
+
+
+@app.function(image=chembl_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
+              timeout=CHEMBL_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def chembl_comparison(run_id: str):
+    from hnet_smiles.scale import compare
+
+    deadline = time.monotonic() + CHEMBL_TIMEOUT - 180
+    root = Path(RUNS)
+    manifest = root / "chembl36-nested-v1" / "manifest.json"
+    if not manifest.is_file():
+        raise FileNotFoundError("Prepare the 100K ChEMBL subset on CPU first.")
+    directory = root / valid_run_id(run_id)
+    directory.mkdir(exist_ok=False)
+    volume.commit()
+    return compare(manifest, directory, deadline, volume.commit)

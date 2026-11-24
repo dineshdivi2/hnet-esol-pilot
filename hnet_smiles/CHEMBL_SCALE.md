@@ -1,0 +1,14 @@
+# ChEMBL 100K equal-time comparison
+
+The input is the ChEMBL 36 chemical-representations archive. Preprocessing uses the release's canonical SMILES field, validates and canonicalizes structures with RDKit, deduplicates canonical isomeric SMILES, and groups by Bemis–Murcko scaffold. Acyclic structures use non-isomeric canonical SMILES as their group. The parser excludes disconnected, malformed, and out-of-range strings and records the filtering counts. The retained range is 3–256 SMILES bytes. [ChEMBL 36 release](https://www.ebi.ac.uk/about/news/updates-from-data-resources/chembl-36/) · [Source archive](https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_36/chembl_36_chemreps.txt.gz)
+
+The preprocessing pipeline uses stable hash sampling across ChEMBL IDs. It assigns each scaffold group to one partition before selecting the training subset. The 100,000 training molecules are the first 100,000 entries of the ranked 1,000,000-molecule training manifest. Both manifests share the same 4,096 validation molecules and 4,096 test molecules. The training run reads only the 100K manifest and scores validation only. Raw molecular data and checkpoints stay in the Modal Volume.
+
+```bash
+python -m modal run hnet_smiles/modal_chembl.py
+python -m modal run hnet_smiles/modal_smoke.py --run-id chembl36-100k-01 --chembl
+```
+
+The three models share one L40S, one seed, batch size 32, and the same shuffled training order. The learned and fixed models use the original two-stage architecture at three times the pilot width. Their parameter counts are measured at startup. The uncompressed model uses the nearest depth at the same innermost width. The learned router uses soft 2× and 3× targets, while the fixed control calibrates position-only strides against the learned model's aggregate compression on a 2,048-molecule training sample. It retains learned confidence-based smoothing.
+
+Each arm has a 1,200-second training-loop budget, measured with device synchronization, with validation and checkpoints every 300 seconds. A short batch window can take a run slightly past its target. Startup, evaluation, and persistence count against the shared worker timeout and are excluded from the matched training intervals. The opening 10,000-molecule throughput sample is part of the run. The CPU job is capped at 45 minutes, and the shared GPU job at 110 minutes. These resource limits size the scheduled work to fit within the $5 credit budget at the rates used for this run. [Modal pricing](https://modal.com/pricing)
