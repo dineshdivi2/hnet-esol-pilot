@@ -92,7 +92,9 @@ for file in (
 ):
     image = image.add_local_file(ROOT / file, str(REMOTE / file), copy=True)
 image = image.env({"PYTHONPATH": str(REMOTE)}).run_commands(
-    "timeout 120s python -u -m hnet_smiles.train --prepare-only --output /opt/prepared-smiles"
+    # Pip found these in Modal's builder-only SDK bundle during run_function.
+    "python -m pip install --no-cache-dir typing-extensions==4.16.0 idna==3.20 certifi==2026.10.19",
+    "timeout 120s python -u -m hnet_smiles.train --prepare-only --output /opt/prepared-smiles",
 )
 
 app = modal.App("original-hnet-smiles-smoke")
