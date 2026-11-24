@@ -36,4 +36,14 @@ Training-loop timings exclude container startup, the preliminary smoke checks, v
 
 The first CUDA 12.4 builds encountered a missing linker or a FlashAttention ABI mismatch. The CUDA 12.6 pair imported successfully, and moving the GPU-dependent Triton check to the worker let the image finish. An L4-only request was canceled after ten minutes without a start marker. The Ada fallback's first attempt exposed the packed Mamba stride requirement. Raising the preset's Mamba expansion from 2 to 4 kept the released kernels and resolved the alignment error. The workspace billing summary after the completed run showed $0.37 metered, $0.37 covered by credits, and $0.00 billed across the workspace.
 
+## Full-dataset two-stage run
+
+The `--full-two-stage` flag trains the original model jointly on 4,452 canonical training molecules and evaluates on 556 validation molecules. The run uses seed 17, batches of 16, and at most five completed epochs. Both routers choose discrete boundaries. The upstream auxiliary loss uses soft 2× and 3× targets with the same 0.03 weight used in the smoke test. Record the realized compression instead of constraining per-molecule chunk counts.
+
+The startup check measures a next-byte-only gradient separately at each router. Each complete epoch commits model and optimizer state, validation BPB, per-stage chunk sizes, and validation boundary traces to the Modal Volume. Training stops before the two-hour function timeout when possible, leaving the last complete checkpoint. The held-out test partition is reserved for later comparisons.
+
+```bash
+python -m modal run hnet_smiles/modal_smoke.py --run-id two-stage-example --full-two-stage
+```
+
 [Pinned upstream H-Net](https://github.com/goombalab/hnet/tree/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2) · [FlashAttention wheel and checksum](https://github.com/Dao-AILab/flash-attention/releases/expanded_assets/v2.8.0.post2) · [Modal GPU access](https://modal.com/docs/guide/gpu)

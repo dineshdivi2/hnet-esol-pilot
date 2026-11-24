@@ -89,7 +89,7 @@ def trace(records, routes):
 
 
 @torch.no_grad()
-def evaluate(model, records, batch_size, collect):
+def evaluate(model, records, batch_size, collect, boundary_rows=None):
     model.eval()
     nats, raw_bytes = 0.0, 0
     examples, summaries = [], []
@@ -106,6 +106,8 @@ def evaluate(model, records, batch_size, collect):
             summaries = [{"input_positions": 0, "output_positions": 0, "span_histogram": Counter(),
                           "chunks_per_molecule": Counter()} for _ in routes]
         for text, boundaries in zip(rows, trace(rows, routes)):
+            if boundary_rows is not None:
+                boundary_rows.append({"smiles": text, "starts_including_bos": boundaries})
             length = len(text.encode("utf-8")) + 1
             previous = length
             for starts, summary in zip(boundaries, summaries):
@@ -131,7 +133,7 @@ def evaluate(model, records, batch_size, collect):
             "bytes_scored": raw_bytes, "stages": summaries, "examples": examples}
 
 
-def smoke_check(model, ratios):
+def smoke_check(model, ratios, gradient_records=None):
     model.eval()
     first = ["CC(=O)O", "CCO"]
     second = ["CC(=N)N", "NCC"]
@@ -147,15 +149,28 @@ def smoke_check(model, ratios):
     if len(routes) != len(ratios):
         raise RuntimeError("Unexpected number of routing stages.")
     # The language-model loss alone must reach the router through the original STE path.
+    # Use a diverse batch for deeper routers, which operate on fewer positions.
+    if gradient_records is not None:
+        ids, labels, ends, length = packed(gradient_records, DEVICE)
+        logits, _ = forward(model, ids, ends, length)
     loss = F.cross_entropy(logits.float(), labels)
     loss.backward()
-    router = [p for key, p in model.named_parameters() if "routing_module" in key]
-    finite = bool(router) and all(p.grad is not None and torch.isfinite(p.grad).all() for p in router)
-    norm = sum(float(p.grad.abs().sum()) for p in router) if finite else 0.0
-    if ratios and (norm <= 0 or not math.isfinite(norm)):
-        raise RuntimeError("Causal byte loss did not backpropagate into the upstream router.")
+    routers = [(key, module) for key, module in model.named_modules()
+               if key.rsplit(".", 1)[-1] == "routing_module"]
+    routers.sort(key=lambda item: item[0].count("."))
+    if len(routers) != len(ratios):
+        raise RuntimeError("Unexpected number of upstream router modules.")
+    norms = []
+    for stage, (key, module) in enumerate(routers, start=1):
+        gradients = [p.grad for p in module.parameters()]
+        finite = gradients and all(grad is not None and torch.isfinite(grad).all() for grad in gradients)
+        norm = sum(float(grad.abs().sum()) for grad in gradients) if finite else 0.0
+        if norm <= 0 or not math.isfinite(norm):
+            raise RuntimeError(f"Causal byte loss did not reach stage {stage} ({key}).")
+        norms.append(norm)
     model.zero_grad(set_to_none=True)
-    return {"router_gradient_l1": norm, "causal_prefix": True, "packed_record_isolation": True}
+    return {"router_gradient_l1": sum(norms), "router_gradient_l1_by_stage": norms,
+            "causal_prefix": True, "packed_record_isolation": True}
 
 
 def checkpoint(path, state):
@@ -164,7 +179,7 @@ def checkpoint(path, state):
     temp.replace(path)
 
 
-def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
+def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash, on_progress=None, deadline=None):
     from dataclasses import asdict
 
     torch.manual_seed(args.seed)
@@ -191,7 +206,14 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
     resumed_from = state["epoch"]
-    smoke = smoke_check(model, ratios)
+    gradient_records = next(batches(rows["train"], 32, args.seed)) if len(ratios) > 1 else None
+    smoke = smoke_check(model, ratios, gradient_records)
+    if args.epoch_diagnostics:
+        write_json(args.output / f"{name}-startup.json", smoke)
+        print(f"{name} startup checks: {smoke}", flush=True)
+        if on_progress:
+            on_progress()
+    stop_reason = "epoch_limit"
     for epoch in range(state["epoch"] + 1, args.epochs + 1):
         model.train()
         torch.cuda.synchronize()
@@ -199,6 +221,9 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
         start = time.perf_counter()
         seen = 0
         for lines in batches(rows["train"], args.batch_size, args.seed + epoch):
+            if deadline is not None and time.monotonic() >= deadline:
+                stop_reason = "time_limit"
+                break
             ids, labels, ends, length = packed(lines, DEVICE)
             optimizer.zero_grad(set_to_none=True)
             logits, routes = forward(model, ids, ends, length)
@@ -207,10 +232,14 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
             seen += ids.numel() - len(lines)
+        if stop_reason == "time_limit":
+            break
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - start
         peak = torch.cuda.max_memory_allocated()
-        valid = evaluate(model, rows["validation"], args.batch_size, collect=False)
+        boundary_rows = [] if args.epoch_diagnostics else None
+        valid = evaluate(model, rows["validation"], args.batch_size,
+                         collect=args.epoch_diagnostics, boundary_rows=boundary_rows)
         state["history"].append(dict(epoch=epoch, seconds=elapsed, bytes=seen, bytes_per_second=seen / elapsed,
                                      peak_gpu_bytes=peak, validation_bpb=valid["bits_per_byte"]))
         if valid["bits_per_byte"] < state["best_bpb"]:
@@ -218,17 +247,26 @@ def train_variant(name, ratios, baseline_layers, rows, args, corpus_hash):
                          best={k: v.detach().cpu().clone() for k, v in model.state_dict().items()})
         state.update(epoch=epoch, model=model.state_dict(), optimizer=optimizer.state_dict())
         checkpoint(path, state)
+        if args.epoch_diagnostics:
+            state_metrics = {"epoch": epoch, "history": state["history"], "validation": valid,
+                             "boundaries": boundary_rows}
+            write_json(args.output / f"{name}-epoch-{epoch}.json", state_metrics)
+        if on_progress:
+            on_progress()
         print(f"{name} epoch {epoch}: {valid['bits_per_byte']:.4f} validation BPB", flush=True)
+    if state["best"] is None:
+        raise RuntimeError("Training stopped before completing an epoch.")
     model.load_state_dict(state["best"])
     report = dict(identity=identity, parameters=parameter_count(model), history=state["history"],
                   best_epoch=state["best_epoch"], resumed_from_epoch=resumed_from, smoke=smoke,
+                  stop_reason=stop_reason,
                   validation=evaluate(model, rows["validation"], args.batch_size, True))
     if args.test:
         report["test"] = evaluate(model, rows["test"], args.batch_size, True)
     write_json(args.output / (name + ".json"), report)
 
 
-def main():
+def main(argv=None, *, on_progress=None, deadline=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path)
     parser.add_argument("--data-dir", type=Path)
@@ -242,7 +280,8 @@ def main():
     parser.add_argument("--variants", nargs="+", default=["byte_1", "one_2", "one_3", "one_4", "byte_2", "two_23", "two_32"],
                         choices=["byte_1", "byte_2", *PRESETS])
     parser.add_argument("--test", action="store_true", help="Score the held-out test split after choosing the protocol.")
-    args = parser.parse_args()
+    parser.add_argument("--epoch-diagnostics", action="store_true", help="Save full validation boundary traces per epoch.")
+    args = parser.parse_args(argv)
     if args.epochs < 1 or args.batch_size < 1 or args.limit < 0 or args.learning_rate <= 0:
         parser.error("Invalid epochs, batch size, limit or learning rate.")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -272,7 +311,8 @@ def main():
     sys.path.insert(0, str(args.upstream.resolve()))
     for variant in args.variants:
         baseline_layers = matched_depth(int(variant[-1])) if variant.startswith("byte_") else 2
-        train_variant(variant, PRESETS.get(variant, ()), baseline_layers, rows, args, corpus_hash)
+        train_variant(variant, PRESETS.get(variant, ()), baseline_layers, rows, args, corpus_hash,
+                      on_progress=on_progress, deadline=deadline)
 
 
 if __name__ == "__main__":

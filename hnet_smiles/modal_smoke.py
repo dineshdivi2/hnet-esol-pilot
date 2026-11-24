@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 import modal
 
@@ -23,6 +24,7 @@ FLASH_WHEEL = (
     "#sha256=a2566ec0cc6cf2330252030f8bf41f87fea11503a211e1f76b552c038d38af77"
 )
 VOLUME_NAME = "original-hnet-smiles-smoke"
+TWO_STAGE_TIMEOUT = 7200
 
 
 def install_cuda_toolchain():
@@ -152,6 +154,27 @@ def smoke(run_id: str):
     return run_smoke(Path(RUNS) / valid_run_id(run_id), volume.commit)
 
 
+@app.function(image=image, gpu=["L4", "L40S"], cpu=(1, 1), memory=(8192, 8192),
+              timeout=TWO_STAGE_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def two_stage(run_id: str):
+    from hnet_smiles.train import main as train
+
+    deadline = time.monotonic() + TWO_STAGE_TIMEOUT - 180
+    directory = Path(RUNS) / valid_run_id(run_id)
+    directory.mkdir(exist_ok=False)
+    (directory / "started.txt").write_text(REVISION + "\n", encoding="utf-8")
+    shutil.copyfile("/opt/prepared-smiles/manifest.json", directory / "manifest.json")
+    volume.commit()
+    train(["--upstream", str(UPSTREAM), "--output", str(directory),
+           "--variants", "two_23", "--batch-size", "16", "--epochs", "5",
+           "--epoch-diagnostics"], on_progress=volume.commit, deadline=deadline)
+    volume.commit()
+    report = json.loads((directory / "two_23.json").read_text(encoding="utf-8"))
+    return {key: report[key] for key in ("identity", "smoke", "history", "best_epoch", "stop_reason")}
+
+
 @app.local_entrypoint()
-def main(run_id: str):
-    print(json.dumps(smoke.remote(valid_run_id(run_id)), indent=2))
+def main(run_id: str, full_two_stage: bool = False):
+    task = two_stage if full_two_stage else smoke
+    print(json.dumps(task.remote(valid_run_id(run_id)), indent=2))

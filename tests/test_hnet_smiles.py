@@ -1,10 +1,11 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import torch
 
-from hnet_smiles.corpus import BOS, EOS, packed
-from hnet_smiles.train import ratio_penalty, trace
+from hnet_smiles.corpus import BOS, EOS, VOCAB, packed
+from hnet_smiles.train import ratio_penalty, smoke_check, trace
 
 
 class HNetSmilesTests(unittest.TestCase):
@@ -27,6 +28,29 @@ class HNetSmilesTests(unittest.TestCase):
                                 boundary_prob=torch.stack((1 - probability, probability), dim=-1))
         ratio_penalty([route], (2,)).backward()
         self.assertTrue((probability.grad < 0).all())
+
+    def test_smoke_requires_a_prediction_gradient_at_each_router(self):
+        model = torch.nn.Module()
+        model.main_network = torch.nn.Module()
+        model.main_network.routing_module = torch.nn.Linear(1, 1, bias=False)
+        model.routing_module = torch.nn.Linear(1, 1, bias=False)
+        first = model.routing_module.weight
+        second = model.main_network.routing_module.weight
+        active = 1
+
+        def forward(_, ids, ends, length):
+            logits = torch.zeros((len(ids), VOCAB))
+            logits[:, 0] = first[0, 0] + active * second[0, 0]
+            return logits, [None, None]
+
+        with patch("hnet_smiles.train.DEVICE", "cpu"), patch("hnet_smiles.train.forward", forward):
+            report = smoke_check(model, (2, 3), ["CCO", "CCCC"])
+            self.assertEqual(len(report["router_gradient_l1_by_stage"]), 2)
+            self.assertIsNone(first.grad)
+            self.assertIsNone(second.grad)
+            active = 0
+            with self.assertRaisesRegex(RuntimeError, "stage 2"):
+                smoke_check(model, (2, 3), ["CCO", "CCCC"])
 
 
 if __name__ == "__main__":
