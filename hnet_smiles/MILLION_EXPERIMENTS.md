@@ -25,6 +25,19 @@ Warm throughput uses passes two through five and includes packing and transfers.
 
 The 1M learned model reached 0.8539 BPB in its first pass versus 0.9279 after ten 100K passes at roughly equal byte exposure. The larger corpus and scaled warmup changed together. The 1M run's metered workspace snapshot rose from $12.02 to $14.29 with $0.00 billed. At recovery, the dashboard showed $15.71 remaining and an unchanged $0 net spend limit. [100K comparison](DEEP_COMPARISON.md)
 
+## Frozen 1M representation baselines
+
+The best checkpoint for each arm was pass five. The three-probe comparison used the same decontaminated splits and identical projection and head budgets. The table reports the multiscale readout for every architecture. [Full baseline probes and retrieval](../results/chembl36-million-transfer.json)
+
+| Arm | BBBP AUROC | FDA approval AUROC | Clinical toxicity AUROC | ChEMBL structural top-1 | Near-tie top-1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Learned H-Net | 0.793 | 0.701 | 0.691 | 69.5% | 61.4% |
+| Fixed H-Net | 0.848 | 0.651 | 0.779 | 68.2% | 62.1% |
+| Byte Transformer | 0.809 | 0.793 | 0.780 | 67.8% | 59.8% |
+| Byte histogram | | | | 68.2% | 42.4% |
+
+The held-out structural test includes 239 queries, with 132 in the near-tie subset and about 48% uniform chance. All three multiscale vectors exceed the histogram on that subset. The differences between the learned models are small. BBBP has 161 test molecules. ClinTox has 150, with just five and six minority examples per label, so small-readout rankings are uncertain. The older 100K probes used different decontamination and splits and are unsuitable for direct score comparisons.
+
 The continuation compares four independent objectives from the same 1M learned baseline weights. All arms use identical paired inputs. The original, whole-molecule contrastive, atom-pair consistency, and graph-connectivity variants share the causal backbone. Hard negatives are evaluation-only. [Objectives and protocol](MOLECULAR_CONSISTENCY.md)
 
 ```bash
