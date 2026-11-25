@@ -1,5 +1,7 @@
 # Reconstruction handoff
 
+The [1M ChEMBL runs](hnet_smiles/MILLION_EXPERIMENTS.md) completed five passes per architecture. The three stored optimizer states are at update 9,770, and all 21 archived checkpoints were verified. Phase 6B uses a precomputed 100K paired-view schedule and four independent objectives. The frozen 1M transfer job precedes the continuation. See [the objective and preflight protocol](hnet_smiles/MOLECULAR_CONSISTENCY.md).
+
 The [controlled deep comparison](hnet_smiles/DEEP_COMPARISON.md) finished all three 20-pass arms. Deep learned H-Net reached 0.8972 validation BPB at pass seven, versus the byte Transformer's 0.8990 at pass ten. The byte Transformer led at equal cumulative training time. Keep the pass-seven learned weights for the next fresh-data experiment. The nested manifests were reverified and provide 900,000 fresh training molecules with the same validation and test splits.
 
 The [deep H-Net batch calibration](hnet_smiles/BATCH_CALIBRATION.md) completed all four five-pass ChEMBL arms on the L40S. Batch 512 at a base learning rate of 0.0003 gave the lowest validation BPB, 0.9066. All eight best and latest checkpoints are in the Modal Volume. The next experiment is the separately calibrated, equal-byte and equal-time comparison against deep fixed routing and the near-matched byte Transformer.

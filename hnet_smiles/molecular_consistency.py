@@ -3,7 +3,7 @@
 from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import accumulate
 import json
 import random
 
@@ -13,29 +13,27 @@ from torch.nn import functional as F
 
 from .boundary_audit import lex
 from .corpus import packed
-from .structure_retrieval import describe
 from .train import ratio_penalty
 
 
-MODES = ("original", "contrastive", "hierarchy")
+MODES = ("original", "contrastive", "membership", "connectivity")
 RATIOS = (2, 3)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class View:
     smiles: str
     # Half-open byte spans, keyed by the original RDKit atom index.
     spans: tuple
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class MolecularRecord:
     views: tuple
     adjacency: tuple
     pairs: tuple
     graph_near_pairs: int
-    formula: tuple
-    connectivity: str
+    feasible_graph_pairs: int
 
 
 def atom_subset(spans, start, stop):
@@ -55,8 +53,8 @@ def connected(atoms, adjacency):
     return remaining == 0
 
 
-def make_view(molecule, original_indices, expected_identity):
-    text = Chem.MolToSmiles(molecule, canonical=False, isomericSmiles=True)
+def make_view(molecule, original_indices, expected_identity, *, canonical=False):
+    text = Chem.MolToSmiles(molecule, canonical=canonical, isomericSmiles=True)
     order = json.loads(molecule.GetProp("_smilesAtomOutputOrder"))
     spans = [(start, stop) for start, stop, kind in lex(text) if kind == "atom"]
     reparsed = Chem.MolFromSmiles(text)
@@ -70,14 +68,32 @@ def make_view(molecule, original_indices, expected_identity):
     return View(text, tuple(mapped))
 
 
-def make_record(smiles, rng, *, max_pair_width=32):
+def set_bits(atoms):
+    while atoms:
+        entry = atoms & -atoms
+        yield entry.bit_length() - 1
+        atoms ^= entry
+
+
+def graph_near_pairs(adjacency):
+    for atom, neighbors in enumerate(adjacency):
+        nearby = neighbors
+        for neighbor in set_bits(neighbors):
+            nearby |= adjacency[neighbor]
+        for partner in set_bits(nearby >> (atom + 1)):
+            yield atom, partner + atom + 1
+
+
+def make_record(smiles, rng, *, max_pair_width=32, max_pairs=48):
     """Create a deterministic traversed view and a permuted view of one graph."""
     molecule = Chem.MolFromSmiles(smiles)
     if molecule is None:
         raise ValueError(f"Cannot align invalid SMILES: {smiles}")
+    for atom in molecule.GetAtoms():
+        atom.SetAtomMapNum(0)
     atom_indices = list(range(molecule.GetNumAtoms()))
     identity = Chem.MolToSmiles(molecule, isomericSmiles=True)
-    reference = make_view(molecule, atom_indices, identity)
+    reference = make_view(molecule, atom_indices, identity, canonical=True)
     alternate = reference
     for _ in range(8):
         permutation = rng.sample(atom_indices, len(atom_indices))
@@ -88,20 +104,18 @@ def make_record(smiles, rng, *, max_pair_width=32):
         return None
     adjacency = tuple(sum(1 << n.GetIdx() for n in atom.GetNeighbors()) for atom in molecule.GetAtoms())
     pairs = []
-    graph_near_pairs = 0
-    for first, second in combinations(atom_indices, 2):
-        direct_neighbor = adjacency[first] & (1 << second)
-        shared_neighbor = adjacency[first] & adjacency[second]
-        if not (direct_neighbor or shared_neighbor):
-            continue
-        graph_near_pairs += 1
+    considered = 0
+    for first, second in graph_near_pairs(adjacency):
+        considered += 1
         intervals = [(min(view.spans[first][0], view.spans[second][0]),
                       max(view.spans[first][1], view.spans[second][1])) for view in (reference, alternate)]
         if all(stop - start <= max_pair_width and connected(atom_subset(view.spans, start, stop), adjacency)
                for view, (start, stop) in zip((reference, alternate), intervals, strict=True)):
             pairs.append(tuple(intervals))
-    family, connectivity = describe(identity)
-    return MolecularRecord((reference, alternate), adjacency, tuple(pairs), graph_near_pairs, family, connectivity)
+    feasible = len(pairs)
+    if feasible > max_pairs:
+        pairs = rng.sample(pairs, max_pairs)
+    return MolecularRecord((reference, alternate), adjacency, tuple(pairs), considered, feasible)
 
 
 def build_records(smiles, *, seed=17):
@@ -137,7 +151,15 @@ def span_indices(offsets, intervals, device):
     return left, right
 
 
-def co_membership(level, starts, metadata, device):
+def retention_guard(masses, widths, cut_target):
+    """Keep mean co-membership away from either constant collapse."""
+    neutral = ((1 - cut_target) ** widths.float()).mean()
+    average = masses.mean()
+    lower, upper = 0.5 * neutral, 0.5 * (1 + neutral)
+    return F.relu(lower - average).square() + F.relu(average - upper).square()
+
+
+def co_membership(level, starts, metadata, device, cut_target):
     left_offsets, right_offsets, left_spans, right_spans = [], [], [], []
     for molecule, (left_offset, right_offset) in metadata:
         for left, right in molecule.pairs:
@@ -146,7 +168,8 @@ def co_membership(level, starts, metadata, device):
             left_spans.append(left)
             right_spans.append(right)
     if not left_spans:
-        return level.sum() * 0, 0, 0
+        zero = level.sum() * 0
+        return zero, zero, 0, 0
     prefix = log_survival(level)
     a, b = span_indices(left_offsets, left_spans, device)
     c, d = span_indices(right_offsets, right_spans, device)
@@ -154,33 +177,46 @@ def co_membership(level, starts, metadata, device):
     right = (prefix[d] - prefix[c]).exp()
     hard_prefix = F.pad(torch.zeros_like(level, dtype=torch.long).scatter(0, starts, 1).cumsum(0), (1, 0))
     same = ((hard_prefix[b] == hard_prefix[a]) == (hard_prefix[d] == hard_prefix[c])).sum()
-    return F.mse_loss(left, right), len(left_spans), same
+    guard = (retention_guard(left, b - a, cut_target) + retention_guard(right, d - c, cut_target)) / 2
+    return F.mse_loss(left, right), guard, len(left_spans), same
 
 
-def chunk_summary(view, adjacency, starts):
+def chunk_summary(view, adjacency, starts, *, diagnose=True):
     """Return exact nonempty raw-byte intervals and graph-coherence counters."""
     # Starts are molecule-local positions including BOS. Drop any BOS-only span.
     cuts = [0, *(start - 1 for start in starts if start > 1), len(view.smiles)]
     intervals = list(zip(cuts, cuts[1:]))
     disconnected = []
     counts = Counter(chunks=len(intervals), atoms=len(view.spans))
-    counts["split_atoms"] = sum(bisect_right(cuts, a) != bisect_right(cuts, b - 1) for a, b in view.spans)
-    for start, stop in intervals:
-        atoms = atom_subset(view.spans, start, stop)
+    masks = [0] * len(intervals)
+    for index, (start, stop) in enumerate(view.spans):
+        chunk = bisect_right(cuts, start) - 1
+        if stop <= cuts[chunk + 1]:
+            masks[chunk] |= 1 << index
+        else:
+            counts["split_atoms"] += 1
+    for (start, stop), atoms in zip(intervals, masks, strict=True):
+        is_connected = connected(atoms, adjacency)
         if not atoms:
             counts["atomless_chunks"] += 1
-        elif connected(atoms, adjacency):
+        elif is_connected:
             counts["connected_chunks"] += 1
         else:
             counts["disconnected_chunks"] += 1
             disconnected.append((start, stop))
+        if diagnose:
+            count = atoms.bit_count()
+            bucket = str(count) if count <= 2 else ("3_4" if count <= 4 else "5_plus")
+            counts[f"chunks_atoms_{bucket}"] += 1
+            counts[f"connected_chunks_atoms_{bucket}"] += is_connected
+    if not diagnose:
+        return intervals, disconnected, counts
     for j, neighbors in enumerate(adjacency):
-        for i in range(j):
-            if neighbors & (1 << i):
-                counts["bonds"] += 1
-                start = min(view.spans[i][0], view.spans[j][0])
-                end = max(view.spans[i][1], view.spans[j][1])
-                counts["bonds_inside_chunk"] += bisect_right(cuts, start) == bisect_right(cuts, end - 1)
+        for i in set_bits(neighbors & ((1 << j) - 1)):
+            counts["bonds"] += 1
+            start = min(view.spans[i][0], view.spans[j][0])
+            end = max(view.spans[i][1], view.spans[j][1])
+            counts["bonds_inside_chunk"] += bisect_right(cuts, start) == bisect_right(cuts, end - 1)
     return intervals, disconnected, counts
 
 
@@ -195,22 +231,41 @@ def completed_readouts(decoded, molecule_count, position_chunks, device):
     return pooled.index_add_(0, molecules, values) / counts.clamp_min(1)
 
 
-def hierarchy_stats(level, starts, decoded, views, records, offsets, device):
+def hierarchy_stats(level, starts, decoded, views, records, offsets, device, *, cut_target=None, diagnose=True):
     counts = Counter()
     candidate_rows = []
     atom_offsets, atom_spans = [], []
+    adjacent_offsets, adjacent_spans = [], []
     completed = []
+    rng = random.Random(17)
     starts = starts.detach().cpu().tolist()
     for index, (view, record, offset, stop) in enumerate(zip(views, records, offsets[:-1], offsets[1:], strict=True)):
         local_sites = [position - offset for position in starts[bisect_right(starts, offset - 1):
                                                                  bisect_right(starts, stop - 1)]]
-        intervals, disconnected, local_counts = chunk_summary(view, record.adjacency, local_sites)
+        intervals, disconnected, local_counts = chunk_summary(view, record.adjacency, local_sites, diagnose=diagnose)
         counts.update(local_counts)
-        completed.extend((offset, index, end) for _, end in intervals)
+        if decoded is not None:
+            completed.extend((offset, index, end) for _, end in intervals)
+        if diagnose:
+            widths = [end - start for start, end in intervals]
+            rng.shuffle(widths)
+            control_sites = [0]
+            cursor = 1
+            for width in widths[:-1]:
+                cursor += width
+                control_sites.append(cursor)
+            _, _, control = chunk_summary(view, record.adjacency, control_sites)
+            counts.update({f"matched_{key}": val for key, val in control.items()})
         for atom in view.spans:
             if atom[1] - atom[0] > 1:
                 atom_offsets.append(offset)
                 atom_spans.append(atom)
+        if cut_target is not None:
+            # A size guard for C independent of cross-view atom agreement.
+            # The shortlisted spans use successive complete atom lexemes only.
+            ordered = sorted(view.spans)
+            adjacent_offsets.extend([offset] * (len(ordered) - 1))
+            adjacent_spans.extend((start, end) for (start, _), (_, end) in zip(ordered, ordered[1:]))
         # An interval starting at raw byte 0 includes the mandatory BOS start.
         candidate_rows.extend((offset + (start + 1 if start else 0), offset + start + 2,
                                offset + end + 1, stop) for start, end in disconnected)
@@ -226,28 +281,24 @@ def hierarchy_stats(level, starts, decoded, views, records, offsets, device):
         left, right = span_indices(atom_offsets, atom_spans, device)
         atom_split_mass = (1 - (prefix[right] - prefix[left]).exp()).mean()
     coherence = (disconnected_mass + atom_split_mass) / 2
+    singleton_guard = level.sum() * 0
+    if adjacent_spans:
+        left, right = span_indices(adjacent_offsets, adjacent_spans, device)
+        singleton_guard = retention_guard((prefix[right] - prefix[left]).exp(), right - left, cut_target)
     stats = dict(counts, multibyte_atoms=len(atom_spans), disconnected_span_mass=disconnected_mass.detach(),
-                 split_atom_mass=atom_split_mass.detach())
-    return coherence, completed_readouts(decoded, len(views), completed, device), stats
+                 split_atom_mass=atom_split_mass.detach(), singleton_guard=singleton_guard.detach())
+    readout = completed_readouts(decoded, len(views), completed, device) if decoded is not None else None
+    return coherence + singleton_guard, readout, stats
 
 
-def contrastive_loss(readouts, hard_mask, temperature):
+def contrastive_loss(readouts, temperature):
     if len(readouts) < 4 or len(readouts) % 2 or temperature <= 0:
         raise ValueError("Contrastive learning needs at least two paired molecules and positive temperature")
     features = F.normalize(readouts.float(), dim=-1)
     first, second = features[::2], features[1::2]
     scores = first @ second.T / temperature
     labels = torch.arange(len(first), device=readouts.device)
-    ordinary = (F.cross_entropy(scores, labels) + F.cross_entropy(scores.T, labels)) / 2
-    # Same molecule and same-formula distinct connectivity only. Hard masking
-    # keeps the diagonal so examples lacking a mined negative contribute zero.
-    allowed = hard_mask | torch.eye(len(first), dtype=torch.bool, device=readouts.device)
-    restricted = scores.masked_fill(~allowed, -torch.inf)
-    has_negatives = hard_mask.any(dim=1)
-    count = has_negatives.sum().clamp_min(1)
-    hard = ((F.cross_entropy(restricted, labels, reduction="none") * has_negatives).sum()
-            + (F.cross_entropy(restricted.T, labels, reduction="none") * has_negatives).sum()) / (2 * count)
-    return ordinary, hard
+    return (F.cross_entropy(scores, labels) + F.cross_entropy(scores.T, labels)) / 2
 
 
 @torch.no_grad()
@@ -271,8 +322,8 @@ def sequence_readouts(model, smiles, device):
     return result
 
 
-def auxiliary_forward(model, records, device, *, mode, temperature=.1, weights=(.05, .05, .05, .05, .05)):
-    """One packed forward for both views. Only byte IDs enter the backbone."""
+def objective_terms(model, records, device, *, mode, diagnose=False, temperature=.1):
+    """Return independent differentiable losses from one packed forward."""
     if mode not in MODES or not records:
         raise ValueError("Choose an objective and pass a nonempty molecular batch")
     paired = [molecule for molecule in records for _ in molecule.views]
@@ -282,31 +333,41 @@ def auxiliary_forward(model, records, device, *, mode, temperature=.1, weights=(
         decoded, routes = model.backbone(model.embeddings(ids), cu_seqlens=ends, max_seqlen=longest)
         logits = model.lm_head(decoded)
     next_byte = F.cross_entropy(logits.float(), targets, reduction="none")
-    total = next_byte.mean() + (.03 * ratio_penalty(routes, RATIOS) if routes else 0)
+    original = next_byte.mean() + (.03 * ratio_penalty(routes, RATIOS) if routes else 0)
     metrics = {"prediction_nats": (next_byte.detach() * (targets < 256)).sum(),
                "bytes": ids.numel() - len(views), "packed_positions": ids.numel()}
-    if mode == "original":
-        return total, metrics
+    auxiliary = original.new_zeros(())
+    if mode == "contrastive":
+        auxiliary = contrastive_loss(decoded[ends[1:].long() - 1], temperature)
+        metrics["contrastive"] = auxiliary.detach()
 
-    hard_mask = torch.tensor([[a.formula == b.formula and a.connectivity != b.connectivity for b in records]
-                              for a in records], dtype=torch.bool, device=device)
-    ordinary, hard = contrastive_loss(decoded[ends[1:].long() - 1], hard_mask, temperature)
-    total = total + weights[0] * ordinary + weights[1] * hard
-    metrics.update(contrastive=ordinary.detach(), hard_negative=hard.detach(),
-                   hard_negative_anchors=hard_mask.any(dim=1).sum().detach())
-    if mode == "hierarchy":
+    if diagnose or mode in ("membership", "connectivity"):
         levels, starts_by_level = boundary_probabilities(routes)
-        offsets = ends.detach().cpu().tolist()
+        offsets = list(accumulate((len(view.smiles) + 1 for view in views), initial=0))
         metadata = list(zip(records, zip(offsets[:-1:2], offsets[1::2], strict=True), strict=True))
-        graph_near_pairs = sum(record.graph_near_pairs for record in records)
-        for stage, (level, starts) in enumerate(zip(levels, starts_by_level, strict=True), 1):
-            agreement, pair_count, same = co_membership(level, starts, metadata, ids.device)
-            coherence, completed, counts = hierarchy_stats(level, starts, decoded, views, paired, offsets, ids.device)
-            _, structure = contrastive_loss(completed, hard_mask, temperature)
-            total = total + (weights[2] * agreement + weights[3] * coherence + weights[4] * structure) / 2
-            metrics[f"stage_{stage}"] = counts | dict(eligible_atom_pairs=pair_count,
-                                                      graph_near_pairs=graph_near_pairs,
-                                                      hard_pair_agreement=same,
-                                                      consistency=agreement.detach(), coherence=coherence.detach(),
-                                                      structure=structure.detach())
-    return total, metrics
+        parent_positions = ids.numel()
+        for stage, (level, starts, ratio) in enumerate(zip(levels, starts_by_level, RATIOS, strict=True), 1):
+            cut_target = 1. / (ratio if stage == 1 else ratio * RATIOS[0])
+            stats = metrics[f"stage_{stage}"] = dict(input_positions=parent_positions, output_positions=len(starts))
+            parent_positions = len(starts)
+            if diagnose or mode == "membership":
+                agreement, guard, pair_count, same = co_membership(level, starts, metadata, ids.device, cut_target)
+                stats.update(eligible_atom_pairs=pair_count, graph_near_pairs=sum(r.graph_near_pairs for r in records),
+                             feasible_graph_pairs=sum(r.feasible_graph_pairs for r in records), hard_pair_agreement=same,
+                             consistency=agreement.detach(), membership_guard=guard.detach())
+                if mode == "membership":
+                    auxiliary = auxiliary + (agreement + guard) / len(RATIOS)
+            if diagnose or mode == "connectivity":
+                coherence, _, counts = hierarchy_stats(level, starts, None, views, paired, offsets, ids.device,
+                                                        cut_target=cut_target, diagnose=diagnose)
+                stats.update(counts, coherence=coherence.detach())
+                if mode == "connectivity":
+                    auxiliary = auxiliary + coherence / len(RATIOS)
+    metrics["auxiliary"] = auxiliary.detach()
+    return original, auxiliary, metrics
+
+
+def auxiliary_forward(model, records, device, *, mode, weight=.05, diagnose=False, temperature=.1):
+    original, auxiliary, metrics = objective_terms(model, records, device, mode=mode, diagnose=diagnose,
+                                                    temperature=temperature)
+    return original + weight * auxiliary, metrics

@@ -7,11 +7,10 @@ import unittest
 import torch
 from rdkit import Chem
 
-from hnet_smiles.consistency_experiment import evaluate_views, train_step, training_schedule
 from hnet_smiles.corpus import VOCAB
 from hnet_smiles.molecular_consistency import (MODES, View, atom_subset, auxiliary_forward, boundary_probabilities,
                                               chunk_summary, co_membership, connected, hierarchy_stats, make_record,
-                                              sequence_readouts)
+                                              objective_terms, retention_guard, sequence_readouts)
 
 
 class TinyPackedModel(torch.nn.Module):
@@ -52,6 +51,15 @@ class MolecularConsistencyTest(unittest.TestCase):
         self.assertNotEqual(record.views[0].smiles, record.views[1].smiles)
         self.assertGreater(len(record.pairs), 0)
         self.assertGreaterEqual(record.graph_near_pairs, len(record.pairs))
+        self.assertEqual(record.views[0].smiles, Chem.MolToSmiles(Chem.MolFromSmiles(source)))
+
+    def test_atom_maps_are_removed_and_ring_atoms_keep_complete_lexemes(self):
+        record = make_record("Clc1ccc([CH3:12])cc1", random.Random(41))
+        for view in record.views:
+            self.assertNotIn(":12", view.smiles)
+            tokens = [view.smiles[start:stop] for start, stop in view.spans]
+            self.assertIn("Cl", tokens)
+            self.assertEqual(tokens.count("c"), 6)
 
     def test_interval_eligibility_and_hard_connectivity(self):
         record = make_record("CC(O)Cl", random.Random(19), max_pair_width=1)
@@ -94,8 +102,8 @@ class MolecularConsistencyTest(unittest.TestCase):
         self.assertEqual(levels[1][1].item(), 0)
         self.assertEqual(levels[1][4].item(), 0)
         metadata = [(SimpleNamespace(pairs=(((0, 2), (0, 2)),)), (0, 3))]
-        outer, count, agrees = co_membership(levels[0], sites[0], metadata, first.device)
-        inner, _, _ = co_membership(levels[1], sites[1], metadata, first.device)
+        outer, _, count, agrees = co_membership(levels[0], sites[0], metadata, first.device, .5)
+        inner, _, _, _ = co_membership(levels[1], sites[1], metadata, first.device, 1 / 6)
         self.assertAlmostEqual(outer.item(), .36, places=5)
         self.assertEqual((count, int(agrees)), (1, 1))
         (outer + inner).backward()
@@ -106,21 +114,36 @@ class MolecularConsistencyTest(unittest.TestCase):
 
     def test_paired_objectives_and_sequence_only_readouts(self):
         torch.manual_seed(17)
-        records = [make_record(text, random.Random(17)) for text in ("CCCO", "CC(C)O", "CCN")]
+        records = [make_record(text, random.Random(17)) for text in ("CCCO", "CC(C)O", "C[C@H](O)CCl")]
         initial = TinyPackedModel().state_dict()
         seen = []
         for mode in MODES:
             model = TinyPackedModel()
             model.load_state_dict(initial)
             optimizer = torch.optim.AdamW(model.parameters(), lr=.0003)
-            step = train_step(model, optimizer, records, "cpu", mode, 1, [.0003])
-            seen.append(step["bytes"])
-            self.assertTrue(step["grad_norm"] > 0)
+            original, auxiliary, metrics = objective_terms(model, records, "cpu", mode=mode)
+            seen.append(metrics["bytes"])
+            self.assertTrue(torch.isfinite(original))
+            self.assertTrue(torch.isfinite(auxiliary))
+            if mode == "original":
+                self.assertFalse(auxiliary.requires_grad)
+            else:
+                parameters = [model.embeddings.weight] if mode == "contrastive" else [
+                    model.outer.weight, model.inner.weight]
+                gradients = torch.autograd.grad(auxiliary, [*parameters, model.lm_head.weight],
+                                                retain_graph=True, allow_unused=True)
+                for gradient in gradients[:-1]:
+                    self.assertGreater(gradient.norm().item(), 0)
+                self.assertIsNone(gradients[-1])
+            (original + .05 * auxiliary).backward()
+            optimizer.step()
+            self.assertFalse(torch.equal(model.lm_head.weight, initial["lm_head.weight"]))
         self.assertEqual(len(set(seen)), 1)
         model = TinyPackedModel().eval()
-        loss, info = auxiliary_forward(model, records, "cpu", mode="hierarchy", weights=(0, 0, 1, 1, 0))
+        loss, info = auxiliary_forward(model, records, "cpu", mode="membership")
         loss.backward()
-        self.assertEqual(int(info["hard_negative_anchors"]), 2)
+        self.assertNotIn("contrastive", info)
+        self.assertNotIn("coherence", info["stage_1"])
         self.assertGreater(info["stage_1"]["eligible_atom_pairs"], 0)
         self.assertGreater(model.outer.weight.grad.norm().item(), 0)
         self.assertGreater(model.inner.weight.grad.norm().item(), 0)
@@ -128,23 +151,20 @@ class MolecularConsistencyTest(unittest.TestCase):
         self.assertEqual(set(pooled), {"final_byte", "stage_1_completed", "stage_2_completed"})
         self.assertTrue(all(value.shape == (2, 8) for value in pooled.values()))
 
-    def test_schedule_deterministic_and_forces_real_hard_negatives(self):
-        pool = ["CCCO", "CC(C)O", "CCN", "CCCN", "CCCCO", "CCC(C)O", "CCCCl", "CCCl", "CCBr", "CCOC"]
-        one, count = training_schedule(pool, updates=2, width=2, pool_size=len(pool))
-        two, _ = training_schedule(pool, updates=2, width=2, pool_size=len(pool))
-        self.assertEqual(one, two)
-        self.assertGreaterEqual(count, 1)
-        for left, right in one:
-            self.assertEqual(left.formula, right.formula)
-            self.assertNotEqual(left.connectivity, right.connectivity)
+    def test_neutral_retention_bounds_penalize_both_collapses(self):
+        widths = torch.tensor([2, 5])
+        for target in (.5, 1 / 6):
+            neutral = (1 - target) ** widths.float()
+            self.assertEqual(float(retention_guard(neutral, widths, target)), 0)
+            self.assertGreater(float(retention_guard(torch.zeros(2), widths, target)), 0)
+            self.assertGreater(float(retention_guard(torch.ones(2), widths, target)), 0)
 
-    def test_validation_reports_soft_agreement_and_span_mass(self):
-        queries = [dict(canonical="CCCO", alternate="OCCC", negatives=["CCOC"],
-                        positive_histogram_cosine=1., negative_histogram_cosines=[1.])]
+    def test_common_diagnostics_report_soft_agreement_and_matched_sizes(self):
         examples = [make_record(text, random.Random(17)) for text in ("CCCO", "CCOC", "CCCl")]
-        observations = evaluate_views(TinyPackedModel(), queries, examples, "cpu", None)
-        self.assertEqual(observations["retrieval"]["final_byte"]["near_tie"]["queries"], 1)
-        for stage in observations["routing_coherence"]:
+        _, _, observations = objective_terms(TinyPackedModel().eval(), examples, "cpu", mode="original",
+                                              diagnose=True)
+        for stage in (observations["stage_1"], observations["stage_2"]):
             self.assertGreater(stage["eligible_atom_pairs"], 0)
-            self.assertGreaterEqual(stage["co_membership_mse"], 0)
-            self.assertGreaterEqual(stage["soft_disconnected_span_mass"], 0)
+            self.assertGreaterEqual(stage["consistency"], 0)
+            self.assertGreaterEqual(stage["disconnected_span_mass"], 0)
+            self.assertEqual(stage["chunks"], stage["matched_chunks"])

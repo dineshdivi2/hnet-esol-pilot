@@ -11,10 +11,24 @@ python -m modal run --detach hnet_smiles/modal_smoke.py --run-id chembl36-millio
 
 The transfer runner evaluates each arm's best validation checkpoint with the same frozen linear head budget and a fixed-width feature projection. The shared readouts are last byte, mean final state, and pooled multiscale states. The Transformer pools four depths and each H-Net pools its encoder, both hierarchy levels, and decoded output. BBBP and ClinTox splits are scaffold-disjoint and filter exact 1M training molecule identities. ChEMBL test retrieval includes alternate SMILES and same-formula, different-connectivity negatives. The test split is excluded from checkpoint selection.
 
-The continuation starts from the 1M learned baseline weights and compares the original objective, a molecular contrastive control, and hierarchy-specific supervision at matched byte exposure. Probe labels and RDKit atom correspondence stay outside model inputs. The hard-negative benchmark tests structural discrimination under composition and serialization controls. [Objectives and protocol](MOLECULAR_CONSISTENCY.md)
+## Recovered 1M results
+
+All three arms completed five passes, 276,388,455 raw training bytes and 9,770 optimizer updates each. The recovered validation BPB and timestamps agree with the dashboard handoff. All validation minima occurred at pass five. [Raw metrics and routing summaries](../results/chembl36-million-pretraining.json) · [Training and validation curves](../results/chembl36-million-pretraining.png) · [Modal application](https://modal.com/apps/dineshdivi377/main/ap-ipPL3eNMfQWKA60ptG5KoA)
+
+| Arm | Best validation BPB | Pass-five train BPB | Train-loop seconds | Warm bytes/s | Peak allocated GiB | Stage ratios at pass five |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Deep learned H-Net | 0.7246 | 0.6617 | 1,249.2 | 270,670 | 5.20 | 2.004×, 2.930× |
+| Deep fixed H-Net | 0.7233 | 0.6472 | 1,456.0 | 226,409 | 5.32 | 1.982×, 3.026× |
+| Byte Transformer | **0.7176** | 0.6542 | **1,149.8** | 243,606 | 7.91 | Uncompressed |
+
+Warm throughput uses passes two through five and includes packing and transfers. Learned routing was 11.1% faster than the byte model in this interval, with lower peak allocation. The byte model had the lowest validation BPB and cumulative time. At the common cumulative limit of 1,149.8 seconds, completed validation checkpoints were 0.7384 at pass four, 0.7485 at pass three, and 0.7176 at pass five, respectively. Learned routing trailed fixed routing by 0.0013 BPB at equal byte exposure. These are single-seed measurements.
+
+The 1M learned model reached 0.8539 BPB in its first pass versus 0.9279 after ten 100K passes at roughly equal byte exposure. The larger corpus and scaled warmup changed together. The 1M run's metered workspace snapshot rose from $12.02 to $14.29 with $0.00 billed. At recovery, the dashboard showed $15.71 remaining and an unchanged $0 net spend limit. [100K comparison](DEEP_COMPARISON.md)
+
+The continuation compares four independent objectives from the same 1M learned baseline weights. All arms use identical paired inputs. The original, whole-molecule contrastive, atom-pair consistency, and graph-connectivity variants share the causal backbone. Hard negatives are evaluation-only. [Objectives and protocol](MOLECULAR_CONSISTENCY.md)
 
 ```bash
 python -m modal run --detach hnet_smiles/modal_smoke.py --run-id chembl36-million-consistency-01 --molecular-consistency
 ```
 
-The transfer and consistency workers have 12- and 25-minute limits. Combined with the three baseline workers, the compute ceiling is about $5.91 at the checked rates. Volume storage is metered separately.
+The transfer and consistency workers have 12- and 60-minute limits, equivalent to roughly $0.42 and $2.07 of additional compute at the checked rates. The continuation uses one worker and runs an integrated preflight before training. Volume storage is metered separately.

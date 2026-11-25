@@ -1,14 +1,15 @@
 # Cross-view molecular supervision for H-Net
 
-Phase 6B starts all three continuations from the best validation checkpoint of the completed 1M learned H-Net. It resets the optimizer in each arm and uses the same 64 updates, 16 paired molecules per update, and two serialized views per molecule. Every update includes a same-formula, different-connectivity pair mined from a deterministic training-only pool. The original-objective arm receives the same two-view augmentation and hard-negative sampling as the other arms. This controls for augmentation, molecule selection, and raw bytes seen.
+Phase 6B starts each arm from the validation-selected checkpoint of the learned 1M H-Net. Each arm sees the same 100,000 sampled training molecules in the same order, one canonical and one randomized serialization per molecule. It resets AdamW and model RNG for each arm. A single pass at up to 128 molecules per update gives 782 updates. The paired-view exposure is 11,312,716 raw bytes.
 
 | Arm | Objective |
 | --- | --- |
 | Original | Next-byte loss and upstream soft routing budget |
-| Molecular contrastive | Original loss plus final-byte symmetric InfoNCE and its same-formula restricted form |
-| Hierarchy-aware | Molecular contrastive plus stage 1 and stage 2 atom-pair agreement, coherence, and completed-span structural discrimination |
+| A · Molecular contrastive | Original loss plus final-byte symmetric in-batch InfoNCE |
+| B · Atom-pair co-membership | Original loss plus soft cross-view agreement and a retention guard at both stages |
+| C · Chemical connectivity | Original loss plus disconnected-span and split-atom penalties and a within-view retention guard at both stages |
 
-The experimental coefficients are 0.05 per added term. Hierarchy-specific coefficients are averaged across both stages. The base learning rate is 0.00003 with the original stage multipliers and an eight-update linear warmup. The proposal compares a short continuation near the 1M checkpoint, with no sweep over coefficients or pooling choices.
+The base learning rate is 0.00003 with the existing stage multipliers and 40 updates of linear warmup. Each auxiliary weight is at most 0.05 and is reduced if its starting gradient would exceed 20% of the original gradient norm. Both routing stages contribute equally to B and C. The preflight verifies gradients at the intended parameters, causal prefix and packed-neighbor isolation, finite optimizer updates, compression, and optimizer checkpoint reload. It estimates runtime before beginning the four full passes. Model and optimizer state are saved at quarter-pass intervals.
 
 ## Correspondences and feasible intervals
 
@@ -20,12 +21,12 @@ Pairs of graph distance one or two are eligible only when the complete atoms ins
 
 ## Chunk coherence and structural discrimination
 
-At each stage, the graph-coherence term penalizes the estimated boundary mass of emitted spans whose fully covered atoms form a disconnected induced graph. It combines endpoint boundary probabilities with the probability of surviving all internal sites. The term also penalizes the probability of splitting multi-byte atom lexemes. Evaluation reports connected, disconnected, and atomless chunks, complete bonds retained, split atoms, disconnected probability mass per observed chunk, and split probability per multi-byte atom. Compression targets remain in the original objective.
+At each stage, the graph-coherence term penalizes the estimated boundary mass of emitted spans whose fully covered atoms form a disconnected induced graph. It combines endpoint boundary probabilities with the probability of surviving all internal sites. The term also penalizes the probability of splitting multi-byte atom lexemes. Evaluation reports connected, disconnected, and atomless chunks, complete bonds retained, split atoms, disconnected probability mass per observed chunk, and split probability per multi-byte atom. The original compression loss and a broad retention band protect against trivial all-together and all-separated assignments. A deterministic width permutation supplies the matched connectivity control.
 
-The upstream deep state sampled at a chunk start is causal and cannot yet include the later bytes in that span. Structural discrimination pools byte-decoder states taken at the last byte of each completed span and performs restricted symmetric InfoNCE on these pooled vectors. These forward activations may contain information from earlier chunks. They are causal prefix readouts at span ends and do not isolate a single fragment or feed the original chunker. The conventional contrastive arm uses the same final-byte embeddings and hard-negative pool as the common contrastive term in the hierarchy arm.
+The causal deep state at a chunk start has yet to see the later bytes of its span. For evaluation, completed-span pooling reads the original byte-decoder state at the last byte of each span. Such states may contain information from earlier chunks. They are used only for readout. Hard negatives are used only for evaluation.
 
 ## Evaluation and verification
 
 The experiment measures full canonical validation BPB, realized compression, and sequence-only retrieval with same-formula, different-connectivity negatives. The aligned validation sample tracks graph coherence and cross-view agreement. Both sources come from the frozen holdout. The near-tie retrieval cohort deliberately challenges the byte-histogram shortcut. Retrieval is reported for final-byte and both completed-span readouts, with no retrieval outcome used for checkpoint selection.
 
-The local verified 1M manifest produced 64 training batches of 16 paired molecules with a distinct mined pair in each batch, 112,583 raw SMILES bytes, and 59,477 eligible atom pairs. These are preprocessing observations. The focused CPU tests verify correspondence, interval probabilities, gradients to both routers through the supervision, paired-byte equality for one optimizer update, and deterministic hard-negative mining. The original CUDA runtime is needed to measure the resulting learned representations.
+CPU preparation produced exactly 100,000 eligible pairs of views and 4,574,910 sampled atom-pair comparisons. Fourteen sampled molecules had no usable distinct alternate view. The CPU tests verify corresponding complete atom spans, differentiable losses and intended gradients, matched input exposure, optimizer updates, retention guards, and size-matched diagnostic partitions.

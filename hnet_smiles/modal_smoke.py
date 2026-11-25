@@ -36,7 +36,7 @@ DEEP_COMPARISON_TIMEOUT = 2100
 DEEP_EXTENSION_TIMEOUT = 720
 MILLION_TIMEOUT = 2700
 MILLION_TRANSFER_TIMEOUT = 720
-CONSISTENCY_TIMEOUT = 1500
+CONSISTENCY_TIMEOUT = 3600
 
 
 def install_cuda_toolchain():
@@ -148,7 +148,8 @@ for module in ("structure_retrieval.py", "million_transfer.py"):
         ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
     )
 consistency_image = million_transfer_image
-for module in ("boundary_audit.py", "molecular_consistency.py", "consistency_experiment.py"):
+for module in ("boundary_audit.py", "decoder_audit.py", "molecular_consistency.py", "consistency_data.py",
+               "consistency_experiment.py"):
     consistency_image = consistency_image.add_local_file(
         ROOT / "hnet_smiles" / module, str(REMOTE / "hnet_smiles" / module), copy=True
     )
@@ -244,13 +245,18 @@ def main(run_id: str, full_two_stage: bool = False, controls: bool = False,
          chembl: bool = False, replay: str = "", transfer: str = "", profile: bool = False,
          depth_profile: bool = False, hierarchy_audit: bool = False, calibrate_batches: bool = False,
          deep_comparison: bool = False, deep_extension: str = "", million: bool = False,
-         million_transfer: str = "", molecular_consistency: bool = False):
+         million_transfer: str = "", molecular_consistency: bool = False, verify_million: str = "",
+         resume_consistency: bool = False):
     if sum((full_two_stage, controls, chembl, bool(replay), bool(transfer), profile,
             depth_profile, hierarchy_audit, calibrate_batches, deep_comparison, bool(deep_extension), million,
-            bool(million_transfer), molecular_consistency)) > 1:
+            bool(million_transfer), molecular_consistency, bool(verify_million), resume_consistency)) > 1:
         raise ValueError("Select one training mode.")
-    if molecular_consistency:
-        print(json.dumps(compare_molecular_consistency.remote(valid_run_id(run_id)), indent=2))
+    if verify_million:
+        result = verify_million_files.remote(valid_run_id(verify_million), valid_run_id(run_id))
+        print(json.dumps(result, indent=2))
+        return
+    if molecular_consistency or resume_consistency:
+        print(json.dumps(compare_molecular_consistency.remote(valid_run_id(run_id), resume_consistency), indent=2))
         return
     if million_transfer:
         print(json.dumps(transfer_million.remote(valid_run_id(run_id), valid_run_id(million_transfer)), indent=2))
@@ -488,6 +494,20 @@ def pretrain_million(run_id: str, name: str):
     return pretrain(name, root / "chembl36-nested-v1", output, deadline, volume.commit)
 
 
+@app.function(image=million_image, cpu=(1, 1), memory=(4096, 4096), timeout=300, retries=0,
+              scaledown_window=2, volumes={str(RUNS): volume})
+def verify_million_files(source_id: str, run_id: str):
+    from hnet_smiles.million_pretraining import verify_checkpoints
+    from mol_reconstruction.data import write_json
+
+    root = Path(RUNS)
+    result = verify_checkpoints(root, valid_run_id(source_id), root / "chembl36-nested-v1")
+    write_json(root / f"{valid_run_id(run_id)}.json", result)
+    volume.commit()
+    return {name: {"checkpoints": len(row["files"]), "optimizer_update": row["optimizer_update"]}
+            for name, row in result.items()}
+
+
 @app.function(image=million_transfer_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
               timeout=MILLION_TRANSFER_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
               scaledown_window=2, volumes={str(RUNS): volume})
@@ -505,11 +525,15 @@ def transfer_million(run_id: str, source_id: str):
 @app.function(image=consistency_image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192),
               timeout=CONSISTENCY_TIMEOUT, startup_timeout=90, retries=0, max_containers=1,
               scaledown_window=2, volumes={str(RUNS): volume})
-def compare_molecular_consistency(run_id: str):
+def compare_molecular_consistency(run_id: str, resume: bool):
     from hnet_smiles.consistency_experiment import compare
 
     deadline = time.monotonic() + CONSISTENCY_TIMEOUT - 60
     root = Path(RUNS)
     directory = root / valid_run_id(run_id)
-    directory.mkdir(exist_ok=False)
+    if resume:
+        if not (directory / "metrics.json").is_file():
+            raise FileNotFoundError("No persisted continuation to resume")
+    else:
+        directory.mkdir(exist_ok=False)
     return compare(root, run_id, root / "chembl36-nested-v1", directory, deadline, volume.commit)

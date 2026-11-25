@@ -1,0 +1,41 @@
+{
+  "learned": {
+    "files": {
+      "pass-01.pt": 1,
+      "pass-02.pt": 2,
+      "pass-03.pt": 3,
+      "pass-04.pt": 4,
+      "pass-05.pt": 5,
+      "best.pt": 5,
+      "latest.pt": 5
+    },
+    "optimizer_update": 9770,
+    "best_pass": 5
+  },
+  "fixed": {
+    "files": {
+      "pass-01.pt": 1,
+      "pass-02.pt": 2,
+      "pass-03.pt": 3,
+      "pass-04.pt": 4,
+      "pass-05.pt": 5,
+      "best.pt": 5,
+      "latest.pt": 5
+    },
+    "optimizer_update": 9770,
+    "best_pass": 5
+  },
+  "byte": {
+    "files": {
+      "pass-01.pt": 1,
+      "pass-02.pt": 2,
+      "pass-03.pt": 3,
+      "pass-04.pt": 4,
+      "pass-05.pt": 5,
+      "best.pt": 5,
+      "latest.pt": 5
+    },
+    "optimizer_update": 9770,
+    "best_pass": 5
+  }
+}

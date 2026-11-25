@@ -3,8 +3,12 @@
 import gzip
 import hashlib
 import json
+from collections import Counter
 from functools import partial
 
+import torch
+
+from .architectures import parameter_budget
 from .deep_comparison import BASE_RATE, fresh, run_to, save
 from .continuation import MANIFEST_SHA
 from .scale import RATIOS, calibrate_strides
@@ -13,6 +17,41 @@ from .train import fix_boundary_selection, routing_modules
 FULL_SHA = "12a6b459f8f6890c7fa6678c1559bba2e85fcb89b3428ef3a50b672203448dd7"
 PASSES = 5
 RATES = {"learned": BASE_RATE, "fixed": BASE_RATE, "byte": 6e-4}
+
+
+def verify_checkpoints(root, run_id, manifest_dir):
+    load_splits(manifest_dir)
+    records = {}
+    for name, rate in RATES.items():
+        directory = root / f"{run_id}-{name}"
+        report = json.loads((directory / "metrics.json").read_bytes())
+        identity = report["identity"]
+        history = report["history"]
+        expected = (name, rate, FULL_SHA, 512, parameter_budget("byte" if name == "byte" else "deep"))
+        if tuple(identity[key] for key in ("model", "base_lr", "manifest_sha256", "batch_size", "parameters")) != expected:
+            raise ValueError(f"Unexpected configuration for {name}")
+        if report["status"] != "complete" or len(history) != PASSES:
+            raise ValueError(f"Incomplete training for {name}")
+        best = min(history, key=lambda row: row["validation_bpb"])
+        if report["best_pass"] != best["pass_number"] or report["best_validation_bpb"] != best["validation_bpb"]:
+            raise ValueError(f"Inconsistent best checkpoint for {name}")
+        for epoch, row in enumerate(history, 1):
+            if (row["pass_number"], row["bytes"], row["updates"]) != (epoch, 55_277_691 * epoch, 1954 * epoch):
+                raise ValueError(f"Incorrect exposure for {name} pass {epoch}")
+        files = {f"pass-{epoch:02d}.pt": epoch for epoch in range(1, PASSES + 1)}
+        files.update({"best.pt": report["best_pass"], "latest.pt": PASSES})
+        for filename, epoch in files.items():
+            with torch.serialization.safe_globals([Counter]):
+                state = torch.load(directory / filename, weights_only=True, map_location="cpu", mmap=True)
+            if state["identity"] != identity or state["epoch"] != epoch or not state["model"]:
+                raise ValueError(f"Invalid model metadata in {name}/{filename}")
+            if filename == "latest.pt":
+                optimizer = state["optimizer"]
+                steps = {int(entry["step"]) for entry in optimizer["state"].values()}
+                if steps != {PASSES * 1954} or not optimizer["param_groups"]:
+                    raise ValueError(f"Invalid AdamW update state for {name}: {steps}")
+        records[name] = dict(files=files, optimizer_update=PASSES * 1954, best_pass=report["best_pass"])
+    return records
 
 
 def load_splits(manifest_dir):
