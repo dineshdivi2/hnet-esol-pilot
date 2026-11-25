@@ -1,6 +1,6 @@
 # Reconstruction handoff
 
-The [1M ChEMBL runs](hnet_smiles/MILLION_EXPERIMENTS.md) completed five passes per architecture. The three stored optimizer states are at update 9,770, and all 21 archived checkpoints were verified. Phase 6B uses a precomputed 100K paired-view schedule and four independent objectives. The frozen 1M transfer job precedes the continuation. See [the objective and preflight protocol](hnet_smiles/MOLECULAR_CONSISTENCY.md).
+The [1M ChEMBL runs and frozen probes](hnet_smiles/MILLION_EXPERIMENTS.md) are complete. All 21 archived checkpoints and the three 9,770-update optimizer states were verified. [Phase 6B](hnet_smiles/MOLECULAR_CONSISTENCY.md) passed its GPU preflight and completed all four independent 100K paired-view continuations. Co-membership reduced cross-view router disagreement at both stages. Its representation advantage over ordinary contrastive learning remains inconclusive. Modal stores the final and resumable checkpoints. No pretraining extension or byte-model contrastive run was launched.
 
 The [controlled deep comparison](hnet_smiles/DEEP_COMPARISON.md) finished all three 20-pass arms. Deep learned H-Net reached 0.8972 validation BPB at pass seven, versus the byte Transformer's 0.8990 at pass ten. The byte Transformer led at equal cumulative training time. Keep the pass-seven learned weights for the next fresh-data experiment. The nested manifests were reverified and provide 900,000 fresh training molecules with the same validation and test splits.
 
