@@ -33,7 +33,7 @@ def pooled_mean(states, offsets):
 
 
 @contextmanager
-def capture_levels(model):
+def capture_levels(model, positions=None):
     root = model.backbone
     middle = root.main_network
     inner = middle.main_network
@@ -44,6 +44,8 @@ def capture_levels(model):
         def hook(_module, _args, kwargs, result):
             encoded = result[0] if tuple_output else result
             captured[name] = pooled_mean(encoded, kwargs["cu_seqlens"])
+            if positions is not None:
+                positions[name] = positions.get(name, 0) + encoded.shape[0]
         return hook
 
     try:
@@ -57,20 +59,36 @@ def capture_levels(model):
 
 
 @torch.no_grad()
-def readouts(model, records, device, deadline):
+def readouts(model, records, device, deadline, *, positions=None, completed=False):
     model.eval()
     values = {name: [] for name in READOUTS}
-    with capture_levels(model) as levels:
+    if completed:
+        values.update(stage_1_completed=[], stage_2_completed=[])
+    with capture_levels(model, positions) as levels:
         for texts in batches(records, ENCODE_BATCH):
             assert_budget(deadline)
             ids, _, offsets, longest = packed(texts, device)
             levels.clear()
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda"):
-                output, _ = model.backbone(model.embeddings(ids), cu_seqlens=offsets, max_seqlen=longest)
+                output, routes = model.backbone(model.embeddings(ids), cu_seqlens=offsets, max_seqlen=longest)
             levels["final_byte"] = output[(offsets[1:] - 1).long()].float()
             levels["decoded_mean"] = pooled_mean(output, offsets)
             components = ("byte_encoder_mean", "stage_1_mean", "stage_2_mean", "decoded_mean")
             levels["multiscale_mean"] = torch.cat([F.normalize(levels[name], dim=-1) for name in components], dim=-1)
+            if completed:
+                starts = torch.arange(len(ids), device=device)
+                # Internal chunk starts close the preceding chunk. Drop BOS-only spans.
+                first = offsets[:-1].long()
+                last = offsets[1:].long() - 1
+                for stage, route in enumerate(routes, 1):
+                    starts = starts[route.boundary_mask]
+                    record = torch.bucketize(starts, last, right=False)
+                    inner = starts > first[record] + 1
+                    endpoints = torch.cat((starts[inner] - 1, last))
+                    owners = torch.cat((record[inner], torch.arange(len(last), device=device)))
+                    pooled = output.new_zeros((len(last), output.shape[-1]), dtype=torch.float32)
+                    counts = torch.bincount(owners, minlength=len(last))
+                    levels[f"stage_{stage}_completed"] = pooled.index_add_(0, owners, output[endpoints].float()) / counts[:, None]
             for name, tensor in levels.items():
                 values[name].append(tensor)
     return {name: torch.cat(items) for name, items in values.items()}

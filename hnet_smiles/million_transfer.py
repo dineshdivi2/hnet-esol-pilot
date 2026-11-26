@@ -22,7 +22,7 @@ BYTE_LAYERS = (2, 5, 8)
 
 
 @torch.no_grad()
-def byte_readouts(model, records, deadline):
+def byte_readouts(model, records, deadline, *, native=False):
     model.eval()
     values = {key: [] for key in (*COMMON, "layer_3_mean", "layer_6_mean", "layer_9_mean")}
     layers = model.backbone.main_network.layers
@@ -50,7 +50,8 @@ def byte_readouts(model, records, deadline):
             means["multiscale_mean"] = torch.cat([F.normalize(x, dim=-1) for x in components], dim=-1)
             for key, value in means.items():
                 values[key].append(value)
-    return {key: project(torch.cat(items)) for key, items in values.items()}
+    result = {key: torch.cat(items) for key, items in values.items()}
+    return result if native else {key: project(value) for key, value in result.items()}
 
 
 def features(model, name, texts, deadline):
