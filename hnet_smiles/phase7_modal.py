@@ -8,8 +8,6 @@ import time
 
 import modal
 
-from hnet_smiles.modal_smoke import REMOTE, ROOT, VOLUME_NAME, million_transfer_image
-
 MODEL_NAMES = ("learned", "fixed", "byte")
 CHECKPOINT_RUN = "chembl36-million-01"
 WALL_SECONDS = 1050
@@ -20,10 +18,15 @@ LIST_RATE_USD_PER_SECOND = 0.000542 + 0.0000131 + 8 * 0.00000222
 COMPUTE_ESTIMATE_USD = (WALL_SECONDS + STARTUP_SECONDS + SCALEDOWN_SECONDS + 30) * LIST_RATE_USD_PER_SECOND
 
 app = modal.App("hnet-phase7-frozen")
-volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=False)
-image = million_transfer_image.add_local_file(
-    ROOT / "hnet_smiles/phase7_modal.py", str(REMOTE / "hnet_smiles/phase7_modal.py"),
-)
+volume = modal.Volume.from_name("original-hnet-smiles-smoke", create_if_missing=False)
+if modal.is_local():
+    # Image construction belongs to the submitting CLI. The extraction image
+    # contains the runtime modules, but not the separate experiment launcher.
+    from hnet_smiles.modal_smoke import million_transfer_image
+
+    image = million_transfer_image
+else:
+    image = None
 
 
 @app.function(image=image, gpu="L40S", cpu=(1, 1), memory=(8192, 8192), timeout=WALL_SECONDS,
