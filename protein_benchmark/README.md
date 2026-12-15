@@ -73,3 +73,17 @@ UniProt release `2026_04` returned 449 candidates. Deduplication and residue val
 | Uncompressed | 4.2444 ± 0.0167 | 1.06 | 898.49 MiB |
 
 Each 13,045-parameter arm processed 236,016 residues in 69 optimizer updates per seed and scored the same 9,501 masked validation residues. Both compressed arms used 12,721 deep positions for 63,333 validation residues, or 4.98× compression. Adaptive routing had higher validation BPR than fixed in all three paired seeds, by 0.0370–0.0687 BPR. It also had higher mean BPR in all four length bands. The compression saved peak allocated memory in this implementation, while fixed routing was near the uncompressed training-loop time. Timings include per-update routing overhead and first-use costs, exclude validation, and use a fixed execution order on one worker. Treat the short timing differences and the 1024+ length result as exploratory. [Raw metrics](../results/protein-yeast-l4.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-gQ03BesXHTOJUUUMj1rHaw)
+
+### Six-layer span-mask comparison
+
+The 256–1024 subset of the pinned yeast audit supplied 117 training and 76 validation records. Each L4 arm ran 150 updates at batch 32 for seeds 19, 29, and 31. Within a seed, arms shared the schedule and masks. Each evaluation scored 6,339 masked positions. The test split stayed reserved. Training-loop times exclude the first two optimizer updates and validation. Peak memory is the largest allocated CUDA reading across the three seeds.
+
+| Arm | Validation with skip, BPR ↓ | Validation without skip, BPR ↓ | Compression | Mean train seconds | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Empirical unigram | 4.16335 | 4.16335 | — | — | — |
+| Adaptive | 4.16660 | 4.16475 | 4.98× | 20.99 | 826.32 |
+| Fixed | 4.16675 | 4.16489 | 4.98× | 12.40 | 734.13 |
+| BPE | 4.16667 | 4.16452 | 2.35× | 13.23 | 1096.14 |
+| Uncompressed | 4.16693 | 4.16507 | 1.00× | 32.66 | 2417.09 |
+
+Adaptive and fixed used identical realized positions at all recorded checkpoints. Adaptive span-length standard deviation averaged 6.89 and 7.59 residues in the two length bands. Its final paired with-skip differences against fixed were +0.00007, −0.00021, and −0.00031 BPR. The model arms all scored above the unigram mean. This experiment measures the compact yeast setting. BPE used its native realized budget, and the table compares equal updates. [Raw metrics](../results/protein-scale-v1.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-3lasXmMkQqUipTPrHPR2op)

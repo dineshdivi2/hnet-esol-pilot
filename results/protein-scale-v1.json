@@ -1,0 +1,567 @@
+{
+  "manifest_sha256": "6f2a3f298e4fe435b2757e4c853cd6886cf20e00d93ae799c26acfc75a39d538",
+  "device": "NVIDIA L4",
+  "train_records": 117,
+  "validation_records": 76,
+  "updates": 150,
+  "batch_size": 32,
+  "warmup_updates_excluded": 2,
+  "parameters": 6126356,
+  "bpe_vocab": 4096,
+  "bpe_train_compression": 2.914886748802927,
+  "arm0": 4.163354544155676,
+  "results": [
+    {
+      "seed": 19,
+      "arm": "uncompressed",
+      "peak_cuda_bytes": 2534505472,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 10.471681993000004,
+          "with_skip": 4.169354153913097,
+          "no_skip": 4.166556976518151,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        },
+        {
+          "update": 100,
+          "train_seconds": 21.439763357000004,
+          "with_skip": 4.16742707028489,
+          "no_skip": 4.16568277709246,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        },
+        {
+          "update": 150,
+          "train_seconds": 32.30881372099999,
+          "with_skip": 4.1672554150762045,
+          "no_skip": 4.1662350590813135,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "fixed",
+      "peak_cuda_bytes": 768904704,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 4.070522808000028,
+          "with_skip": 4.1686123876395635,
+          "no_skip": 4.166300423458597,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        },
+        {
+          "update": 100,
+          "train_seconds": 8.296262360000057,
+          "with_skip": 4.166354871431836,
+          "no_skip": 4.164994145101658,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        },
+        {
+          "update": 150,
+          "train_seconds": 12.478994261000075,
+          "with_skip": 4.166557839774694,
+          "no_skip": 4.1659631179247505,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "adaptive",
+      "peak_cuda_bytes": 866460160,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 6.787188922000006,
+          "with_skip": 4.168424288582249,
+          "no_skip": 4.165906258535077,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 8.860548973083496,
+              "p90": 14.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 10.106368064880371,
+              "p90": 13.0
+            }
+          }
+        },
+        {
+          "update": 100,
+          "train_seconds": 13.688777484000035,
+          "with_skip": 4.1664103348372885,
+          "no_skip": 4.165113824383094,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 7.906331539154053,
+              "p90": 13.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 8.94469165802002,
+              "p90": 13.0
+            }
+          }
+        },
+        {
+          "update": 150,
+          "train_seconds": 20.49853776200002,
+          "with_skip": 4.166626532684461,
+          "no_skip": 4.165883356961829,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 7.8891167640686035,
+              "p90": 13.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 9.011225700378418,
+              "p90": 13.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "bpe",
+      "peak_cuda_bytes": 1146184704,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 4.276432843999942,
+          "with_skip": 4.168423267132214,
+          "no_skip": 4.166476575860768,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        },
+        {
+          "update": 100,
+          "train_seconds": 8.962135333000006,
+          "with_skip": 4.16647013498605,
+          "no_skip": 4.166996321517937,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        },
+        {
+          "update": 150,
+          "train_seconds": 13.477403576999933,
+          "with_skip": 4.166186438691524,
+          "no_skip": 4.166172416113513,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "arm": "fixed",
+      "peak_cuda_bytes": 769789440,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 3.883026505999979,
+          "with_skip": 4.171971956738389,
+          "no_skip": 4.166904480229005,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        },
+        {
+          "update": 100,
+          "train_seconds": 7.995719147000017,
+          "with_skip": 4.1672584525717795,
+          "no_skip": 4.163999106384147,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        },
+        {
+          "update": 150,
+          "train_seconds": 12.23049547800008,
+          "with_skip": 4.167517999046363,
+          "no_skip": 4.164247197859632,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "arm": "adaptive",
+      "peak_cuda_bytes": 859696640,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 6.827067405000022,
+          "with_skip": 4.171815306141016,
+          "no_skip": 4.166959623561557,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 6.8882269859313965,
+              "p90": 13.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 7.158078670501709,
+              "p90": 13.0
+            }
+          }
+        },
+        {
+          "update": 100,
+          "train_seconds": 14.316983651000072,
+          "with_skip": 4.167071125901898,
+          "no_skip": 4.164005338290002,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 5.559723377227783,
+              "p90": 11.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 6.168129920959473,
+              "p90": 12.0
+            }
+          }
+        },
+        {
+          "update": 150,
+          "train_seconds": 21.603858831000053,
+          "with_skip": 4.167309706736521,
+          "no_skip": 4.164119588292572,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 5.49466609954834,
+              "p90": 11.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 6.174198627471924,
+              "p90": 12.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "arm": "bpe",
+      "peak_cuda_bytes": 1149389312,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 4.217662251000007,
+          "with_skip": 4.171131099882064,
+          "no_skip": 4.165108187188483,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        },
+        {
+          "update": 100,
+          "train_seconds": 8.74087449999999,
+          "with_skip": 4.16771453862537,
+          "no_skip": 4.163482490220004,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        },
+        {
+          "update": 150,
+          "train_seconds": 13.20214303399996,
+          "with_skip": 4.167585247077105,
+          "no_skip": 4.163534927939857,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "arm": "uncompressed",
+      "peak_cuda_bytes": 2532531712,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 10.580900534999955,
+          "with_skip": 4.172173041051674,
+          "no_skip": 4.166891742681626,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        },
+        {
+          "update": 100,
+          "train_seconds": 21.641364161000013,
+          "with_skip": 4.167417737019327,
+          "no_skip": 4.164104469342645,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        },
+        {
+          "update": 150,
+          "train_seconds": 32.54627156300003,
+          "with_skip": 4.167970172989198,
+          "no_skip": 4.1646728928598025,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "arm": "adaptive",
+      "peak_cuda_bytes": 864637440,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 6.778709198999991,
+          "with_skip": 4.170644406058243,
+          "no_skip": 4.168508673112914,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 9.899703979492188,
+              "p90": 15.89990234375
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 9.935080528259277,
+              "p90": 15.0
+            }
+          }
+        },
+        {
+          "update": 100,
+          "train_seconds": 13.841268347999915,
+          "with_skip": 4.168635968474451,
+          "no_skip": 4.167410092053682,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 7.539030075073242,
+              "p90": 13.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 7.766433238983154,
+              "p90": 14.0
+            }
+          }
+        },
+        {
+          "update": 150,
+          "train_seconds": 20.874329531,
+          "with_skip": 4.165850014392463,
+          "no_skip": 4.16425688933604,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742,
+          "span_stats": {
+            "256\u2013511": {
+              "count": 2692,
+              "std": 7.292068958282471,
+              "p90": 13.0
+            },
+            "512\u20131024": {
+              "count": 5794,
+              "std": 7.585793972015381,
+              "p90": 13.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "arm": "bpe",
+      "peak_cuda_bytes": 1148920832,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 4.271731138000092,
+          "with_skip": 4.169873832772444,
+          "no_skip": 4.1663199728794105,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        },
+        {
+          "update": 100,
+          "train_seconds": 8.58420318200021,
+          "with_skip": 4.169077581741735,
+          "no_skip": 4.167158421629102,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        },
+        {
+          "update": 150,
+          "train_seconds": 13.00482211700023,
+          "with_skip": 4.166249616869354,
+          "no_skip": 4.1638620365002605,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 17999,
+          "compression": 2.348241568976054
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "arm": "uncompressed",
+      "peak_cuda_bytes": 2533405696,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 10.871057436000001,
+          "with_skip": 4.170354748208509,
+          "no_skip": 4.168977119622123,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        },
+        {
+          "update": 100,
+          "train_seconds": 22.027877375000003,
+          "with_skip": 4.167886917251464,
+          "no_skip": 4.166825607647033,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        },
+        {
+          "update": 150,
+          "train_seconds": 33.13255535599984,
+          "with_skip": 4.16557049649731,
+          "no_skip": 4.164306513573736,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 42266,
+          "compression": 1.0
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "arm": "fixed",
+      "peak_cuda_bytes": 768198656,
+      "readings": [
+        {
+          "update": 50,
+          "train_seconds": 4.028431220000101,
+          "with_skip": 4.170706693372773,
+          "no_skip": 4.168717041548202,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        },
+        {
+          "update": 100,
+          "train_seconds": 8.235394135000035,
+          "with_skip": 4.16866413564181,
+          "no_skip": 4.16761740579047,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        },
+        {
+          "update": 150,
+          "train_seconds": 12.483985617999963,
+          "with_skip": 4.166158701121422,
+          "no_skip": 4.164471032097055,
+          "scored": 6339,
+          "residues": 42266,
+          "chunks": 8486,
+          "compression": 4.980674051378742
+        }
+      ]
+    }
+  ]
+}

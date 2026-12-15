@@ -10,6 +10,7 @@ import json
 import math
 import random
 import re
+from time import perf_counter
 
 import torch
 from tokenizers import Tokenizer, models, trainers
@@ -205,6 +206,96 @@ class ProteinEncoder(nn.Module):
 
 def masked_bits(logits, targets):
     return F.cross_entropy(logits.transpose(1, 2), targets) / math.log(2)
+
+
+def model_batch(records, seed, tokenizer, device):
+    inputs, labels = span_mask_batch(records, seed)
+    rows = [torch.tensor([MASK if char == "?" else IDS[char] for char in text]) for text in inputs]
+    tokens = pad_sequence(rows, batch_first=True, padding_value=PAD).to(device)
+    pieces = piece_batch(tokenizer, inputs) if tokenizer is not None else None
+    return tokens, list(map(len, inputs)), labels.to(device), pieces
+
+
+@torch.inference_mode()
+def evaluate(model, records, arm, tokenizer, device, batch_size):
+    model.eval()
+    grouped = {"256–511": [], "512–1024": []}
+    with_bits = without_bits = residues = scored = 0
+    for offset in range(0, len(records), batch_size):
+        tokens, lengths, targets, pieces = model_batch(records[offset:offset + batch_size], 173, tokenizer, device)
+        with torch.autocast(device, dtype=torch.bfloat16, enabled=device == "cuda"):
+            with_skip, no_skip, spans = model(tokens, lengths, arm, pieces)
+            count = targets.ne(-100).sum().item()
+            with_bits += count * masked_bits(with_skip.float(), targets).item()
+            without_bits += count * masked_bits(no_skip.float(), targets).item()
+        scored += count
+        residues += sum(lengths)
+        for length, sizes in zip(lengths, spans):
+            grouped["256–511" if length < 512 else "512–1024"].extend(sizes.tolist())
+    all_spans = [size for sizes in grouped.values() for size in sizes]
+    summary = dict(with_skip=with_bits / scored, no_skip=without_bits / scored, scored=scored,
+                   residues=residues, chunks=len(all_spans), compression=residues / len(all_spans))
+    if arm == "adaptive":
+        summary["span_stats"] = {}
+        for band, sizes in grouped.items():
+            sizes = torch.tensor(sizes, dtype=torch.float32)
+            summary["span_stats"][band] = dict(count=len(sizes), std=sizes.std(unbiased=False).item(),
+                                                  p90=sizes.quantile(0.90).item())
+    if not all(math.isfinite(summary[key]) for key in ("with_skip", "no_skip")):
+        raise RuntimeError(f"Nonfinite validation loss in {arm}")
+    return summary
+
+
+def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size=32):
+    groups = load_audited_yeast(manifest)
+    train, validation = groups["train"], groups["validation"]
+    tokenizer, train_compression = fit_bpe(train, span_mask_batch(train, 107)[0])
+    frequencies = Counter(char for _, sequence in train for char in sequence)
+    probabilities = torch.tensor([frequencies[char] + 1 for char in ALPHABET], dtype=torch.float64)
+    val_targets = span_mask_batch(validation, 173)[1]
+    unigram = (-(probabilities / probabilities.sum()).log2())[val_targets[val_targets.ne(-100)]].mean().item()
+    print(f"Arm 0 empirical unigram: {unigram:.5f}", flush=True)
+    results = []
+    for index, seed in enumerate(seeds):
+        rng = random.Random(seed)
+        schedule = [rng.sample(train, batch_size) for _ in range(updates)]
+        for arm in ARMS[index:] + ARMS[:index]:
+            torch.manual_seed(seed)
+            model = ProteinEncoder(tokenizer.get_vocab_size()).to(device)
+            parameters = sum(param.numel() for param in model.parameters())
+            optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=updates)
+            times, readings = [], []
+            if device == "cuda":
+                torch.cuda.reset_peak_memory_stats()
+            for update, batch in enumerate(schedule, 1):
+                model.train()
+                start = perf_counter()
+                tokens, lengths, targets, pieces = model_batch(
+                    batch, seed * 1000 + update, tokenizer if arm == "bpe" else None, device
+                )
+                optimizer.zero_grad(set_to_none=True)
+                with torch.autocast(device, dtype=torch.bfloat16, enabled=device == "cuda"):
+                    logits, _, _ = model(tokens, lengths, arm, pieces)
+                    loss = masked_bits(logits, targets)
+                loss.backward()
+                optimizer.step()
+                scheduler.step()
+                if device == "cuda":
+                    torch.cuda.synchronize()
+                times.append(perf_counter() - start)
+                if update % 50 == 0 or update == updates:
+                    metrics = evaluate(model, validation, arm, tokenizer if arm == "bpe" else None,
+                                       device, min(batch_size, 12))
+                    readings.append(dict(update=update, train_seconds=sum(times[2:]), **metrics))
+            peak = torch.cuda.max_memory_allocated() if device == "cuda" else None
+            results.append(dict(seed=seed, arm=arm, peak_cuda_bytes=peak, readings=readings))
+            print(f"seed={seed} arm={arm} updates={updates} validation={readings[-1]['with_skip']:.5f}",
+                  flush=True)
+    return dict(manifest_sha256=YEAST_MANIFEST_SHA256, device=torch.cuda.get_device_name() if device == "cuda" else device,
+                train_records=len(train), validation_records=len(validation), updates=updates, batch_size=batch_size,
+                warmup_updates_excluded=2, parameters=parameters, bpe_vocab=tokenizer.get_vocab_size(),
+                bpe_train_compression=train_compression, arm0=unigram, results=results)
 
 
 def preflight():
