@@ -1,5 +1,41 @@
 # Reconstruction handoff
 
+## Latest handoff: protein benchmark and browser-only compute (2026-12-16 IST)
+
+**Read this before launching any new protein experiment.** The web-based ChatGPT/GitHub/Modal workflow is now operational; local Codex is optional. Unpushed local Codex commits may still exist; inspect and reconcile them before overwriting or rebasing any local work. Remote changes were merged in [PR #1](https://github.com/dineshdivi2/hnet-esol-pilot/pull/1); previous molecular and protein results were preserved.
+
+### Scientific state
+
+The earlier [three-organism comparison](protein_benchmark/README.md#expanded-model-organism-comparison) used 1,097 proteins, three seeds, and 150 updates per arm. All arms remained near or above unigram loss (train unigram 4.15475, validation unigram 4.16551); adaptive and fixed were nearly tied at 4.98x compression. BPE realized 2.52x, not a matched compute budget. These results do not establish that adaptive routing fails in a learnable regime.
+
+The new [scale implementation](protein_benchmark/scale_run.py) uses Pre-LN Transformer layers, a final LayerNorm, a shared two-layer residual convolutional decoder with residue positions restored after expansion, AdamW (LR 1e-3, weight decay 0.01), gradient clipping at 1.0 and 100-update warmup followed by cosine decay. The [Modal runner](protein_benchmark/modal_scale_run.py) specifies one L40S, seed 19, batch 32, 2,000 updates per arm, validation every 500, 2,400-second worker timeout, no retries and one container. Uncompressed runs first. The synthetic CPU preflight passed on GitHub Actions, including all four arms, finite nonzero adaptive gradients, exact fixed/adaptive chunk counts and target isolation. A sandbox-local preflight was not verified; the GitHub CPU run is the actual verification.
+
+### Observed 25K run: stopped at the scientific gate, not an infrastructure error
+
+[GitHub run 49657587904](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49657587904) · [Modal app](https://modal.com/apps/dineshdivi377/main/ap-L9smxzLpBba8SmTsss1xb0) · code at merge commit `1ec60fd`.
+
+- UniProt release 2026_04; 25,000 valid unique reviewed proteins of length 256–1024. Actual split: 21,253 train / 2,498 validation / 1,249 reserved test. Grouped by primary Pfam, falling back to family/accession. Exact-sequence and primary-group disjointness assertions passed; no complete homology audit.
+- Cache committed to Modal Volume `hnet-protein-data`, mounted at `/data`, path `/data/swissprot-25k.tsv`. Reuse this cache.
+- Validation empirical unigram: 4.18071 BPR. Uncompressed online training BPR over trailing 100 updates: 4.38883 at update 100, 4.14079 at update 500.
+- Gate required train BPR strictly below 4.08071 (validation unigram minus 0.10). Observed gap to threshold: 0.06008 BPR. Gate failed intentionally, aborting before validation at update 500 and before fixed/adaptive/BPE training.
+- The numerical improvement of 0.03992 against validation unigram is not a matched train comparison. No full `results/protein-scale-25k-v1.json` was produced; the logs are the primary evidence. No claim of successful contextual learning or routing superiority is justified.
+
+**Next research decision:** first compute the empirical training unigram on the exact same sampled residues and mask schedule (especially updates 401–500). Investigate optimization/decoder behavior and whether a small controlled learnability test can separate genuine context learning from marginal amino-acid frequencies. Preserve the original gate outcome; do not silently relax the gate or rerun the identical experiment. Consider random matched-budget routing, matched compression comparisons, and structural boundary supervision only after establishing learnability. A new experiment must be explicitly requested.
+
+### Browser-only execution contract
+
+- Default branch: `codex/esol-pilot`. GitHub connector can read/write code and inspect Actions jobs/logs. Modal credentials are already securely configured as repository Actions secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`; never print or request their values. [Read-only auth check](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49653317981) passed, and the actual L40S run authenticated and executed.
+- [Workflow](.github/workflows/protein-scale-25k.yml) supports manual dispatch and explicit commit-triggered requests (commit `7aa2fac`). Ordinary relevant code/workflow pushes run CPU preflight only; documentation-only pushes do not match the workflow paths.
+- To launch an **authorized** GPU run without manual browser clicks, create or update `.github/experiment-requests/protein-scale-25k.json` on `codex/esol-pilot` with the following schema, using a new request ID each time. This is a launch operation, not documentation:
+
+```json
+{"experiment":"protein-scale-25k","request_id":"unique-id-for-approved-run"}
+```
+
+- The workflow checks that the request file changed in the push, validates its schema, requires a successful CPU preflight, then runs the Modal command. Only one workflow in the concurrency group runs at a time. On successful training it uploads JSON and attempts a non-force commit/push to the selected branch. Result-only commits do not trigger the workflow. A scientific gate or infrastructure failure prevents the result commit; inspect the logs instead. The request file is not created by this handoff.
+- [Automation CPU-only verification](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49658827411): preflight and request-detection steps passed; Modal job correctly skipped. The automatic paid-request path and successful JSON writeback are implemented but not yet observed end to end. Manual dispatch already reached GPU training. Do not submit another GPU job merely to test this plumbing.
+- Run the synthetic check with `python -m protein_benchmark.scale_run --preflight`. Do not fetch UniProt or execute Modal from an unauthenticated local sandbox. Prefer GitHub Actions for execution; use Modal for GPU work. Inspect run status and logs through GitHub, and record actual measured outcomes with their commit/run IDs.
+
 The [1M ChEMBL runs and frozen probes](hnet_smiles/MILLION_EXPERIMENTS.md) are complete. All 21 archived checkpoints and the three 9,770-update optimizer states were verified. [Phase 6B](hnet_smiles/MOLECULAR_CONSISTENCY.md) passed its GPU preflight and completed all four independent 100K paired-view continuations. Co-membership reduced cross-view router disagreement at both stages. Its representation advantage over ordinary contrastive learning remains inconclusive. Modal stores the final and resumable checkpoints. No pretraining extension or byte-model contrastive run was launched.
 
 The [controlled deep comparison](hnet_smiles/DEEP_COMPARISON.md) finished all three 20-pass arms. Deep learned H-Net reached 0.8972 validation BPB at pass seven, versus the byte Transformer's 0.8990 at pass ten. The byte Transformer led at equal cumulative training time. Keep the pass-seven learned weights for the next fresh-data experiment. The nested manifests were reverified and provide 900,000 fresh training molecules with the same validation and test splits.
