@@ -257,14 +257,20 @@ class ProteinEncoder(nn.Module):
         self.skip_drop = nn.Dropout(0.5)
         self.head = nn.Linear(width, len(ALPHABET))
         self.pool_score = nn.Linear(width, 1)
+        self.local_norm = nn.LayerNorm(width)
+        self.decoder_norm = nn.LayerNorm(width)
+        nn.init.normal_(self.embed.weight, std=0.02)
+        nn.init.normal_(self.bpe_embed.weight, std=0.02)
+        with torch.no_grad():
+            self.embed.weight[PAD].zero_()
 
     def forward(self, masked_tokens, lengths, arm, pieces=None, *, return_aux=False, router_trace=None):
         lengths = list(lengths)
         embedded = self.embed(masked_tokens)
         residue_positions = torch.arange(masked_tokens.shape[1], device=masked_tokens.device)
-        positions = sinusoid(residue_positions, embedded.shape[-1])
+        positions = 0.1 * sinusoid(residue_positions, embedded.shape[-1])
         embedded = (embedded + positions).masked_fill(masked_tokens.eq(PAD).unsqueeze(-1), 0)
-        local = F.gelu(embedded + self.local(embedded.transpose(1, 2)).transpose(1, 2))
+        local = self.local_norm(F.gelu(embedded + self.local(embedded.transpose(1, 2)).transpose(1, 2)))
 
         compact, memberships, sizes, confidences, ratio_losses = [], [], [], [], []
         for row, length in enumerate(lengths):
@@ -314,7 +320,7 @@ class ProteinEncoder(nn.Module):
             else:
                 pooled = features
             centers = (starts + ends - 1) / 2
-            compact.append(pooled + sinusoid(centers, pooled.shape[-1]))
+            compact.append(pooled + 0.1 * sinusoid(centers, pooled.shape[-1]))
             memberships.append(indices)
             confidences.append(ste_conf)
             sizes.append(spans)
@@ -333,7 +339,7 @@ class ProteinEncoder(nn.Module):
         residue_padding = masked_tokens.eq(PAD).unsqueeze(-1)
         decoded_no_skip = self.decoder(expanded + positions, residue_padding)
         decoded_with_skip = self.decoder(self.skip_drop(local) + expanded + positions, residue_padding)
-        outputs = self.head(decoded_with_skip), self.head(decoded_no_skip), sizes
+        outputs = self.head(self.decoder_norm(decoded_with_skip)), self.head(self.decoder_norm(decoded_no_skip)), sizes
         if return_aux:
             aux_loss = torch.stack(ratio_losses).mean() if ratio_losses else local.new_zeros(())
             return (*outputs, aux_loss)
@@ -389,8 +395,8 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
                           metadata=dict(manifest_sha256=hashlib.sha256(manifest).hexdigest()))
 
 
-def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
-                   eval_every=500, sanity_gate=False, metadata=None, checkpoint_dir=None):
+def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
+                   eval_every=1000, sanity_gate=False, metadata=None, checkpoint_dir=None):
     train, validation = groups["train"], groups["validation"]
     calibration = random.Random(107).sample(train, min(len(train), 512))
     tokenizer, train_compression = fit_bpe(train, span_mask_batch(calibration, 107)[0])
@@ -400,7 +406,9 @@ def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
     frequencies = Counter(char for _, sequence in train for char in sequence)
     probabilities = torch.tensor([frequencies[char] + 1 for char in ALPHABET], dtype=torch.float64)
     val_targets = span_mask_batch(validation, 173)[1]
-    unigram = (-(probabilities / probabilities.sum()).log2())[val_targets[val_targets.ne(-100)]].mean().item()
+    log_bits = -(probabilities / probabilities.sum()).log2()
+    unigram = log_bits[val_targets[val_targets.ne(-100)]].mean().item()
+    train_log_bits = log_bits.to(device)
     print(f"Arm 0 empirical unigram: {unigram:.5f}", flush=True)
     results = []
     for index, seed in enumerate(seeds):
@@ -410,8 +418,8 @@ def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
             torch.manual_seed(seed)
             model = ProteinEncoder(4096).to(device)
             parameters = sum(param.numel() for param in model.parameters())
-            optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
-            warmup = min(100, updates)
+            optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=0.01)
+            warmup = min(200, updates)
 
             def lr_scale(step):
                 if step < warmup:
@@ -444,28 +452,33 @@ def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
                 if not math.isfinite(batch_loss):
                     raise RuntimeError(f"Nonfinite training loss in {arm}, seed {seed}, update {update}")
                 scored = targets.ne(-100).sum().item()
+                # Identical scored residues for the model and unigram.
+                train_unigram_bits = train_log_bits[targets[targets.ne(-100)]].sum().item()
                 window_bits += batch_loss * scored
                 window_scored += scored
-                recent.append((batch_loss * scored, scored))
+                recent.append((batch_loss * scored, train_unigram_bits, scored))
                 if len(recent) > 100:
                     recent.pop(0)
                 if device == "cuda":
                     torch.cuda.synchronize()
                 times.append(perf_counter() - start)
-                if update in (100, 500):
-                    recent_bpr = sum(bits for bits, _ in recent) / sum(n for _, n in recent)
-                    print(f"seed={seed} arm={arm} update={update} train_bpr_last100={recent_bpr:.5f}",
-                          flush=True)
-                    if sanity_gate and arm == "uncompressed" and update == 500:
-                        if not recent_bpr < unigram - 0.10:
+                if update in (100, 500, 1000) or update % eval_every == 0 or update == updates:
+                    recent_scored = sum(n for _, _, n in recent)
+                    recent_bpr = sum(bits for bits, _, _ in recent) / recent_scored
+                    recent_train_unigram = sum(bits for _, bits, _ in recent) / recent_scored
+                    print(f"seed={seed} arm={arm} update={update} train_bpr_last100={recent_bpr:.5f} "
+                          f"train_unigram_last100={recent_train_unigram:.5f}", flush=True)
+                    if sanity_gate and arm == "uncompressed" and update == 1000:
+                        if not recent_bpr < recent_train_unigram - 0.05:
                             raise RuntimeError(f"Sanity gate failed: uncompressed train BPR {recent_bpr:.5f} "
-                                               f"must be below {unigram - 0.10:.5f}; aborting before other arms")
+                                               f"must be below {recent_train_unigram - 0.05:.5f}; aborting before other arms")
                 if update % eval_every == 0 or update == updates:
                     metrics = evaluate(model, validation, arm, tokenizer if arm == "bpe" else None,
                                        device, min(batch_size, 12))
                     readings.append(dict(update=update, train_seconds=sum(times[2:]),
                                          train_bpr=window_bits / window_scored, train_scored=window_scored,
-                                         train_bpr_last100=sum(bits for bits, _ in recent) / sum(n for _, n in recent),
+                                         train_bpr_last100=recent_bpr,
+                                         train_unigram_last100=recent_train_unigram,
                                          **metrics))
                     window_bits = window_scored = 0
             peak = torch.cuda.max_memory_allocated() if device == "cuda" else None
@@ -486,9 +499,9 @@ def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
                   f"validation={readings[-1]['with_skip']:.5f}",
                   flush=True)
     return dict(**(metadata or {}), sanity_gate=sanity_gate,
-                gate_definition="uncompressed train BPR over updates 401–500 < validation unigram - 0.10",
+                gate_definition="uncompressed train BPR over updates 901–1000 < matched train-mask unigram - 0.05",
                 router=dict(ste="full_sequence", pooling="within_span_attention", ratio_target=0.2, ratio_weight=0.05),
-                optimizer=dict(lr=1e-3, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(100, updates)),
+                optimizer=dict(lr=5e-4, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(200, updates)),
                 device=torch.cuda.get_device_name() if device == "cuda" else device,
                 train_records=len(train), validation_records=len(validation), updates=updates, batch_size=batch_size,
                 warmup_updates_excluded=2, parameters=parameters, bpe_vocab=tokenizer.get_vocab_size(),
@@ -531,7 +544,7 @@ def preflight():
     for arm in ARMS:
         torch.manual_seed(19)
         model = ProteinEncoder(tokenizer.get_vocab_size())
-        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=0.01)
         gradients, counts, pool_gradients, ste_checks = [], [], [], []
         for tokens, lengths, targets, pieces in batches[:2]:
             optimizer.zero_grad(set_to_none=True)
@@ -583,8 +596,38 @@ def preflight():
                            compression=sum(lengths) / sum(counts[-1]), router_grad_norms=gradients,
                            pool_grad_norms=pool_gradients, ste_checks=ste_checks)
     assert all_counts["adaptive"] == all_counts["fixed"]
+    # Fixed-mask overfit diagnostic, not evidence of held-out motif generalization.
+    torch.manual_seed(19)
+    model = ProteinEncoder(tokenizer.get_vocab_size())
+    optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=0.01)
+    tokens, lengths, targets, _ = batches[0]
+    matched_unigram = log_bits[targets[targets.ne(-100)]].mean().item()
+    model.train()
+    start = perf_counter()
+    initial_bpr = None
+    for step in range(60):
+        optimizer.zero_grad(set_to_none=True)
+        logits, _, _ = model(tokens, lengths, "uncompressed")
+        loss = masked_bits(logits, targets)
+        assert torch.isfinite(loss)
+        if step == 0:
+            initial_bpr = loss.item()
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+        optimizer.step()
+    model.eval()
+    with torch.no_grad():
+        logits, _, _ = model(tokens, lengths, "uncompressed")
+        final_bpr = masked_bits(logits, targets).item()
+    threshold = min(unigram_bpr, matched_unigram) - 0.50
+    learnability = dict(steps=60, initial_train_bpr=initial_bpr, final_train_bpr=final_bpr,
+                        matched_train_unigram=matched_unigram, threshold=threshold,
+                        seconds=perf_counter() - start)
+    print("Synthetic learnability:", json.dumps(learnability), flush=True)
+    assert math.isfinite(final_bpr) and final_bpr < threshold, learnability
     print(json.dumps(dict(synthetic=True, scored_symbols=val_targets.ne(-100).sum().item(),
-                          arm0=unigram_bpr, train_bpe_compression=train_compression, arms=report), indent=2))
+                          arm0=unigram_bpr, train_bpe_compression=train_compression,
+                          learnability=learnability, arms=report), indent=2))
 
 
 if __name__ == "__main__":

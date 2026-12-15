@@ -15,7 +15,7 @@ image = (modal.Image.debian_slim(python_version="3.11")
 
 
 @app.function(image=image, gpu="L40S", cpu=4, memory=16384,
-              volumes={"/data": volume}, timeout=2400, retries=0, max_containers=1)
+              volumes={"/data": volume}, timeout=3600, retries=0, max_containers=1)
 def run_gpu():
     import torch
 
@@ -25,8 +25,8 @@ def run_gpu():
     groups, metadata = load_swissprot("/data/swissprot-25k.tsv")
     volume.commit()
     try:
-        return run_comparison(groups, "cuda", seeds=(19,), updates=2000,
-                              batch_size=32, eval_every=500, sanity_gate=True,
+        return run_comparison(groups, "cuda", seeds=(19,), updates=4000,
+                              batch_size=32, eval_every=1000, sanity_gate=True,
                               metadata=metadata, checkpoint_dir="/data/checkpoints")
     finally:
         # Preserve completed arms even if a later arm raises an exception.
