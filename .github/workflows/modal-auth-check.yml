@@ -1,0 +1,28 @@
+name: Modal authentication check
+on:
+  push:
+    branches:
+      - infra/modal-auth-check
+    paths:
+      - .github/workflows/modal-auth-check.yml
+permissions: {}
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install Modal CLI
+        run: python3 -m pip install --disable-pip-version-check modal
+      - name: Verify credentials with read-only API call
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$MODAL_TOKEN_ID" || -z "$MODAL_TOKEN_SECRET" ]]; then
+            echo "::error::Required Modal repository secrets are missing or inaccessible."
+            exit 1
+          fi
+          modal app list >/dev/null
+          echo "Modal authentication verified. No apps or GPU jobs launched."
