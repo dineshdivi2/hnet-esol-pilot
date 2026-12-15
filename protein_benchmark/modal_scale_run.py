@@ -24,9 +24,13 @@ def run_gpu():
     torch.set_num_threads(4)
     groups, metadata = load_swissprot("/data/swissprot-25k.tsv")
     volume.commit()
-    return run_comparison(groups, "cuda", seeds=(19,), updates=2000,
-                          batch_size=32, eval_every=500, sanity_gate=True,
-                          metadata=metadata)
+    try:
+        return run_comparison(groups, "cuda", seeds=(19,), updates=2000,
+                              batch_size=32, eval_every=500, sanity_gate=True,
+                              metadata=metadata, checkpoint_dir="/data/checkpoints")
+    finally:
+        # Preserve completed arms even if a later arm raises an exception.
+        volume.commit()
 
 
 @app.local_entrypoint()
