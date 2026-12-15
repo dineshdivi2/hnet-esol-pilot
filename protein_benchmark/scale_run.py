@@ -1,0 +1,237 @@
+"""Synthetic preflight for a matched hierarchical masked-symbol comparison."""
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+import math
+import random
+
+import torch
+from tokenizers import Tokenizer, models, trainers
+from torch import nn
+from torch.nn import functional as F
+from torch.nn.utils.rnn import pad_sequence
+
+
+ALPHABET = "0123456789abcdefghij"
+IDS = {char: i for i, char in enumerate(ALPHABET)}
+MASK, PAD = len(IDS), len(IDS) + 1
+ARMS = ("uncompressed", "fixed", "adaptive", "bpe")
+
+
+def span_mask_batch(records, seed):
+    """Mask separated, uniformly placed 5–10 symbol spans at ~15% coverage."""
+    inputs, targets = [], []
+    for accession, sequence in records:
+        key = hashlib.sha256(f"{seed}:{accession}".encode()).digest()
+        rng = random.Random(int.from_bytes(key, "big"))
+        length = len(sequence)
+        remaining = round(length * 0.15)
+        sizes = []
+        while remaining > 10:
+            span = rng.randint(5, min(10, remaining - 5))
+            sizes.append(span)
+            remaining -= span
+        sizes.append(remaining)
+
+        free = length - sum(sizes) - len(sizes) + 1
+        cuts = sorted(rng.sample(range(free + len(sizes)), len(sizes)))
+        start = 0
+        masked = list(sequence)
+        labels = torch.full((length,), -100, dtype=torch.long)
+        for index, size in enumerate(sizes):
+            gap = cuts[index] if index == 0 else cuts[index] - cuts[index - 1]
+            start += gap
+            end = start + size
+            labels[start:end] = torch.tensor([IDS[char] for char in sequence[start:end]])
+            masked[start:end] = "?" * size
+            start = end
+        inputs.append("".join(masked))
+        targets.append(labels)
+    return inputs, pad_sequence(targets, batch_first=True, padding_value=-100)
+
+
+def piece_batch(tokenizer, inputs):
+    pieces = []
+    for sequence in inputs:
+        encoding = tokenizer.encode(sequence, add_special_tokens=False)
+        position = 0
+        for start, end in encoding.offsets:
+            if start != position or end <= start:
+                raise ValueError("BPE offsets must cover the input once, in order")
+            if "?" in sequence[start:end] and sequence[start:end] != "?":
+                raise ValueError("BPE must keep mask positions separate")
+            position = end
+        if position != len(sequence):
+            raise ValueError("BPE offsets did not cover the input")
+        pieces.append(encoding)
+    return pieces
+
+
+def fit_bpe(train, calibration_inputs):
+    best = None
+    for vocab_size in (128, 512, 2048, 4096):
+        tokenizer = Tokenizer(models.BPE(unk_token="[UNK]"))
+        tokenizer.train_from_iterator(
+            (sequence for _, sequence in train),
+            trainers.BpeTrainer(vocab_size=vocab_size, initial_alphabet=list(ALPHABET),
+                                special_tokens=["[UNK]", "?"], show_progress=False),
+        )
+        pieces = piece_batch(tokenizer, calibration_inputs)
+        ratio = sum(map(len, calibration_inputs)) / sum(len(item.ids) for item in pieces)
+        if best is None or abs(ratio - 5) < best[0]:
+            best = abs(ratio - 5), tokenizer, ratio
+    return best[1:]
+
+
+def sinusoid(positions, width):
+    scale = torch.exp(-math.log(10_000) * torch.arange(0, width, 2, device=positions.device) / width)
+    phase = positions.unsqueeze(-1) * scale
+    return torch.stack((phase.sin(), phase.cos()), dim=-1).flatten(-2)
+
+
+class ProteinEncoder(nn.Module):
+    """Shared masked-symbol head over raw, pooled, or BPE representations."""
+
+    def __init__(self, bpe_vocab, width=256):
+        super().__init__()
+        self.embed = nn.Embedding(PAD + 1, width, padding_idx=PAD)
+        self.bpe_embed = nn.Embedding(bpe_vocab, width)
+        self.local = nn.Conv1d(width, width, kernel_size=3, padding=1)
+        self.q_proj = nn.Linear(width, width)
+        self.k_proj = nn.Linear(width, width)
+        layer = nn.TransformerEncoderLayer(width, 8, dim_feedforward=1024, batch_first=True)
+        self.deep = nn.TransformerEncoder(layer, 6, enable_nested_tensor=False)
+        self.skip_drop = nn.Dropout(0.5)
+        self.head = nn.Linear(width, len(ALPHABET))
+
+    def forward(self, masked_tokens, lengths, arm, pieces=None):
+        lengths = list(lengths)
+        embedded = self.embed(masked_tokens)
+        residue_positions = torch.arange(masked_tokens.shape[1], device=masked_tokens.device)
+        positions = sinusoid(residue_positions, embedded.shape[-1])
+        embedded = (embedded + positions).masked_fill(masked_tokens.eq(PAD).unsqueeze(-1), 0)
+        local = F.gelu(embedded + self.local(embedded.transpose(1, 2)).transpose(1, 2))
+
+        compact, memberships, sizes = [], [], []
+        for row, length in enumerate(lengths):
+            features = local[row, :length]
+            residue_pos = residue_positions[:length]
+            weights = None
+            if arm == "adaptive":
+                q, k = self.q_proj(features[1:]), self.k_proj(features[:-1])
+                probability = 0.5 * (1 - F.cosine_similarity(q, k, dim=-1))
+                count = math.ceil(length / 5)
+                chosen = probability.argsort(descending=True, stable=True)[:count - 1].sort().values
+                starts = F.pad(chosen + 1, (1, 0))
+                selected = F.pad(probability[chosen], (1, 0), value=1)
+                weights = 1 + (selected - selected.detach())
+            elif arm == "fixed":
+                count = math.ceil(length / 5)
+                starts = residue_pos[:count] * length // count
+            elif arm == "bpe":
+                starts = residue_pos.new_tensor([begin for begin, _ in pieces[row].offsets])
+            elif arm == "uncompressed":
+                starts = residue_pos
+            else:
+                raise ValueError(f"Unknown routing arm: {arm}")
+
+            ends = torch.cat((starts[1:], starts.new_tensor([length])))
+            spans = ends - starts
+            if arm == "bpe":
+                pooled = self.bpe_embed(starts.new_tensor(pieces[row].ids))
+            else:
+                prefix = F.pad(features.float().cumsum(0), (0, 0, 1, 0))
+                pooled = ((prefix[ends] - prefix[starts]) / spans.unsqueeze(-1)).to(features.dtype)
+                if weights is not None:
+                    pooled = pooled * weights.unsqueeze(-1)
+            centers = (starts + ends - 1) / 2
+            compact.append(pooled + sinusoid(centers, pooled.shape[-1]))
+            memberships.append(torch.searchsorted(starts, residue_pos, right=True) - 1)
+            sizes.append(spans)
+
+        compact = pad_sequence(compact, batch_first=True)
+        counts = masked_tokens.new_tensor([len(spans) for spans in sizes])
+        padding = torch.arange(compact.shape[1], device=compact.device) >= counts.unsqueeze(-1)
+        processed = self.deep(compact, src_key_padding_mask=padding)
+        expanded = pad_sequence([processed[row, indices] for row, indices in enumerate(memberships)],
+                                batch_first=True)
+        return self.head(self.skip_drop(local) + expanded), self.head(expanded), sizes
+
+
+def masked_bits(logits, targets):
+    return F.cross_entropy(logits.transpose(1, 2), targets) / math.log(2)
+
+
+def preflight():
+    torch.set_num_threads(4)
+    rng = random.Random(19)
+    motifs = ["".join(rng.choices(ALPHABET, k=8)) for _ in range(64)]
+    records = [(f"synthetic-{index}", "".join(rng.choices(motifs, k=50))[:rng.randint(256, 400)])
+               for index in range(40)]
+    train, validation = records[:32], records[32:]
+    calibration, _ = span_mask_batch(train, 107)
+    tokenizer, train_compression = fit_bpe(train, calibration)
+    batches = []
+    for step in range(3):
+        batch = validation if step == 2 else train[step * 8:(step + 1) * 8]
+        inputs, targets = span_mask_batch(batch, 173 + step)
+        for text, labels in zip(inputs, targets):
+            assert all(5 <= len(span) <= 10 for span in "".join("?" if c == "?" else " " for c in text).split())
+            assert labels.ne(-100).sum().item() == round(0.15 * len(text))
+        changed = [(accession, "".join(
+            ALPHABET[(IDS[char] + 1) % len(ALPHABET)] if masked == "?" else char
+            for char, masked in zip(sequence, text))) for (accession, sequence), text in zip(batch, inputs)]
+        altered_inputs, altered_targets = span_mask_batch(changed, 173 + step)
+        assert altered_inputs == inputs and not torch.equal(altered_targets, targets)
+        tokens = pad_sequence([torch.tensor([MASK if char == "?" else IDS[char] for char in text])
+                               for text in inputs], batch_first=True, padding_value=PAD)
+        batches.append((tokens, list(map(len, inputs)), targets, piece_batch(tokenizer, inputs)))
+
+    frequencies = Counter(char for _, sequence in train for char in sequence)
+    probabilities = torch.tensor([frequencies[char] + 1 for char in ALPHABET], dtype=torch.float64)
+    log_bits = -(probabilities / probabilities.sum()).log2()
+    val_targets = batches[-1][2]
+    unigram_bpr = log_bits[val_targets[val_targets.ne(-100)]].mean().item()
+    print(f"Synthetic Arm 0 unigram: {unigram_bpr:.5f} bits per masked symbol", flush=True)
+
+    report, all_counts = {}, {}
+    for arm in ARMS:
+        torch.manual_seed(19)
+        model = ProteinEncoder(tokenizer.get_vocab_size())
+        optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
+        gradients, counts = [], []
+        for tokens, lengths, targets, pieces in batches[:2]:
+            optimizer.zero_grad(set_to_none=True)
+            logits, _, spans = model(tokens, lengths, arm, pieces)
+            loss = masked_bits(logits, targets)
+            assert torch.isfinite(loss)
+            loss.backward()
+            if arm == "adaptive":
+                norms = [layer.weight.grad.norm() for layer in (model.q_proj, model.k_proj)]
+                assert all(torch.isfinite(norm) and norm > 0 for norm in norms)
+                gradients.append([norm.item() for norm in norms])
+            optimizer.step()
+            counts.append([len(size) for size in spans])
+        model.eval()
+        with torch.no_grad():
+            tokens, lengths, targets, pieces = batches[-1]
+            with_skip, no_skip, spans = model(tokens, lengths, arm, pieces)
+            counts.append([len(size) for size in spans])
+            assert all(size.sum().item() == length for size, length in zip(spans, lengths))
+            losses = [masked_bits(logits, targets).item() for logits in (with_skip, no_skip)]
+            assert all(math.isfinite(loss) for loss in losses)
+        all_counts[arm] = counts
+        report[arm] = dict(with_skip=losses[0], no_skip=losses[1],
+                           compression=sum(lengths) / sum(counts[-1]), router_grad_norms=gradients)
+    assert all_counts["adaptive"] == all_counts["fixed"]
+    print(json.dumps(dict(synthetic=True, scored_symbols=val_targets.ne(-100).sum().item(),
+                          arm0=unigram_bpr, train_bpe_compression=train_compression, arms=report), indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preflight", action="store_true", required=True)
+    parser.parse_args()
+    preflight()
