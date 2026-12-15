@@ -1,32 +1,46 @@
-"""Launch the bounded, audited housekeeping comparison on one Modal worker."""
+"""Run the bounded 25K Swiss-Prot comparison on one Modal L40S worker."""
 
 import json
-import os
 from pathlib import Path
 
 import modal
 
 
-app = modal.App("hnet-audited-span-comparison")
+app = modal.App("hnet-swissprot-25k")
+volume = modal.Volume.from_name("hnet-protein-data", create_if_missing=True)
 image = (modal.Image.debian_slim(python_version="3.11")
          .pip_install("torch==2.5.1", index_url="https://download.pytorch.org/whl/cu121")
          .pip_install("tokenizers==0.21.4")
          .add_local_python_source("protein_benchmark"))
 
 
-@app.function(image=image, gpu="L4", cpu=(1, 1), memory=(4096, 4096),
-              timeout=900, startup_timeout=90, retries=0, max_containers=1)
-def run_gpu(manifest):
+@app.function(image=image, gpu="L40S", cpu=4, memory=16384,
+              volumes={"/data": volume}, timeout=2400, retries=0, max_containers=1)
+def run_gpu():
     import torch
 
-    from protein_benchmark.scale_run import run_audited
+    from protein_benchmark.scale_run import load_swissprot, run_comparison
 
-    torch.set_num_threads(1)
-    return run_audited(manifest, "cuda")
+    torch.set_num_threads(4)
+    groups, metadata = load_swissprot("/data/swissprot-25k.tsv")
+    volume.commit()
+    return run_comparison(groups, "cuda", seeds=(19,), updates=2000,
+                          batch_size=32, eval_every=500, sanity_gate=True,
+                          metadata=metadata)
 
 
 @app.local_entrypoint()
-def main(output: str):
-    directory = Path(os.environ.get("HNET_AUDITED_CORPUS") or os.environ["HNET_AUDITED_YEAST"])
-    results = run_gpu.remote((directory / "manifest.tsv").read_bytes())
-    Path(output).write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+def main(output: str = "results/protein-scale-25k-v1.json"):
+    results = run_gpu.remote()
+    destination = Path(output)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print("| Arm | Train BPR | Val BPR | No-skip BPR | Compression | Train seconds | Peak MiB |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    print(f"| Unigram | — | {results['arm0']:.5f} | {results['arm0']:.5f} | — | — | — |")
+    for row in results["results"]:
+        final = row["readings"][-1]
+        peak = row["peak_cuda_bytes"] / 2**20
+        print(f"| {row['arm']} | {final['train_bpr']:.5f} | {final['with_skip']:.5f} | "
+              f"{final['no_skip']:.5f} | {final['compression']:.2f}x | "
+              f"{final['train_seconds']:.2f} | {peak:.2f} |")
