@@ -1,0 +1,86 @@
+{
+  "alignment": "Parasail 1.3.4 local BLOSUM62, gap open 11, extension 1",
+  "all_pairs_checked": 601156,
+  "audit": {
+    "alignment_rows_checked": 288040,
+    "counts_by_split_and_length": {
+      "test": {
+        "256\u2013511": 102,
+        "512\u20131023": 46
+      },
+      "train": {
+        "256\u2013511": 427,
+        "512\u20131023": 326
+      },
+      "validation": {
+        "256\u2013511": 92,
+        "512\u20131023": 104
+      }
+    },
+    "cross_split_alignment_hits": [],
+    "cross_split_exact_sequences": 0,
+    "cross_split_families": [],
+    "families_by_split": {
+      "test": 58,
+      "train": 272,
+      "validation": 58
+    },
+    "family_counts_by_split_and_length": {
+      "test": {
+        "256\u2013511": 41,
+        "512\u20131023": 26
+      },
+      "train": {
+        "256\u2013511": 188,
+        "512\u20131023": 106
+      },
+      "validation": {
+        "256\u2013511": 42,
+        "512\u20131023": 24
+      }
+    },
+    "identity_threshold": 0.3,
+    "missing_splits": [],
+    "shorter_coverage_threshold": 0.8
+  },
+  "manifest_sha256": "9f8005e39a706e0e0e87351f344f48f30b168858b60f0be579b44f499906379b",
+  "qualifying_pairs": 1897,
+  "records": 1097,
+  "sources": {
+    "3702": {
+      "candidates": 530,
+      "query": "reviewed:true AND organism_id:3702 AND length:[256 TO 1024] AND (go:0006412 OR go:0006096 OR go:0006099 OR go:0006098 OR go:0006457 OR go:0008380)"
+    },
+    "6239": {
+      "candidates": 172,
+      "query": "reviewed:true AND organism_id:6239 AND length:[256 TO 1024] AND (go:0006412 OR go:0006096 OR go:0006099 OR go:0006098 OR go:0006457 OR go:0008380)"
+    },
+    "559292": {
+      "candidates": 400,
+      "query": "reviewed:true AND organism_id:559292 AND length:[256 TO 1024] AND (go:0006412 OR go:0006096 OR go:0006099 OR go:0006098 OR go:0006457 OR go:0008380)"
+    }
+  },
+  "splits": {
+    "test": 148,
+    "train": 753,
+    "validation": 196
+  },
+  "taxon_counts_by_split": {
+    "test": {
+      "3702": 81,
+      "6239": 19,
+      "559292": 48
+    },
+    "train": {
+      "3702": 336,
+      "6239": 127,
+      "559292": 290
+    },
+    "validation": {
+      "3702": 110,
+      "6239": 26,
+      "559292": 60
+    }
+  },
+  "uniprot_release": "2026_04"
+}

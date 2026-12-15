@@ -36,7 +36,7 @@ def download_records():
     return release, len(rows), list(unique.values())
 
 
-def partition(records):
+def partition(records, alignments=None):
     components = {record.accession: record.accession for record in records}
 
     def root(accession):
@@ -51,7 +51,7 @@ def partition(records):
         components[root(record.accession)] = root(first)
 
     lengths = {record.accession: len(record.sequence) for record in records}
-    aligned = list(sequence_alignments(records, cross_split_only=False))
+    aligned = list(sequence_alignments(records, cross_split_only=False) if alignments is None else alignments)
     for row in aligned:
         left, right = row["left"], row["right"]
         coverage = [row[f"{side}_coverage"] for side, accession in (("left", left), ("right", right))

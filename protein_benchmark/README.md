@@ -87,3 +87,19 @@ The 256–1024 subset of the pinned yeast audit supplied 117 training and 76 val
 | Uncompressed | 4.16693 | 4.16507 | 1.00× | 32.66 | 2417.09 |
 
 Adaptive and fixed used identical realized positions at all recorded checkpoints. Adaptive span-length standard deviation averaged 6.89 and 7.59 residues in the two length bands. Its final paired with-skip differences against fixed were +0.00007, −0.00021, and −0.00031 BPR. The model arms all scored above the unigram mean. This experiment measures the compact yeast setting. BPE used its native realized budget, and the table compares equal updates. [Raw metrics](../results/protein-scale-v1.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-3lasXmMkQqUipTPrHPR2op)
+
+### Expanded model-organism comparison
+
+The curated UniProt `2026_04` corpus covers reviewed housekeeping proteins from baker's yeast, Arabidopsis, and C. elegans, with 753 training, 196 validation, and 148 reserved test records. The audit compared 601,156 pairs using Parasail local BLOSUM62 alignment. None of the 288,040 cross-split pairs passed the 30% identity and 80% shorter-sequence coverage thresholds. Each split contains all three organisms. [Manifest audit](../results/protein-model-organisms-audit.json)
+
+The same 6,126,356-parameter configuration ran all four trained arms at seeds 19, 29, and 31, with 150 updates and batch size 32 on one L4. Training BPR is the online loss over updates 101–150. The unigram training score uses the same sampled masks and the validation head scores 16,138 fixed masked positions for every arm. The test split stayed reserved.
+
+| Arm | Train BPR ↓ | Validation BPR ↓ | Validation without skip ↓ | Compression | Mean train seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Empirical unigram | 4.15475 | 4.16551 | 4.16551 | — | — |
+| Adaptive | 4.16537 | 4.16686 | 4.16749 | 4.98× | 22.84 |
+| Fixed | 4.16578 | 4.16684 | 4.16739 | 4.98× | 13.43 |
+| BPE | 4.16388 | 4.16619 | 4.16728 | 2.52× | 16.45 |
+| Uncompressed | 4.16519 | 4.16700 | 4.16725 | 1.00× | 35.65 |
+
+The paired adaptive-minus-fixed validation differences were +0.000144, +0.000044, and −0.000123 BPR. Every trained arm remained above the unigram on mean training and validation loss at the final measurement. This establishes no detectable adaptive advantage at this exposure. BPE uses its native compression. Timing excludes validation and the first two updates. [All checkpoints and seed metrics](../results/protein-model-organisms-l4.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-CxTkltxFCevBlIt1zjPFxf)

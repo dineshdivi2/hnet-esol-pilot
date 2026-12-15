@@ -24,6 +24,7 @@ IDS = {char: i for i, char in enumerate(ALPHABET)}
 MASK, PAD = len(IDS), len(IDS) + 1
 ARMS = ("uncompressed", "fixed", "adaptive", "bpe")
 YEAST_MANIFEST_SHA256 = "6f2a3f298e4fe435b2757e4c853cd6886cf20e00d93ae799c26acfc75a39d538"
+MODEL_ORGANISM_MANIFEST_SHA256 = "9f8005e39a706e0e0e87351f344f48f30b168858b60f0be579b44f499906379b"
 YEAST_ALPHABET = "ACDEFGHIKLMNPQRSTVWY"
 
 
@@ -33,10 +34,10 @@ class Pieces:
     offsets: list[tuple[int, int]]
 
 
-def load_audited_yeast(manifest):
-    """Read the previous audited housekeeping fixture, reserving the test split."""
-    if hashlib.sha256(manifest).hexdigest() != YEAST_MANIFEST_SHA256:
-        raise ValueError("Expected the previously audited S288C housekeeping manifest")
+def load_audited_corpus(manifest):
+    """Read a pinned housekeeping corpus, reserving the test split."""
+    if hashlib.sha256(manifest).hexdigest() not in {YEAST_MANIFEST_SHA256, MODEL_ORGANISM_MANIFEST_SHA256}:
+        raise ValueError("Expected a pinned audited housekeeping manifest")
     groups = {"train": [], "validation": []}
     symbols = str.maketrans(YEAST_ALPHABET, ALPHABET)
     for row in csv.DictReader(io.StringIO(manifest.decode("utf-8")), delimiter="\t"):
@@ -116,7 +117,7 @@ def fit_bpe(train, calibration_inputs):
 
 def audited_bpe_check(manifest):
     """Calibrate the tokenizer on training inputs and measure held-out compression."""
-    groups = load_audited_yeast(manifest)
+    groups = load_audited_corpus(manifest)
     train, validation = groups["train"], groups["validation"]
     train_inputs, _ = span_mask_batch(train, 107)
     val_inputs, targets = span_mask_batch(validation, 173)
@@ -247,7 +248,7 @@ def evaluate(model, records, arm, tokenizer, device, batch_size):
 
 
 def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size=32):
-    groups = load_audited_yeast(manifest)
+    groups = load_audited_corpus(manifest)
     train, validation = groups["train"], groups["validation"]
     tokenizer, train_compression = fit_bpe(train, span_mask_batch(train, 107)[0])
     frequencies = Counter(char for _, sequence in train for char in sequence)
@@ -261,11 +262,12 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
         schedule = [rng.sample(train, batch_size) for _ in range(updates)]
         for arm in ARMS[index:] + ARMS[:index]:
             torch.manual_seed(seed)
-            model = ProteinEncoder(tokenizer.get_vocab_size()).to(device)
+            model = ProteinEncoder(4096).to(device)
             parameters = sum(param.numel() for param in model.parameters())
             optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
             scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=updates)
             times, readings = [], []
+            window_bits = window_scored = 0
             if device == "cuda":
                 torch.cuda.reset_peak_memory_stats()
             for update, batch in enumerate(schedule, 1):
@@ -281,18 +283,29 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
                 loss.backward()
                 optimizer.step()
                 scheduler.step()
+                batch_loss = loss.detach().item()
+                if not math.isfinite(batch_loss):
+                    raise RuntimeError(f"Nonfinite training loss in {arm}, seed {seed}, update {update}")
+                scored = targets.ne(-100).sum().item()
+                window_bits += batch_loss * scored
+                window_scored += scored
                 if device == "cuda":
                     torch.cuda.synchronize()
                 times.append(perf_counter() - start)
                 if update % 50 == 0 or update == updates:
                     metrics = evaluate(model, validation, arm, tokenizer if arm == "bpe" else None,
                                        device, min(batch_size, 12))
-                    readings.append(dict(update=update, train_seconds=sum(times[2:]), **metrics))
+                    readings.append(dict(update=update, train_seconds=sum(times[2:]),
+                                         train_bpr=window_bits / window_scored, train_scored=window_scored, **metrics))
+                    window_bits = window_scored = 0
             peak = torch.cuda.max_memory_allocated() if device == "cuda" else None
-            results.append(dict(seed=seed, arm=arm, peak_cuda_bytes=peak, readings=readings))
-            print(f"seed={seed} arm={arm} updates={updates} validation={readings[-1]['with_skip']:.5f}",
+            unique_train = len({accession for batch in schedule for accession, _ in batch})
+            results.append(dict(seed=seed, arm=arm, unique_train=unique_train, peak_cuda_bytes=peak, readings=readings))
+            print(f"seed={seed} arm={arm} updates={updates} train={readings[-1]['train_bpr']:.5f} "
+                  f"validation={readings[-1]['with_skip']:.5f}",
                   flush=True)
-    return dict(manifest_sha256=YEAST_MANIFEST_SHA256, device=torch.cuda.get_device_name() if device == "cuda" else device,
+    return dict(manifest_sha256=hashlib.sha256(manifest).hexdigest(),
+                device=torch.cuda.get_device_name() if device == "cuda" else device,
                 train_records=len(train), validation_records=len(validation), updates=updates, batch_size=batch_size,
                 warmup_updates_excluded=2, parameters=parameters, bpe_vocab=tokenizer.get_vocab_size(),
                 bpe_train_compression=train_compression, arm0=unigram, results=results)
