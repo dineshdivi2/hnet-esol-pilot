@@ -49,3 +49,27 @@ Both CPU runs passed two optimizer steps per arm, including on the 10 reviewed y
 ### Observed L4 result
 
 The first attempt stopped before GPU allocation because the Modal image builder rejected Python 3.10. The Python 3.11 retry completed all six optimizer steps. The adaptive router's gradient norms were 66.15 and 44.41, and its weights changed. Both compressed arms used 32, 72, and 129 chunks for the three sequences on both updates. Peak allocated CUDA memory was 19.65 MiB across this small preflight. The losses are synthetic training diagnostics. [Raw result](../results/protein-routing-l4-smoke.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-yplVVPoraRrOqFOKu06fxV)
+
+## Reviewed yeast comparison
+
+The bounded corpus uses reviewed S288C records annotated to translation, glycolysis, the TCA cycle, or the pentose phosphate pathway. Preprocessing deduplicates exact sequences and joins both shared UniProt family annotations and sequence pairs that pass the fixture's local alignment thresholds. A deterministic split assigns entire resulting components within median-length bands. The manifest audit checks cross-split hits again on the same all-pair alignment set. [UniProt query fields](https://www.uniprot.org/help/query-fields)
+
+```powershell
+python -m protein_benchmark.yeast_manifest "$env:TEMP/yeast-benchmark"
+python -m protein_benchmark.yeast_comparison "$env:TEMP/yeast-benchmark"
+python -m modal run -m protein_benchmark.modal_yeast_comparison --manifest-dir "$env:TEMP/yeast-benchmark" --output results/protein-yeast-l4.json
+```
+
+The Modal comparison uses a single L4 worker and three passes per arm at each of three paired seeds. Compared arms see the same sequence order, training masks, and optimizer updates within each seed. Validation uses a fixed mask over all runs. Results report masked bits per residue, realized chunks by length band, training-loop duration, and peak allocated CUDA memory. The test split is reserved. This compact experiment measures early validation behavior on a single organism with a one-stage, small-width model.
+
+### Observed comparison
+
+UniProt release `2026_04` returned 449 candidates. Deduplication and residue validation retained 427 sequences in 222 family groups. The split has 243 training, 138 validation, and 46 reserved test sequences. There were 90,951 pairwise alignments, including 51,060 cross-split pairs. No cross-split hit met the audit's joint identity and coverage thresholds. Validation has five family groups in the 512–1023 band and two in the 1024+ band. [Manifest audit](../results/protein-yeast-manifest-audit.json)
+
+| Arm | Validation BPR after pass 3, mean ± seed SD | Mean train-loop seconds | Max peak CUDA allocation |
+| --- | ---: | ---: | ---: |
+| Adaptive | 4.3122 ± 0.0180 | 3.16 | 38.91 MiB |
+| Fixed | 4.2601 ± 0.0105 | 1.10 | 38.87 MiB |
+| Uncompressed | 4.2444 ± 0.0167 | 1.06 | 898.49 MiB |
+
+Each 13,045-parameter arm processed 236,016 residues in 69 optimizer updates per seed and scored the same 9,501 masked validation residues. Both compressed arms used 12,721 deep positions for 63,333 validation residues, or 4.98× compression. Adaptive routing had higher validation BPR than fixed in all three paired seeds, by 0.0370–0.0687 BPR. It also had higher mean BPR in all four length bands. The compression saved peak allocated memory in this implementation, while fixed routing was near the uncompressed training-loop time. Timings include per-update routing overhead and first-use costs, exclude validation, and use a fixed execution order on one worker. Treat the short timing differences and the 1024+ length result as exploratory. [Raw metrics](../results/protein-yeast-l4.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-gQ03BesXHTOJUUUMj1rHaw)

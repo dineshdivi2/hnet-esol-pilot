@@ -61,11 +61,11 @@ def fetch_fixture():
     return release, [records[gene] for gene in sorted(records)]
 
 
-def cross_split_alignments(records):
+def sequence_alignments(records, *, cross_split_only):
     aligner = PairwiseAligner(mode="local", substitution_matrix=substitution_matrices.load("BLOSUM62"),
                               open_gap_score=-11, extend_gap_score=-1)
     for left, right in combinations(records, 2):
-        if left.split == right.split:
+        if cross_split_only and left.split == right.split:
             continue
         alignments = aligner.align(left.sequence, right.sequence)
         if alignments.score <= 0:
@@ -82,7 +82,7 @@ def cross_split_alignments(records):
 
 def main():
     release, records = fetch_fixture()
-    report = audit_manifest(records, cross_split_alignments(records))
+    report = audit_manifest(records, sequence_alignments(records, cross_split_only=True))
     family_counts = report["family_counts_by_split_and_length"]
     report["coverage_gaps"] = {
         split: sorted(band for band in EXPECTED_BANDS if family_counts.get(split, {}).get(band, 0) < 2)

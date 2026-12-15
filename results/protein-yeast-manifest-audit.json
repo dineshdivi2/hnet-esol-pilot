@@ -1,0 +1,62 @@
+{
+  "all_pairs_checked": 90951,
+  "audit": {
+    "alignment_rows_checked": 51060,
+    "counts_by_split_and_length": {
+      "test": {
+        "1024+": 1,
+        "1\u2013255": 21,
+        "256\u2013511": 17,
+        "512\u20131023": 7
+      },
+      "train": {
+        "1024+": 3,
+        "1\u2013255": 123,
+        "256\u2013511": 85,
+        "512\u20131023": 32
+      },
+      "validation": {
+        "1024+": 9,
+        "1\u2013255": 53,
+        "256\u2013511": 34,
+        "512\u20131023": 42
+      }
+    },
+    "cross_split_alignment_hits": [],
+    "cross_split_exact_sequences": 0,
+    "cross_split_families": [],
+    "families_by_split": {
+      "test": 34,
+      "train": 154,
+      "validation": 34
+    },
+    "family_counts_by_split_and_length": {
+      "test": {
+        "1024+": 1,
+        "1\u2013255": 17,
+        "256\u2013511": 12,
+        "512\u20131023": 5
+      },
+      "train": {
+        "1024+": 3,
+        "1\u2013255": 85,
+        "256\u2013511": 61,
+        "512\u20131023": 25
+      },
+      "validation": {
+        "1024+": 2,
+        "1\u2013255": 19,
+        "256\u2013511": 15,
+        "512\u20131023": 5
+      }
+    },
+    "identity_threshold": 0.3,
+    "missing_splits": [],
+    "shorter_coverage_threshold": 0.8
+  },
+  "downloaded_records": 449,
+  "manifest_sha256": "6f2a3f298e4fe435b2757e4c853cd6886cf20e00d93ae799c26acfc75a39d538",
+  "query": "reviewed:true AND organism_id:559292 AND (go:0006412 OR go:0006096 OR go:0006099 OR go:0006098)",
+  "records": 427,
+  "uniprot_release": "2026_04"
+}
