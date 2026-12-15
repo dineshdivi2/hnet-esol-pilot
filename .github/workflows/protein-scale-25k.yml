@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - research/protein-scale-25k
+      - codex/esol-pilot
     paths:
       - protein_benchmark/scale_run.py
       - protein_benchmark/modal_scale_run.py
       - .github/workflows/protein-scale-25k.yml
+      - .github/experiment-requests/protein-scale-25k.json
 
 permissions:
   contents: read
@@ -20,8 +22,32 @@ jobs:
   preflight:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      launch_gpu: ${{ steps.request.outputs.launch_gpu }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect explicit GPU request
+        id: request
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          launch=false
+          request=.github/experiment-requests/protein-scale-25k.json
+          if [[ "$EVENT" == workflow_dispatch && "$GITHUB_REF_TYPE" == branch ]]; then
+            launch=true
+          elif [[ "$EVENT" == push && "$GITHUB_REF_NAME" == codex/esol-pilot && -f "$request" ]]; then
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null && \
+               ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "$request"; then
+              python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["experiment"] == "protein-scale-25k" and isinstance(r["request_id"], str) and r["request_id"]' "$request"
+              launch=true
+            fi
+          fi
+          echo "launch_gpu=$launch" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -33,7 +59,7 @@ jobs:
         run: python -m protein_benchmark.scale_run --preflight
 
   modal:
-    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
+    if: needs.preflight.outputs.launch_gpu == 'true'
     needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 55
