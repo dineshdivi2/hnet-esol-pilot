@@ -256,8 +256,9 @@ class ProteinEncoder(nn.Module):
         self.decoder = ResidueDecoder(width)
         self.skip_drop = nn.Dropout(0.5)
         self.head = nn.Linear(width, len(ALPHABET))
+        self.pool_score = nn.Linear(width, 1)
 
-    def forward(self, masked_tokens, lengths, arm, pieces=None):
+    def forward(self, masked_tokens, lengths, arm, pieces=None, *, return_aux=False, router_trace=None):
         lengths = list(lengths)
         embedded = self.embed(masked_tokens)
         residue_positions = torch.arange(masked_tokens.shape[1], device=masked_tokens.device)
@@ -265,19 +266,25 @@ class ProteinEncoder(nn.Module):
         embedded = (embedded + positions).masked_fill(masked_tokens.eq(PAD).unsqueeze(-1), 0)
         local = F.gelu(embedded + self.local(embedded.transpose(1, 2)).transpose(1, 2))
 
-        compact, memberships, sizes = [], [], []
+        compact, memberships, sizes, confidences, ratio_losses = [], [], [], [], []
         for row, length in enumerate(lengths):
             features = local[row, :length]
             residue_pos = residue_positions[:length]
-            weights = None
+            ste_conf = None
             if arm == "adaptive":
                 q, k = self.q_proj(features[1:]), self.k_proj(features[:-1])
-                probability = 0.5 * (1 - F.cosine_similarity(q, k, dim=-1))
+                probability = 0.5 * (1 - F.cosine_similarity(q.float(), k.float(), dim=-1))
+                p_full = F.pad(probability, (1, 0), value=1.0)
                 count = math.ceil(length / 5)
                 chosen = probability.argsort(descending=True, stable=True)[:count - 1].sort().values
                 starts = F.pad(chosen + 1, (1, 0))
-                selected = F.pad(probability[chosen], (1, 0), value=1)
-                weights = 1 + (selected - selected.detach())
+                b = torch.zeros_like(p_full).scatter_(0, starts, 1.0)
+                conf = b * p_full + (1.0 - b) * (1.0 - p_full)
+                ste_conf = 1.0 + (conf - conf.detach())
+                if self.training:
+                    ratio_losses.append(0.05 * (p_full[1:].mean() - 0.2).square())
+                if router_trace is not None:
+                    router_trace.append((p_full, b, ste_conf))
             elif arm == "fixed":
                 count = math.ceil(length / 5)
                 starts = residue_pos[:count] * length // count
@@ -290,28 +297,47 @@ class ProteinEncoder(nn.Module):
 
             ends = torch.cat((starts[1:], starts.new_tensor([length])))
             spans = ends - starts
+            indices = torch.searchsorted(starts, residue_pos, right=True) - 1
             if arm == "bpe":
                 pooled = self.bpe_embed(starts.new_tensor(pieces[row].ids))
+            elif arm in ("adaptive", "fixed"):
+                # Stable segmented softmax: normalize learned scores inside each span.
+                # Scatter reductions avoid a Python/GPU synchronization per chunk.
+                scores = self.pool_score(features).squeeze(-1).float()
+                maxima = scores.new_full((len(starts),), -torch.inf)
+                maxima.scatter_reduce_(0, indices, scores.detach(), reduce="amax", include_self=True)
+                numerators = (scores - maxima[indices]).exp()
+                denominators = scores.new_zeros(len(starts)).scatter_add_(0, indices, numerators)
+                attention = numerators / denominators[indices]
+                pooled = features.new_zeros((len(starts), features.shape[-1]), dtype=torch.float32)
+                pooled = pooled.index_add(0, indices, features.float() * attention.unsqueeze(-1)).to(features.dtype)
             else:
-                prefix = F.pad(features.float().cumsum(0), (0, 0, 1, 0))
-                pooled = ((prefix[ends] - prefix[starts]) / spans.unsqueeze(-1)).to(features.dtype)
-                if weights is not None:
-                    pooled = pooled * weights.unsqueeze(-1)
+                pooled = features
             centers = (starts + ends - 1) / 2
             compact.append(pooled + sinusoid(centers, pooled.shape[-1]))
-            memberships.append(torch.searchsorted(starts, residue_pos, right=True) - 1)
+            memberships.append(indices)
+            confidences.append(ste_conf)
             sizes.append(spans)
 
         compact = pad_sequence(compact, batch_first=True)
         counts = masked_tokens.new_tensor([len(spans) for spans in sizes])
         padding = torch.arange(compact.shape[1], device=compact.device) >= counts.unsqueeze(-1)
         processed = self.deep_norm(self.deep(compact, src_key_padding_mask=padding))
-        expanded = pad_sequence([processed[row, indices] for row, indices in enumerate(memberships)],
-                                batch_first=True)
+        expanded_rows = []
+        for row, indices in enumerate(memberships):
+            expanded_row = processed[row, indices]
+            if confidences[row] is not None:
+                expanded_row = expanded_row * confidences[row].unsqueeze(-1)
+            expanded_rows.append(expanded_row)
+        expanded = pad_sequence(expanded_rows, batch_first=True)
         residue_padding = masked_tokens.eq(PAD).unsqueeze(-1)
         decoded_no_skip = self.decoder(expanded + positions, residue_padding)
         decoded_with_skip = self.decoder(self.skip_drop(local) + expanded + positions, residue_padding)
-        return self.head(decoded_with_skip), self.head(decoded_no_skip), sizes
+        outputs = self.head(decoded_with_skip), self.head(decoded_no_skip), sizes
+        if return_aux:
+            aux_loss = torch.stack(ratio_losses).mean() if ratio_losses else local.new_zeros(())
+            return (*outputs, aux_loss)
+        return outputs
 
 
 def masked_bits(logits, targets):
@@ -364,10 +390,13 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
 
 
 def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
-                   eval_every=500, sanity_gate=False, metadata=None):
+                   eval_every=500, sanity_gate=False, metadata=None, checkpoint_dir=None):
     train, validation = groups["train"], groups["validation"]
     calibration = random.Random(107).sample(train, min(len(train), 512))
     tokenizer, train_compression = fit_bpe(train, span_mask_batch(calibration, 107)[0])
+    checkpoint_root = Path(checkpoint_dir) if checkpoint_dir is not None else None
+    if checkpoint_root is not None:
+        checkpoint_root.mkdir(parents=True, exist_ok=True)
     frequencies = Counter(char for _, sequence in train for char in sequence)
     probabilities = torch.tensor([frequencies[char] + 1 for char in ALPHABET], dtype=torch.float64)
     val_targets = span_mask_batch(validation, 173)[1]
@@ -404,13 +433,14 @@ def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
                 )
                 optimizer.zero_grad(set_to_none=True)
                 with torch.autocast(device, dtype=torch.bfloat16, enabled=device == "cuda"):
-                    logits, _, _ = model(tokens, lengths, arm, pieces)
-                    loss = masked_bits(logits, targets)
+                    logits, _, _, aux_loss = model(tokens, lengths, arm, pieces, return_aux=True)
+                    bpr = masked_bits(logits, targets)
+                    loss = bpr + aux_loss
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
                 optimizer.step()
                 scheduler.step()
-                batch_loss = loss.detach().item()
+                batch_loss = bpr.detach().item()
                 if not math.isfinite(batch_loss):
                     raise RuntimeError(f"Nonfinite training loss in {arm}, seed {seed}, update {update}")
                 scored = targets.ne(-100).sum().item()
@@ -440,12 +470,24 @@ def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
                     window_bits = window_scored = 0
             peak = torch.cuda.max_memory_allocated() if device == "cuda" else None
             unique_train = len({accession for batch in schedule for accession, _ in batch})
-            results.append(dict(seed=seed, arm=arm, unique_train=unique_train, peak_cuda_bytes=peak, readings=readings))
+            result = dict(seed=seed, arm=arm, unique_train=unique_train, peak_cuda_bytes=peak, readings=readings)
+            if checkpoint_root is not None:
+                checkpoint = checkpoint_root / f"swissprot-25k-{arm}-seed{seed}.pt"
+                temporary = checkpoint.with_suffix(".pt.tmp")
+                torch.save(model.state_dict(), temporary)
+                temporary.replace(checkpoint)
+                result["checkpoint"] = str(checkpoint)
+                if arm == "bpe":
+                    tokenizer_path = checkpoint.with_suffix(".tokenizer.json")
+                    tokenizer.save(str(tokenizer_path))
+                    result["tokenizer"] = str(tokenizer_path)
+            results.append(result)
             print(f"seed={seed} arm={arm} updates={updates} train={readings[-1]['train_bpr']:.5f} "
                   f"validation={readings[-1]['with_skip']:.5f}",
                   flush=True)
     return dict(**(metadata or {}), sanity_gate=sanity_gate,
                 gate_definition="uncompressed train BPR over updates 401–500 < validation unigram - 0.10",
+                router=dict(ste="full_sequence", pooling="within_span_attention", ratio_target=0.2, ratio_weight=0.05),
                 optimizer=dict(lr=1e-3, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(100, updates)),
                 device=torch.cuda.get_device_name() if device == "cuda" else device,
                 train_records=len(train), validation_records=len(validation), updates=updates, batch_size=batch_size,
@@ -490,19 +532,40 @@ def preflight():
         torch.manual_seed(19)
         model = ProteinEncoder(tokenizer.get_vocab_size())
         optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
-        gradients, counts = [], []
+        gradients, counts, pool_gradients, ste_checks = [], [], [], []
         for tokens, lengths, targets, pieces in batches[:2]:
             optimizer.zero_grad(set_to_none=True)
-            logits, no_skip, spans = model(tokens, lengths, arm, pieces)
+            trace = [] if arm == "adaptive" else None
+            logits, no_skip, spans, aux = model(tokens, lengths, arm, pieces, return_aux=True, router_trace=trace)
             assert logits.shape == no_skip.shape == (*targets.shape, len(ALPHABET))
             assert torch.isfinite(logits).all() and torch.isfinite(no_skip).all()
-            loss = masked_bits(logits, targets)
+            bpr = masked_bits(logits, targets)
+            loss = bpr + aux
             assert torch.isfinite(loss)
-            loss.backward()
             if arm == "adaptive":
-                norms = [layer.weight.grad.norm() for layer in (model.q_proj, model.k_proj)]
+                # Verify MLM-only gradients separately: the calibration loss must not hide a broken STE.
+                params = (model.q_proj.weight, model.k_proj.weight, model.pool_score.weight)
+                norms = [grad.norm() for grad in torch.autograd.grad(bpr, params, retain_graph=True)]
                 assert all(torch.isfinite(norm) and norm > 0 for norm in norms)
                 gradients.append([norm.item() for norm in norms])
+                boundary_count = nonboundary_count = 0
+                for p_full, b, ste in trace:
+                    assert torch.equal(ste, torch.ones_like(ste))
+                    derivative, = torch.autograd.grad(ste.sum(), p_full, retain_graph=True)
+                    assert torch.equal(derivative, 2 * b - 1)
+                    boundary_count += int(b[1:].sum())
+                    nonboundary_count += int((1 - b[1:]).sum())
+                assert boundary_count > 0 and nonboundary_count > 0
+                ste_checks.append(dict(learnable_boundary_positions=boundary_count,
+                                       learnable_nonboundary_positions=nonboundary_count))
+                assert aux.requires_grad and torch.isfinite(aux)
+            else:
+                assert aux.item() == 0
+            loss.backward()
+            if arm in ("adaptive", "fixed"):
+                norm = model.pool_score.weight.grad.norm()
+                assert torch.isfinite(norm) and norm > 0
+                pool_gradients.append(norm.item())
             nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
             counts.append([len(size) for size in spans])
@@ -517,7 +580,8 @@ def preflight():
             assert all(math.isfinite(loss) for loss in losses)
         all_counts[arm] = counts
         report[arm] = dict(with_skip=losses[0], no_skip=losses[1],
-                           compression=sum(lengths) / sum(counts[-1]), router_grad_norms=gradients)
+                           compression=sum(lengths) / sum(counts[-1]), router_grad_norms=gradients,
+                           pool_grad_norms=pool_gradients, ste_checks=ste_checks)
     assert all_counts["adaptive"] == all_counts["fixed"]
     print(json.dumps(dict(synthetic=True, scored_symbols=val_targets.ne(-100).sum().item(),
                           arm0=unigram_bpr, train_bpe_compression=train_compression, arms=report), indent=2))
