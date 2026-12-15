@@ -1,4 +1,4 @@
-"""Synthetic preflight for a matched hierarchical masked-symbol comparison."""
+"""Matched hierarchical masked-symbol comparison and Swiss-Prot scale run."""
 
 import argparse
 from collections import Counter
@@ -11,6 +11,9 @@ import math
 import random
 import re
 from time import perf_counter
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 import torch
 from tokenizers import Tokenizer, models, trainers
@@ -44,6 +47,92 @@ def load_audited_corpus(manifest):
         if row["split"] in groups and 256 <= len(row["sequence"]) <= 1024:
             groups[row["split"]].append((row["accession"], row["sequence"].translate(symbols)))
     return groups
+
+
+def load_swissprot(cache_path="/data/swissprot-25k.tsv"):
+    """Fetch once, then split by primary Pfam/family; never align all pairs."""
+    cache = Path(cache_path)
+    fields = ("accession", "sequence", "group")
+    if not cache.exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        url = "https://rest.uniprot.org/uniprotkb/search?" + urlencode({
+            "query": "reviewed:true AND length:[256 TO 1024]",
+            "fields": "accession,sequence,protein_families,xref_pfam",
+            "format": "tsv", "size": 500,
+        })
+        rows, sequences, accessions = [], set(), set()
+        release = None
+        while url and len(rows) < 25000:
+            with urlopen(Request(url, headers={"Accept": "text/tab-separated-values",
+                                                "User-Agent": "hnet-protein-benchmark/1"}), timeout=60) as response:
+                current_release = response.headers.get("X-UniProt-Release")
+                if release is not None and current_release != release:
+                    raise RuntimeError("UniProt release changed during download")
+                release = current_release
+                link = response.headers.get("Link", "")
+                page = response.read().decode("utf-8")
+            for row in csv.DictReader(io.StringIO(page), delimiter="\t"):
+                accession, sequence = row["Entry"], row["Sequence"]
+                if (not 256 <= len(sequence) <= 1024 or set(sequence) - set(YEAST_ALPHABET)
+                        or sequence in sequences or accession in accessions):
+                    continue
+                pfam = re.search(r"PF\d+", row.get("Pfam", ""))
+                family = row.get("Protein families", "").split(";")[0].strip()
+                group = ("pfam:" + pfam.group() if pfam else
+                         "family:" + family if family else "accession:" + accession)
+                rows.append(dict(accession=accession, sequence=sequence, group=group))
+                sequences.add(sequence)
+                accessions.add(accession)
+                if len(rows) == 25000:
+                    break
+            next_page = re.search(r'<([^>]+)>;\s*rel="next"', link)
+            url = next_page.group(1) if next_page else None
+        if len(rows) != 25000:
+            raise RuntimeError(f"Only collected {len(rows)} valid Swiss-Prot records")
+        temporary = cache.with_suffix(".tmp")
+        with temporary.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t")
+            writer.writeheader()
+            writer.writerows(rows)
+        temporary.replace(cache)
+        print(f"Cached 25,000 Swiss-Prot records, release={release}", flush=True)
+
+    with cache.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    assert len(rows) == 25000
+    assert len({row["accession"] for row in rows}) == len(rows)
+    assert len({row["sequence"] for row in rows}) == len(rows)
+    by_group = {}
+    for row in rows:
+        sequence = row["sequence"]
+        assert 256 <= len(sequence) <= 1024 and not set(sequence) - set(YEAST_ALPHABET)
+        assert row["group"]
+        by_group.setdefault(row["group"], []).append(row)
+
+    keys = sorted(by_group)
+    random.Random(107).shuffle(keys)
+    goals = {"train": 21250, "validation": 2500, "test": 1250}
+    splits = {name: [] for name in goals}
+    group_ids = {name: set() for name in goals}
+    for key in keys:
+        name = max(goals, key=lambda split: goals[split] - len(splits[split]))
+        splits[name].extend(by_group[key])
+        group_ids[name].add(key)
+    exact = {name: {row["sequence"] for row in data} for name, data in splits.items()}
+    for i, name in enumerate(goals):
+        assert splits[name]
+        for other in list(goals)[i + 1:]:
+            assert not (exact[name] & exact[other])
+            assert not (group_ids[name] & group_ids[other])
+    counts = {name: len(data) for name, data in splits.items()}
+    print(f"Swiss-Prot group-disjoint split: {counts}", flush=True)
+    symbols = str.maketrans(YEAST_ALPHABET, ALPHABET)
+    groups = {name: [(row["accession"], row["sequence"].translate(symbols))
+                     for row in splits[name]] for name in ("train", "validation")}
+    return groups, dict(dataset="Swiss-Prot", cache_sha256=hashlib.sha256(cache.read_bytes()).hexdigest(),
+                        split_seed=107, split_counts=counts,
+                        group_counts={name: len(ids) for name, ids in group_ids.items()},
+                        cross_split_exact_sequences=0, cross_split_primary_groups=0)
 
 
 def span_mask_batch(records, seed):
@@ -136,6 +225,21 @@ def sinusoid(positions, width):
     return torch.stack((phase.sin(), phase.cos()), dim=-1).flatten(-2)
 
 
+class ResidueDecoder(nn.Module):
+    """Two shared residual convolutions after expansion; padding stays zero."""
+
+    def __init__(self, width):
+        super().__init__()
+        self.layers = nn.ModuleList(nn.Conv1d(width, width, 5, padding=2) for _ in range(2))
+
+    def forward(self, features, padding):
+        features = features.masked_fill(padding, 0)
+        for layer in self.layers:
+            features = (features + F.gelu(layer(features.transpose(1, 2)).transpose(1, 2)))
+            features = features.masked_fill(padding, 0)
+        return features
+
+
 class ProteinEncoder(nn.Module):
     """Shared masked-symbol head over raw, pooled, or BPE representations."""
 
@@ -146,8 +250,10 @@ class ProteinEncoder(nn.Module):
         self.local = nn.Conv1d(width, width, kernel_size=3, padding=1)
         self.q_proj = nn.Linear(width, width)
         self.k_proj = nn.Linear(width, width)
-        layer = nn.TransformerEncoderLayer(width, 8, dim_feedforward=1024, batch_first=True)
+        layer = nn.TransformerEncoderLayer(width, 8, dim_feedforward=1024, batch_first=True, norm_first=True)
         self.deep = nn.TransformerEncoder(layer, 6, enable_nested_tensor=False)
+        self.deep_norm = nn.LayerNorm(width)
+        self.decoder = ResidueDecoder(width)
         self.skip_drop = nn.Dropout(0.5)
         self.head = nn.Linear(width, len(ALPHABET))
 
@@ -199,10 +305,13 @@ class ProteinEncoder(nn.Module):
         compact = pad_sequence(compact, batch_first=True)
         counts = masked_tokens.new_tensor([len(spans) for spans in sizes])
         padding = torch.arange(compact.shape[1], device=compact.device) >= counts.unsqueeze(-1)
-        processed = self.deep(compact, src_key_padding_mask=padding)
+        processed = self.deep_norm(self.deep(compact, src_key_padding_mask=padding))
         expanded = pad_sequence([processed[row, indices] for row, indices in enumerate(memberships)],
                                 batch_first=True)
-        return self.head(self.skip_drop(local) + expanded), self.head(expanded), sizes
+        residue_padding = masked_tokens.eq(PAD).unsqueeze(-1)
+        decoded_no_skip = self.decoder(expanded + positions, residue_padding)
+        decoded_with_skip = self.decoder(self.skip_drop(local) + expanded + positions, residue_padding)
+        return self.head(decoded_with_skip), self.head(decoded_no_skip), sizes
 
 
 def masked_bits(logits, targets):
@@ -248,9 +357,17 @@ def evaluate(model, records, arm, tokenizer, device, batch_size):
 
 
 def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size=32):
-    groups = load_audited_corpus(manifest)
+    """Retain the older pinned-manifest entry point."""
+    return run_comparison(load_audited_corpus(manifest), device, updates=updates, seeds=seeds,
+                          batch_size=batch_size, eval_every=50,
+                          metadata=dict(manifest_sha256=hashlib.sha256(manifest).hexdigest()))
+
+
+def run_comparison(groups, device, *, updates=2000, seeds=(19,), batch_size=32,
+                   eval_every=500, sanity_gate=False, metadata=None):
     train, validation = groups["train"], groups["validation"]
-    tokenizer, train_compression = fit_bpe(train, span_mask_batch(train, 107)[0])
+    calibration = random.Random(107).sample(train, min(len(train), 512))
+    tokenizer, train_compression = fit_bpe(train, span_mask_batch(calibration, 107)[0])
     frequencies = Counter(char for _, sequence in train for char in sequence)
     probabilities = torch.tensor([frequencies[char] + 1 for char in ALPHABET], dtype=torch.float64)
     val_targets = span_mask_batch(validation, 173)[1]
@@ -264,10 +381,19 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
             torch.manual_seed(seed)
             model = ProteinEncoder(4096).to(device)
             parameters = sum(param.numel() for param in model.parameters())
-            optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
-            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=updates)
+            optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+            warmup = min(100, updates)
+
+            def lr_scale(step):
+                if step < warmup:
+                    return (step + 1) / warmup
+                progress = (step - warmup) / max(1, updates - warmup)
+                return 0.5 * (1 + math.cos(math.pi * progress))
+
+            scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_scale)
             times, readings = [], []
             window_bits = window_scored = 0
+            recent = []
             if device == "cuda":
                 torch.cuda.reset_peak_memory_stats()
             for update, batch in enumerate(schedule, 1):
@@ -281,6 +407,7 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
                     logits, _, _ = model(tokens, lengths, arm, pieces)
                     loss = masked_bits(logits, targets)
                 loss.backward()
+                nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
                 optimizer.step()
                 scheduler.step()
                 batch_loss = loss.detach().item()
@@ -289,14 +416,27 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
                 scored = targets.ne(-100).sum().item()
                 window_bits += batch_loss * scored
                 window_scored += scored
+                recent.append((batch_loss * scored, scored))
+                if len(recent) > 100:
+                    recent.pop(0)
                 if device == "cuda":
                     torch.cuda.synchronize()
                 times.append(perf_counter() - start)
-                if update % 50 == 0 or update == updates:
+                if update in (100, 500):
+                    recent_bpr = sum(bits for bits, _ in recent) / sum(n for _, n in recent)
+                    print(f"seed={seed} arm={arm} update={update} train_bpr_last100={recent_bpr:.5f}",
+                          flush=True)
+                    if sanity_gate and arm == "uncompressed" and update == 500:
+                        if not recent_bpr < unigram - 0.10:
+                            raise RuntimeError(f"Sanity gate failed: uncompressed train BPR {recent_bpr:.5f} "
+                                               f"must be below {unigram - 0.10:.5f}; aborting before other arms")
+                if update % eval_every == 0 or update == updates:
                     metrics = evaluate(model, validation, arm, tokenizer if arm == "bpe" else None,
                                        device, min(batch_size, 12))
                     readings.append(dict(update=update, train_seconds=sum(times[2:]),
-                                         train_bpr=window_bits / window_scored, train_scored=window_scored, **metrics))
+                                         train_bpr=window_bits / window_scored, train_scored=window_scored,
+                                         train_bpr_last100=sum(bits for bits, _ in recent) / sum(n for _, n in recent),
+                                         **metrics))
                     window_bits = window_scored = 0
             peak = torch.cuda.max_memory_allocated() if device == "cuda" else None
             unique_train = len({accession for batch in schedule for accession, _ in batch})
@@ -304,7 +444,9 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
             print(f"seed={seed} arm={arm} updates={updates} train={readings[-1]['train_bpr']:.5f} "
                   f"validation={readings[-1]['with_skip']:.5f}",
                   flush=True)
-    return dict(manifest_sha256=hashlib.sha256(manifest).hexdigest(),
+    return dict(**(metadata or {}), sanity_gate=sanity_gate,
+                gate_definition="uncompressed train BPR over updates 401–500 < validation unigram - 0.10",
+                optimizer=dict(lr=1e-3, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(100, updates)),
                 device=torch.cuda.get_device_name() if device == "cuda" else device,
                 train_records=len(train), validation_records=len(validation), updates=updates, batch_size=batch_size,
                 warmup_updates_excluded=2, parameters=parameters, bpe_vocab=tokenizer.get_vocab_size(),
@@ -347,11 +489,13 @@ def preflight():
     for arm in ARMS:
         torch.manual_seed(19)
         model = ProteinEncoder(tokenizer.get_vocab_size())
-        optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
         gradients, counts = [], []
         for tokens, lengths, targets, pieces in batches[:2]:
             optimizer.zero_grad(set_to_none=True)
-            logits, _, spans = model(tokens, lengths, arm, pieces)
+            logits, no_skip, spans = model(tokens, lengths, arm, pieces)
+            assert logits.shape == no_skip.shape == (*targets.shape, len(ALPHABET))
+            assert torch.isfinite(logits).all() and torch.isfinite(no_skip).all()
             loss = masked_bits(logits, targets)
             assert torch.isfinite(loss)
             loss.backward()
@@ -359,6 +503,7 @@ def preflight():
                 norms = [layer.weight.grad.norm() for layer in (model.q_proj, model.k_proj)]
                 assert all(torch.isfinite(norm) and norm > 0 for norm in norms)
                 gradients.append([norm.item() for norm in norms])
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
             counts.append([len(size) for size in spans])
         model.eval()
@@ -366,7 +511,8 @@ def preflight():
             tokens, lengths, targets, pieces = batches[-1]
             with_skip, no_skip, spans = model(tokens, lengths, arm, pieces)
             counts.append([len(size) for size in spans])
-            assert all(size.sum().item() == length for size, length in zip(spans, lengths))
+            assert with_skip.shape == no_skip.shape == (*targets.shape, len(ALPHABET))
+            assert all(size.sum().item() == length and (size > 0).all() for size, length in zip(spans, lengths))
             losses = [masked_bits(logits, targets).item() for logits in (with_skip, no_skip)]
             assert all(math.isfinite(loss) for loss in losses)
         all_counts[arm] = counts
