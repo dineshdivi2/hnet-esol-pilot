@@ -21,11 +21,15 @@ Use fixed spans with a length-conditioned budget calibrated on training or valid
 
 The unit tests use synthetic fixtures. The paired compression fixture has an equal aggregate budget while the short and medium bins differ by −20% and +10%, respectively.
 
-The [UniProt](https://www.uniprot.org/api-documentation/) smoke fixture used 13 reviewed baker's yeast records from release `2026_04`. A local BLOSUM62 alignment was computed for every cross-split pair, using gap opening and extension scores of −11 and −1. Across 56 pairs, none met both the identity and coverage thresholds. There were zero exact sequence or family overlaps. The train, validation, and test splits had 5, 4, and 4 records, respectively, with two families each. Validation occupies the 512–1023 residue band, while train and test occupy 256–511. This fixture tests the audit path. A benchmark manifest needs coverage across shared length bands in every split.
+The expanded [UniProt](https://www.uniprot.org/api-documentation/) fixture used 31 reviewed baker's yeast proteins from release `2026_04`, spanning 155–987 residues. Train, validation, and test had 10, 11, and 10 records. Each split had two families in each of the 1–255, 256–511, and 512–1023 bands. A local BLOSUM62 alignment was computed for every cross-split pair, using gap opening and extension scores of −11 and −1. None of the 320 pairs met both the identity and coverage thresholds. The audit also found zero exact-sequence and family overlaps. The manifest SHA-256 was `e765df36e45cbf9fc95ad6477cadb30345d221ff9ffcfdf6df026cc6bcf4261f`.
 
 ```powershell
 python -m pip install biopython==1.88
 python -m protein_benchmark.yeast_smoke
+python -m protein_benchmark.forward_smoke
+python -m protein_benchmark.forward_smoke --yeast
 ```
 
-Before using Modal, verify the larger benchmark manifest and run the three CPU model paths with paired masks and realized counts. Model quality and throughput remain unmeasured.
+The PyTorch CPU smoke uses one bidirectional compression stage, local convolution, span mean pooling, and expansion back to residue positions. The adaptive path ranks boundaries with an untrained scorer and selects an exact length-based budget, shared by the fixed path. The uncompressed path processes every residue. All three paths passed checks for finite masked loss, padding isolation, and unchanged logits and boundaries after altering masked targets.
+
+On the yeast fixture, all paths scored the same 2,019 masked positions. Both compressed paths used exactly 393, 954, and 1,351 deep positions in the respective bands (4.97–4.99× compression). The uncompressed path used 13,441 positions in total. These are forward checks with shared, untrained weights. The fixture remains small, leaves the 1024+ band uncovered, and establishes no model quality or throughput result. Before Modal, the experiment needs a training-ready router, an independently initialized model comparison, and a larger split with enough families for uncertainty estimates.

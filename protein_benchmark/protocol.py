@@ -36,6 +36,7 @@ def audit_manifest(records, alignments=None, *, identity=0.30, shorter_coverage=
     family_splits = defaultdict(set)
     sequence_splits = defaultdict(set)
     counts = defaultdict(Counter)
+    families_by_length = defaultdict(lambda: defaultdict(set))
     for record in records:
         if (not record.accession or not record.family or record.split not in SPLITS
                 or not record.sequence or set(record.sequence) - RESIDUES):
@@ -45,7 +46,9 @@ def audit_manifest(records, alignments=None, *, identity=0.30, shorter_coverage=
         by_id[record.accession] = record
         family_splits[record.family].add(record.split)
         sequence_splits[record.sequence].add(record.split)
-        counts[record.split][length_bin(len(record.sequence))] += 1
+        bucket = length_bin(len(record.sequence))
+        counts[record.split][bucket] += 1
+        families_by_length[record.split][bucket].add(record.family)
 
     if not 0 < identity <= 1 or not 0 < shorter_coverage <= 1:
         raise ValueError("Alignment thresholds must be in (0, 1]")
@@ -72,6 +75,10 @@ def audit_manifest(records, alignments=None, *, identity=0.30, shorter_coverage=
 
     return {
         "counts_by_split_and_length": dict(counts),
+        "family_counts_by_split_and_length": {
+            split: {bucket: len(families) for bucket, families in bins.items()}
+            for split, bins in families_by_length.items()
+        },
         "families_by_split": {
             split: sum(split in splits for splits in family_splits.values()) for split in sorted(SPLITS)
         },

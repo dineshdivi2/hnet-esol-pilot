@@ -21,6 +21,7 @@ class ProteinProtocolTests(unittest.TestCase):
     def test_manifest_reports_unverified_alignments_and_family_coverage(self):
         report = audit_manifest(self.records)
         self.assertEqual(report["families_by_split"], {"train": 1, "validation": 1, "test": 1})
+        self.assertEqual(report["family_counts_by_split_and_length"]["validation"], {"1–255": 1})
         self.assertEqual(report["missing_splits"], [])
         self.assertIsNone(report["cross_split_alignment_hits"])
 
