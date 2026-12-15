@@ -7,7 +7,7 @@ import modal
 
 app = modal.App("protein-routing-training-smoke")
 image = (
-    modal.Image.debian_slim(python_version="3.10")
+    modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch==2.5.1", index_url="https://download.pytorch.org/whl/cu121")
     .add_local_python_source("protein_benchmark")
 )

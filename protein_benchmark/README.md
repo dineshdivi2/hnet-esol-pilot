@@ -45,3 +45,7 @@ python -m modal run -m protein_benchmark.modal_training_smoke
 ```
 
 Both CPU runs passed two optimizer steps per arm, including on the 10 reviewed yeast training records. The adaptive router received finite gradients and changed its weights. The two compressed arms used identical chunk counts on both updates. The Modal preflight uses only the synthetic fixture, one L4 worker, no retries, and a 120-second execution timeout. It verifies GPU optimizer plumbing. A model-quality comparison still needs a larger split, held-out evaluation, and independent seeds.
+
+### Observed L4 result
+
+The first attempt stopped before GPU allocation because the Modal image builder rejected Python 3.10. The Python 3.11 retry completed all six optimizer steps. The adaptive router's gradient norms were 66.15 and 44.41, and its weights changed. Both compressed arms used 32, 72, and 129 chunks for the three sequences on both updates. Peak allocated CUDA memory was 19.65 MiB across this small preflight. The losses are synthetic training diagnostics. [Raw result](../results/protein-routing-l4-smoke.json) · [Modal run](https://modal.com/apps/dineshdivi377/main/ap-yplVVPoraRrOqFOKu06fxV)

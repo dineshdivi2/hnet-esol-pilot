@@ -1,0 +1,29 @@
+{
+  "modal_app_url": "https://modal.com/apps/dineshdivi377/main/ap-yplVVPoraRrOqFOKu06fxV",
+  "source_commit_before_image_fix": "7017d096e3a339b111227e766497118da0f92968",
+  "image_python": "3.11",
+  "image_torch": "2.5.1+cu121",
+  "fixture": "synthetic",
+  "gpu": "NVIDIA L4",
+  "peak_cuda_bytes": 20602880,
+  "arms": {
+    "adaptive": {
+      "chunk_counts": [[32, 72, 129], [32, 72, 129]],
+      "masked_training_bpr": [4.729908827795774, 4.703019684298675],
+      "router_changed": true,
+      "router_grad_norm": [66.15065002441406, 44.40853500366211]
+    },
+    "fixed": {
+      "chunk_counts": [[32, 72, 129], [32, 72, 129]],
+      "masked_training_bpr": [4.735824687020153, 4.725282494487564],
+      "router_changed": false,
+      "router_grad_norm": [null, null]
+    },
+    "uncompressed": {
+      "chunk_counts": [[157, 357, 641], [157, 357, 641]],
+      "masked_training_bpr": [4.745893927262868, 4.724452162249198],
+      "router_changed": false,
+      "router_grad_norm": [null, null]
+    }
+  }
+}
