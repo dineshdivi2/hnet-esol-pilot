@@ -2,10 +2,14 @@
 
 import argparse
 from collections import Counter
+import csv
+from dataclasses import dataclass
 import hashlib
+import io
 import json
 import math
 import random
+import re
 
 import torch
 from tokenizers import Tokenizer, models, trainers
@@ -18,6 +22,26 @@ ALPHABET = "0123456789abcdefghij"
 IDS = {char: i for i, char in enumerate(ALPHABET)}
 MASK, PAD = len(IDS), len(IDS) + 1
 ARMS = ("uncompressed", "fixed", "adaptive", "bpe")
+YEAST_MANIFEST_SHA256 = "6f2a3f298e4fe435b2757e4c853cd6886cf20e00d93ae799c26acfc75a39d538"
+YEAST_ALPHABET = "ACDEFGHIKLMNPQRSTVWY"
+
+
+@dataclass
+class Pieces:
+    ids: list[int]
+    offsets: list[tuple[int, int]]
+
+
+def load_audited_yeast(manifest):
+    """Read the previous audited housekeeping fixture, reserving the test split."""
+    if hashlib.sha256(manifest).hexdigest() != YEAST_MANIFEST_SHA256:
+        raise ValueError("Expected the previously audited S288C housekeeping manifest")
+    groups = {"train": [], "validation": []}
+    symbols = str.maketrans(YEAST_ALPHABET, ALPHABET)
+    for row in csv.DictReader(io.StringIO(manifest.decode("utf-8")), delimiter="\t"):
+        if row["split"] in groups and 256 <= len(row["sequence"]) <= 1024:
+            groups[row["split"]].append((row["accession"], row["sequence"].translate(symbols)))
+    return groups
 
 
 def span_mask_batch(records, seed):
@@ -55,17 +79,21 @@ def span_mask_batch(records, seed):
 def piece_batch(tokenizer, inputs):
     pieces = []
     for sequence in inputs:
-        encoding = tokenizer.encode(sequence, add_special_tokens=False)
+        spans = list(re.finditer(r"\?+|[^?]", sequence))
+        visible = "".join(span.group()[0] for span in spans)
+        encoding = tokenizer.encode(visible, add_special_tokens=False)
         position = 0
+        residue_offsets = []
         for start, end in encoding.offsets:
             if start != position or end <= start:
                 raise ValueError("BPE offsets must cover the input once, in order")
-            if "?" in sequence[start:end] and sequence[start:end] != "?":
-                raise ValueError("BPE must keep mask positions separate")
+            if "?" in visible[start:end] and visible[start:end] != "?":
+                raise ValueError("BPE must keep masked spans separate from visible symbols")
+            residue_offsets.append((spans[start].start(), spans[end - 1].end()))
             position = end
-        if position != len(sequence):
+        if position != len(spans):
             raise ValueError("BPE offsets did not cover the input")
-        pieces.append(encoding)
+        pieces.append(Pieces(encoding.ids, residue_offsets))
     return pieces
 
 
@@ -83,6 +111,21 @@ def fit_bpe(train, calibration_inputs):
         if best is None or abs(ratio - 5) < best[0]:
             best = abs(ratio - 5), tokenizer, ratio
     return best[1:]
+
+
+def audited_bpe_check(manifest):
+    """Calibrate the tokenizer on training inputs and measure held-out compression."""
+    groups = load_audited_yeast(manifest)
+    train, validation = groups["train"], groups["validation"]
+    train_inputs, _ = span_mask_batch(train, 107)
+    val_inputs, targets = span_mask_batch(validation, 173)
+    tokenizer, train_ratio = fit_bpe(train, train_inputs)
+    pieces = piece_batch(tokenizer, val_inputs)
+    val_ratio = sum(map(len, val_inputs)) / sum(len(item.ids) for item in pieces)
+    return dict(train_records=len(train), validation_records=len(validation),
+                scored_symbols=int(targets.ne(-100).sum()), bpe_vocab_size=tokenizer.get_vocab_size(),
+                train_compression=train_ratio, validation_compression=val_ratio,
+                compression_gate_passed=4.5 <= val_ratio <= 5.5)
 
 
 def sinusoid(positions, width):
