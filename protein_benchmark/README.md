@@ -32,4 +32,16 @@ python -m protein_benchmark.forward_smoke --yeast
 
 The PyTorch CPU smoke uses one bidirectional compression stage, local convolution, span mean pooling, and expansion back to residue positions. The adaptive path ranks boundaries with an untrained scorer and selects an exact length-based budget, shared by the fixed path. The uncompressed path processes every residue. All three paths passed checks for finite masked loss, padding isolation, and unchanged logits and boundaries after altering masked targets.
 
-On the yeast fixture, all paths scored the same 2,019 masked positions. Both compressed paths used exactly 393, 954, and 1,351 deep positions in the respective bands (4.97–4.99× compression). The uncompressed path used 13,441 positions in total. These are forward checks with shared, untrained weights. The fixture remains small, leaves the 1024+ band uncovered, and establishes no model quality or throughput result. Before Modal, the experiment needs a training-ready router, an independently initialized model comparison, and a larger split with enough families for uncertainty estimates.
+On the yeast fixture, all paths scored the same 2,019 masked positions. Both compressed paths used exactly 393, 954, and 1,351 deep positions in the respective bands (4.97–4.99× compression). The uncompressed path used 13,441 positions in total. These forward checks used shared, untrained weights. The fixture leaves the 1024+ band uncovered and establishes no model quality or throughput result.
+
+## Optimizer preflight
+
+During the training smoke, the adaptive arm samples exactly the allotted number of cuts without replacement. It adds the detached per-sequence prediction cost, centered against the other sequences in the batch, times the log probability of the sampled cut order. This gives the scorer a gradient while the regular masked-residue loss trains the network through the selected spans. The fixed and uncompressed controls use the same initial weights and masks and leave the scorer untouched.
+
+```powershell
+python -m protein_benchmark.training_smoke
+python -m protein_benchmark.training_smoke --yeast
+python -m modal run -m protein_benchmark.modal_training_smoke
+```
+
+Both CPU runs passed two optimizer steps per arm, including on the 10 reviewed yeast training records. The adaptive router received finite gradients and changed its weights. The two compressed arms used identical chunk counts on both updates. The Modal preflight uses only the synthetic fixture, one L4 worker, no retries, and a 120-second execution timeout. It verifies GPU optimizer plumbing. A model-quality comparison still needs a larger split, held-out evaluation, and independent seeds.
