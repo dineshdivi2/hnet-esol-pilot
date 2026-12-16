@@ -1,5 +1,6 @@
 """Manual zero-retraining evaluation on the existing Modal volume."""
 
+import json
 from pathlib import Path
 
 import modal
@@ -31,10 +32,24 @@ def run_gpu():
 
 @app.local_entrypoint()
 def main(output: str = "results/protein-probe-20k-v1.json"):
-    from protein_benchmark.probe_20k import atomic_json, print_summary
-
     result = run_gpu.remote()
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
-    atomic_json(path, result)
-    print_summary(result)
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+    def fmt(v):
+        return "—" if v is None else f"{v:.4f}"
+    print("| Routing | Coil mean/median | Helix mean/median | Strand mean/median | Site mean/median | SS F1/recall | Domain F1/recall |")
+    print("| --- | --- | --- | --- | --- | --- | --- |")
+    for arm, row in result["probe_a"].items():
+        lengths = ["/".join(fmt(row["chunk_lengths"][k][m]) for m in ("mean", "median"))
+                   for k in ("coil", "helix", "strand", "active_binding")]
+        boundaries = ["/".join(fmt(row["boundaries"][k][m]) for m in ("f1", "recall"))
+                      for k in ("secondary_structure", "domain")]
+        print("| " + " | ".join([arm, *lengths, *boundaries]) + " |")
+    print("\n| Arm | Macro-F1 | Coil acc | Helix acc | Strand acc |")
+    print("| --- | ---: | ---: | ---: | ---: |")
+    for arm, row in result["probe_b"].items():
+        print("| " + " | ".join([arm, fmt(row["macro_f1"]),
+                    *[fmt(row["per_class_accuracy"][k]) for k in ("coil", "helix", "strand")]]) + " |")
