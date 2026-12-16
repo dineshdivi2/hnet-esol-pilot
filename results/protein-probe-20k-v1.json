@@ -1,0 +1,186 @@
+{
+  "seed": 19,
+  "annotated_proteins": 1472,
+  "ss_proteins": 774,
+  "domain_proteins": 1085,
+  "conflicting_ss_residues": 0,
+  "annotation_diagnostics": {
+    "validation_proteins": 2498,
+    "annotated_proteins": 1472,
+    "ss_proteins": 774,
+    "domain_proteins": 1085,
+    "active_binding_proteins": 1102,
+    "conflicting_ss_residues": 0,
+    "per_class_residue_counts": {
+      "coil": 302855,
+      "helix": 102990,
+      "strand": 0
+    },
+    "per_class_group_counts": {
+      "coil": 275,
+      "helix": 275,
+      "strand": 0
+    },
+    "ss_primary_groups": 275
+  },
+  "split": null,
+  "probe_b_status": "infeasible",
+  "probe_b_reason": "Insufficient group support: strand: 0 groups",
+  "settings": {
+    "encoder_frozen": true,
+    "representation": "decoded_no_skip before decoder_norm",
+    "unmasked": true,
+    "epochs": 15,
+    "lr": 0.001,
+    "batch_residues": 4096,
+    "secondary_structure": "coil/other includes unannotated residues of SS-annotated proteins; conflicting labels excluded",
+    "group": "pinned primary Pfam, family or accession fallback",
+    "boundary_tolerance": 2,
+    "boundary_matching": "one-to-one micro",
+    "random_repeats": 10,
+    "chunk_length": "residue-weighted"
+  },
+  "probe_a": {
+    "fixed": {
+      "chunk_lengths": {
+        "coil": {
+          "residues": 302855,
+          "mean": 4.9836225509643555,
+          "median": 5.0
+        },
+        "helix": {
+          "residues": 102990,
+          "mean": 4.990096092224121,
+          "median": 5.0
+        },
+        "strand": {
+          "residues": 0,
+          "mean": null,
+          "median": null
+        },
+        "active_binding": {
+          "residues": 7437,
+          "mean": 4.9905877113342285,
+          "median": 5.0
+        }
+      },
+      "boundaries": {
+        "secondary_structure": {
+          "tp": 17695,
+          "predicted": 80694,
+          "annotated": 20220,
+          "precision": 0.21928520088234565,
+          "recall": 0.8751236399604352,
+          "f1": 0.35069465089085755,
+          "proteins": 774
+        },
+        "domain": {
+          "tp": 3364,
+          "predicted": 120837,
+          "annotated": 3473,
+          "precision": 0.027839155225634533,
+          "recall": 0.9686150302332277,
+          "f1": 0.054122757622073844,
+          "proteins": 1085
+        }
+      },
+      "repeats": 1
+    },
+    "adaptive": {
+      "chunk_lengths": {
+        "coil": {
+          "residues": 302855,
+          "mean": 10.641607284545898,
+          "median": 8.0
+        },
+        "helix": {
+          "residues": 102990,
+          "mean": 11.147266387939453,
+          "median": 9.0
+        },
+        "strand": {
+          "residues": 0,
+          "mean": null,
+          "median": null
+        },
+        "active_binding": {
+          "residues": 7437,
+          "mean": 10.878714561462402,
+          "median": 9.0
+        }
+      },
+      "boundaries": {
+        "secondary_structure": {
+          "tp": 11938,
+          "predicted": 80694,
+          "annotated": 20220,
+          "precision": 0.1479416065630654,
+          "recall": 0.5904055390702275,
+          "f1": 0.2365974988604158,
+          "proteins": 774
+        },
+        "domain": {
+          "tp": 2221,
+          "predicted": 120837,
+          "annotated": 3473,
+          "precision": 0.018380131913238496,
+          "recall": 0.6395047509357904,
+          "f1": 0.03573324752634543,
+          "proteins": 1085
+        }
+      },
+      "repeats": 1
+    },
+    "random": {
+      "chunk_lengths": {
+        "coil": {
+          "residues": 302855,
+          "mean": 8.859674453735352,
+          "median": 7.0
+        },
+        "helix": {
+          "residues": 102990,
+          "mean": 8.922425270080566,
+          "median": 8.0
+        },
+        "strand": {
+          "residues": 0,
+          "mean": null,
+          "median": null
+        },
+        "active_binding": {
+          "residues": 7437,
+          "mean": 9.00860595703125,
+          "median": 8.0
+        }
+      },
+      "boundaries": {
+        "secondary_structure": {
+          "tp": 129528,
+          "predicted": 806940,
+          "annotated": 202200,
+          "precision": 0.1605175105955833,
+          "recall": 0.640593471810089,
+          "f1": 0.2567096735834473,
+          "proteins": 774
+        },
+        "domain": {
+          "tp": 23177,
+          "predicted": 1208370,
+          "annotated": 34730,
+          "precision": 0.01918038349181128,
+          "recall": 0.667348114022459,
+          "f1": 0.037289035475826564,
+          "proteins": 1085
+        }
+      },
+      "repeats": 10
+    }
+  },
+  "probe_b": {},
+  "validation_proteins": 2498,
+  "annotation_release": "2026_04",
+  "corpus_sha256": "c598223900dea308fa70b509d2e27566a4a6e5128cb6ec02819269f625197ec2",
+  "device": "NVIDIA L40S",
+  "test_reserved": true
+}
