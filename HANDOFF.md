@@ -1,6 +1,41 @@
 # Reconstruction handoff
 
-## Latest handoff: protein benchmark and browser-only compute (2026-12-16 IST)
+## Latest handoff: Leaps 0–3 H-Net × MAMMAL protein and cross-modal DTI breakthroughs (2026-12-17 IST)
+
+All four research leaps completed on Modal L40S via hardened GitHub Actions workflows on `codex/esol-pilot`, preserving all reserved test splits (Swiss-Prot 1,249 test proteins; KIBA 211 test drugs + 23 test proteins / 24,263 test pairs). All numbers below are single-seed (`seed=19`), validation-only measurements.
+
+### Leap 0 — 20K Swiss-Prot probe fix (`Beta strand`) and statistical baselines
+- [Run 49871229907](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49871229907) · result commit `a193494` · [results/protein-probe-20k-v1.json](results/protein-probe-20k-v1.json) · cache `/data/swissprot-25k-val-features-v2.json`.
+- Fixing UniProt JSON `"Beta strand"` recovered **55,032 strand residues across 262 primary Pfam groups** (786 SS proteins, 0 conflicts; group-disjoint 80/20 split: 224 train / 55 eval groups).
+- Statistical baselines on the 193,448 masked validation residues: corpus unigram `4.18071`, corpus edge bigram `4.17720`, visible per-protein AA composition `4.14888`, combined `4.14669` BPR — confirming **>70% of the neural 20K gain (`4.06201`) is genuine contextual learning**.
+- Frozen 3-class SS3 linear probe (`no_skip` / `with_skip` Macro-F1): Uncompressed `0.5314` / `0.5568`; **Fixed 4.98× `0.5157` / `0.5523`** (97% of Uncompressed no-skip SS3 at 62% less VRAM; Helix F1 `0.5153` vs `0.4953`); Adaptive v1 `0.4638` / `0.5514` (clumped megachunks: mean 11.62 aa on strands); **BPE 2.58× `0.3762` / `0.5408`** (no-skip beta-strand F1 collapses to `0.0775`).
+
+### Leap 1 — Multi-scale local encoder (RF=15), hashed n-gram ablation, and vectorized global H-Net
+- [Run 49873266901](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49873266901) · result commit `29fd63e` · [results/protein-leap1-v1.json](results/protein-leap1-v1.json) · checkpoints `/data/checkpoints/leap1-v1/`.
+- 10,000 updates/arm on 25K Swiss-Prot (`protein_benchmark/leap1_run.py`, 23.5 min total for 4 arms + inline probes):
+  - `fixed_ms_plain` (RF=15 convs, no n-grams, 4.98×): Val BPR **`4.06368`**, no-skip BPR `4.07767`, `285.3s`, `1,249 MiB`, SS3 no-skip **`0.5190`** / with-skip `0.5689`.
+  - `fixed_ms_ngram` (+ hashed 2/3-mer + physicochemical 4-mer, 4.98×): Val BPR `4.06451`, `299.0s`, SS3 no-skip `0.5060` / with-skip `0.5535` → **continuous multi-scale convs beat hashed n-gram lookup tables on proteins**.
+  - `adaptive_hnet_v2` (vectorized global H-Net + split-vs-merge smooth dechunking + `max_span<=15` + n-grams, **5.05×**): Val BPR `4.06491`, `335.1s` (3.5× faster than v1), SS3 no-skip `0.5051` / with-skip **`0.5704`**, SS boundary F1 (±2) **`0.4375`** vs matched Random `0.3873` (+0.050) and BLT `entropy_blt` (`0.4096` at 4.40×, no-skip SS3 `0.4875`).
+
+### Leap 2 — Training-only structure-guided protein H-Net and strict `tol=0/1/2` boundary audit
+- [Run 49883119209](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49883119209) · result commit `d6064d4` · [results/protein-leap2-v1.json](results/protein-leap2-v1.json) · caches `/data/swissprot-25k-train-features-v2.json` (13,701 annotated / 7,267 SS train proteins) & `/data/checkpoints/leap2-v1/`.
+- 10,000 updates/arm (`use_ngrams=False`, **100% sequence-only at inference**, evaluated on unseen primary Pfam groups):
+  - `adaptive_unsupervised` (**5.01×**): Val BPR **`4.06301`** (first unsupervised adaptive win over `fixed_ms_plain` `4.06368` at matched 5× compression!), strict `tol=0` SS F1 `0.1416` > Fixed `0.1276`; 1-AA distant boundary Jaccard **`0.9986`**.
+  - `adaptive_struct_guided` (**7.77×**, `1,336 MiB`): Val BPR **`4.06356`** (still beats Fixed 5×!), repo-high with-skip SS3 **`0.5740`** (Helix F1 `0.5850`), **strict `tol=0` SS F1 `0.2041` (+60% over Fixed `0.1276`, +89% over Random `0.1078`)** and **`tol=1` SS F1 `0.3702` > Fixed `0.3516`**, and emergent biological resolution: **Active/Binding sites `7.76` aa vs Helices `9.96` aa** (22% finer on functional sites; Random flat `14.0–14.3` aa); 1-AA distant boundary Jaccard **`0.9938`**.
+  - Honest caveats: sparse structural BCE pulled compression to `7.77×`, lowering pure `no_skip` SS3 (`0.4624` vs Fixed `0.5191` at `4.98×`); ProteinGym DMS mirror fetched `0` assays due to HF filename mismatch (no ProteinGym scores claimed).
+
+### Leap 3 — Flagship Mini-MAMMAL-HNet (`[PROTEIN] <SEP> [LIGAND]` KIBA cold-split DTI)
+- [Run 49886826837](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49886826837) · result commit `14b8225` · [results/mammal-leap3-kiba-v1.json](results/mammal-leap3-kiba-v1.json) · cache `/data/kiba-leap3-cache.json` · checkpoints `/data/checkpoints/leap3-v1/`.
+- Full KIBA dataset (2,111 drugs × 229 kinases, 118,254 pairs) under strict entity-disjoint splits: 65,166 train / 13,022 `val_cold_drug` / 13,173 `val_cold_protein` / 2,630 `val_cold_both` / 24,263 reserved test. Matched 4.10M-param 4-layer Transformer, 10 epochs/arm on L40S (matched global ratio `3.86×`):
+  - `uncompressed_mammal` (`1.00× / 1.00×`): Best mean cold RMSE `0.7108` (d/p/b `0.6722 / 0.6945 / 0.7655`), `1,080s`, `2,304 MiB`.
+  - `fixed_uniform_5x` (`4.99× / 4.81×`): Best mean cold RMSE `0.7151` (cold-drug degrades to `0.6975`, cold-both `0.7844`), `612s`, `840 MiB`.
+  - **`adaptive_mammal_hnet`** (**ONE shared global router, zero per-modality rules**): **Emergently discovered `4.90–5.13× protein` vs `1.01–1.08× ligand` resolution across every epoch!** Best mean cold RMSE **`0.7092`** (beats both `uncompressed_mammal` and `fixed_uniform_5x`; cold-drug ep 8 `0.6640`, CI `0.7427`), `611s` (1.77× faster), `1,263 MiB` (45% less VRAM).
+  - **`heuristic_split_5x_1x`** (`4.99×` fixed protein + `1.00×` ligand): Best mean cold RMSE **`0.6832`** (cold-drug `0.6455`, cold-protein `0.6646`, cold-both `0.7284`, cold-both Pearson $r$ `0.5446` vs Uncompressed `0.4617`!), `551s` (2.0× faster), `976 MiB` (58% less VRAM).
+- **Unified scientific takeaway:** Balancing cross-modal sequence resolution (~5× motif-pooled protein + ~1× atom-level ligand) dramatically beats uncompressed MAMMAL-style self-attention on **accuracy, speed, and VRAM**, and a single global-budget H-Net discovers this asymmetry emergently. The remaining gap between `adaptive_mammal_hnet` (`0.7092`) and `heuristic_split_5x_1x` (`0.6832`) traces to from-scratch protein overfitting on 172 training kinases (`tr_mse=0.307` vs `0.316`), directly motivating **pretrained Leap 2 protein backbone transfer into Leap 3** + multi-seed replication before touching reserved test splits.
+
+---
+
+## Earlier handoff: protein benchmark and browser-only compute (2026-12-16 IST)
 
 **Read this before launching any new protein experiment.** The web-based ChatGPT/GitHub/Modal workflow is now operational; local Codex is optional. Unpushed local Codex commits may still exist; inspect and reconcile them before overwriting or rebasing any local work. Remote changes were merged in [PR #1](https://github.com/dineshdivi2/hnet-esol-pilot/pull/1); previous molecular and protein results were preserved.
 
