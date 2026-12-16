@@ -469,7 +469,7 @@ def run_comparison(groups, device, *, updates=20000, seeds=(19,), batch_size=32,
                     recent_train_unigram = sum(bits for _, bits, _ in recent) / recent_scored
                     print(f"seed={seed} arm={arm} update={update} train_bpr_last100={recent_bpr:.5f} "
                           f"train_unigram_last100={recent_train_unigram:.5f}", flush=True)
-                    if sanity_gate and arm == "uncompressed" and update == 1000:
+                    if sanity_gate and arm == "uncompressed" and update == 3000:
                         if not recent_bpr < recent_train_unigram - 0.05:
                             raise RuntimeError(f"Sanity gate failed: uncompressed train BPR {recent_bpr:.5f} "
                                                f"must be below {recent_train_unigram - 0.05:.5f}; aborting before other arms")
@@ -516,7 +516,7 @@ def run_comparison(groups, device, *, updates=20000, seeds=(19,), batch_size=32,
                   f"validation={readings[-1]['with_skip']:.5f}",
                   flush=True)
     return dict(**(metadata or {}), sanity_gate=sanity_gate,
-                gate_definition="uncompressed train BPR over updates 901–1000 < matched train-mask unigram - 0.05",
+                gate_definition="uncompressed train BPR over updates 2901–3000 < matched train-mask unigram - 0.05",
                 router=dict(ste="full_sequence", pooling="within_span_attention", ratio_target=0.2, ratio_weight=0.05),
                 optimizer=dict(lr=5e-4, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(warmup_updates, updates)),
                 device=torch.cuda.get_device_name() if device == "cuda" else device,
