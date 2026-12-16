@@ -14,9 +14,12 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 import tempfile
+import time
 from time import perf_counter
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import torch
@@ -61,8 +64,33 @@ LEAP2_TRAIN_ARMS = ("adaptive_unsupervised", "adaptive_struct_guided")
 AA_TO_ALPHA = str.maketrans(YEAST_ALPHABET, ALPHABET)
 
 
+def _fetch_json_polite(url, max_attempts=6):
+    for attempt in range(max_attempts):
+        try:
+            with urlopen(Request(url, headers={"Accept": "application/json",
+                                               "User-Agent": "hnet-protein-leap2/1"}), timeout=45) as resp:
+                release = resp.headers.get("X-UniProt-Release")
+                link = resp.headers.get("Link", "")
+                data = json.load(resp)
+                return release, link, data
+        except (HTTPError, URLError, TimeoutError) as exc:
+            code = exc.code if isinstance(exc, HTTPError) else None
+            if code is not None and code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(f"HTTP {code} fetching {url[:120]}") from None
+            if attempt == max_attempts - 1:
+                raise RuntimeError(f"Failed after {max_attempts} attempts ({exc}) for {url[:120]}") from None
+            wait = min(30.0, 2.0 ** (attempt + 1))
+            print(f"  UniProt retry {attempt + 1}/{max_attempts} after {wait:.0f}s ({exc})", flush=True)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def compact_train_annotations(train_pairs, cache_path, commit=None):
-    """Fetch and cache compact training-only SS/domain/site indices from UniProt (never touches val/test)."""
+    """Fetch and cache compact training-only SS/domain/site indices from UniProt (never touches val/test).
+
+    Uses sequential paginated search (size=500, ~55 requests instead of 426 parallel OR-queries)
+    to avoid UniProt HTTP 429 rate limits, then fills any remaining accessions politely.
+    """
     path = Path(cache_path)
     expected = {acc: seq.translate(str.maketrans(ALPHABET, YEAST_ALPHABET)) for acc, seq in train_pairs}
     schema_key = sorted(FEATURE_TYPES)
@@ -72,18 +100,60 @@ def compact_train_annotations(train_pairs, cache_path, commit=None):
         if cached.get("corpus_sha256") == DATA_SHA and cached.get("feature_types") == schema_key:
             return cached
 
-    accessions = sorted(expected)
-    batches = [accessions[i:i + 50] for i in range(0, len(accessions), 50)]
     compact = {}
     releases = set()
-    print(f"Fetching UniProt training annotations for {len(accessions)} proteins in {len(batches)} batches...", flush=True)
     t0 = perf_counter()
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for idx, (batch, (release, results)) in enumerate(zip(batches, pool.map(fetch_batch, batches)), 1):
+    fields = "accession,sequence,ft_helix,ft_strand,ft_turn,ft_domain,ft_act_site,ft_binding"
+    url = "https://rest.uniprot.org/uniprotkb/search?" + urlencode({
+        "query": "reviewed:true AND length:[256 TO 1024]",
+        "fields": fields,
+        "format": "json",
+        "size": 500,
+    })
+    print(f"Streaming UniProt training annotations for {len(expected)} proteins (size=500 pages)...", flush=True)
+    pages = 0
+    while url and len(compact) < len(expected) and pages < 65:
+        release, link, payload = _fetch_json_polite(url)
+        releases.add(release)
+        pages += 1
+        for item in payload.get("results", []):
+            a = item["primaryAccession"]
+            if a not in expected or a in compact:
+                continue
+            if item["sequence"]["value"] != expected[a]:
+                continue
+            feats = [f for f in item.get("features", []) if f["type"] in FEATURE_TYPES]
+            lab = label_features(len(expected[a]), feats)
+            sites = lab["site"].nonzero().flatten().tolist()
+            compact[a] = dict(
+                transitions=lab["transitions"],
+                domain=lab["domain"],
+                sites=sites,
+                has_ss=lab["has_ss"],
+                has_domain=lab["has_domain"],
+            )
+        if pages % 10 == 0 or len(compact) == len(expected):
+            print(f"  page {pages}: matched {len(compact)}/{len(expected)} train proteins in {perf_counter() - t0:.1f}s", flush=True)
+        nxt = re.search(r'<([^>]+)>;\s*rel="next"', link)
+        url = nxt.group(1) if nxt else None
+        time.sleep(0.15)
+
+    missing = sorted(set(expected) - set(compact))
+    if missing:
+        print(f"Fetching {len(missing)} remaining train accessions politely in batches of 40...", flush=True)
+        for off in range(0, len(missing), 40):
+            batch = missing[off:off + 40]
+            b_url = "https://rest.uniprot.org/uniprotkb/search?" + urlencode({
+                "query": "(" + " OR ".join("accession:" + a for a in batch) + ")",
+                "fields": fields,
+                "format": "json",
+                "size": len(batch),
+            })
+            release, _, payload = _fetch_json_polite(b_url)
             releases.add(release)
-            for item in results:
+            for item in payload.get("results", []):
                 a = item["primaryAccession"]
-                if a not in expected:
+                if a not in expected or a in compact:
                     continue
                 if item["sequence"]["value"] != expected[a]:
                     continue
@@ -97,8 +167,7 @@ def compact_train_annotations(train_pairs, cache_path, commit=None):
                     has_ss=lab["has_ss"],
                     has_domain=lab["has_domain"],
                 )
-            if idx % 100 == 0 or idx == len(batches):
-                print(f"  fetched {idx}/{len(batches)} batches ({len(compact)} proteins) in {perf_counter() - t0:.1f}s", flush=True)
+            time.sleep(0.25)
 
     cached = dict(
         corpus_sha256=DATA_SHA,
@@ -113,7 +182,8 @@ def compact_train_annotations(train_pairs, cache_path, commit=None):
     tmp.replace(path)
     if commit is not None:
         commit()
-    print(f"Cached compact train annotations: {cached['annotated_count']} annotated ({cached['ss_count']} SS)", flush=True)
+    print(f"Cached compact train annotations: {len(compact)}/{len(expected)} proteins, "
+          f"{cached['annotated_count']} annotated ({cached['ss_count']} SS) in {perf_counter() - t0:.1f}s", flush=True)
     return cached
 
 
