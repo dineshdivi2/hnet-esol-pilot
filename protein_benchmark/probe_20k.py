@@ -80,6 +80,7 @@ def annotations(records, path, commit=None):
     path = Path(path)
     expected = {r["accession"]: r["original"] for r in records}
     if path.exists():
+        print(f"Reusing annotation cache: {path}", flush=True)
         cached = json.loads(path.read_text())
         if cached["corpus_sha256"] != DATA_SHA or set(cached["entries"]) != set(expected):
             raise ValueError("Annotation cache does not match pinned validation accessions")
@@ -151,26 +152,105 @@ def annotated_records(records, entries):
     result = []
     for r in records:
         annotation = label_features(len(r["sequence"]), entries[r["accession"]]["features"])
-        if annotation["has_ss"] or annotation["has_domain"]:
-            result.append(dict(r, **annotation))
+        result.append(dict(r, **annotation))
     return result
 
 
-def probe_split(records):
-    # Domain-only entries are eligible for A, but do not supply secondary-structure labels for B.
-    eligible = [r for r in records if r["has_ss"]]
+def group_class_counts(records):
     groups = defaultdict(list)
-    for r in eligible:
-        groups[r["group"]].append(r["accession"])
+    counts = defaultdict(lambda: [0, 0, 0])
+    for r in records:
+        if not r["has_ss"]:
+            continue
+        key = r["group"]
+        groups[key].append(r["accession"])
+        valid = r["labels"][r["labels"] >= 0]
+        counts[key] = [a + b for a, b in zip(counts[key], torch.bincount(valid, minlength=3).tolist())]
+    return groups, counts
+
+
+def annotation_diagnostics(records):
+    groups, counts = group_class_counts(records)
+    totals = [sum(c[i] for c in counts.values()) for i in range(3)]
+    support = [sum(c[i] > 0 for c in counts.values()) for i in range(3)]
+    return dict(validation_proteins=len(records),
+                annotated_proteins=sum(r["has_ss"] or r["has_domain"] for r in records),
+                ss_proteins=sum(r["has_ss"] for r in records),
+                domain_proteins=sum(r["has_domain"] for r in records),
+                active_binding_proteins=sum(bool(r["site"].any()) for r in records),
+                conflicting_ss_residues=sum(int((r["labels"] < 0).sum()) for r in records),
+                per_class_residue_counts=dict(zip(CLASSES, totals)),
+                per_class_group_counts=dict(zip(CLASSES, support)),
+                ss_primary_groups=len(groups))
+
+
+def probe_split(records):
+    """Find a deterministic group-disjoint split with all classes in both partitions."""
+    groups, counts = group_class_counts(records)
     keys = sorted(groups)
-    random.Random(SEED).shuffle(keys)
-    if len(keys) < 2:
-        raise ValueError("Need at least two disjoint annotation groups")
-    target = .2 * len(eligible)
-    n = min(range(1, len(keys)), key=lambda i: abs(sum(len(groups[k]) for k in keys[:i]) - target))
-    eval_ids = {a for k in keys[:n] for a in groups[k]}
-    train_ids = {r["accession"] for r in eligible} - eval_ids
-    return train_ids, eval_ids
+    total = [sum(counts[k][i] for k in keys) for i in range(3)]
+    support = [sum(counts[k][i] > 0 for k in keys) for i in range(3)]
+    missing = [f"{name}: {n} groups" for name, n in zip(CLASSES, support) if n < 2]
+    if missing:
+        return None, None, "Insufficient group support: " + ", ".join(missing)
+    n_proteins = sum(map(len, groups.values()))
+    best = None
+    def consider(selected, n, c):
+        nonlocal best
+        if not all(0 < c[i] < total[i] for i in range(3)):
+            return
+        # Integer distance to 20%, then lexicographic group IDs.
+        distance = abs(5 * n - n_proteins)
+        if best is None or distance <= best[0]:
+            candidate = (distance, tuple(sorted(selected)))
+            if best is None or candidate < best:
+                best = candidate
+
+    # Exact feasibility witness: any valid eval set contains a cover of <=3
+    # groups (one per class), and removing other groups preserves train coverage.
+    # Only up to 7 distinct nonzero class-presence masks exist. At most two
+    # representatives per mask suffice: selecting duplicates never adds coverage.
+    from itertools import combinations
+    by_mask = defaultdict(list)
+    for k in keys:
+        by_mask[tuple(v > 0 for v in counts[k])].append(k)
+    representatives = [min(ks, key=lambda k: (len(groups[k]), k)) for ks in by_mask.values()]
+    for size in (1, 2, 3):
+        for selected in combinations(sorted(representatives), size):
+            c = [sum(counts[k][i] for k in selected) for i in range(3)]
+            n = sum(len(groups[k]) for k in selected)
+            consider(selected, n, c)
+    if best is None:
+        return None, None, "No group-disjoint partition covers all three classes on both sides"
+
+    witness = best[1]
+    rng = random.Random(SEED)
+    for _ in range(500):
+        order = keys.copy()
+        rng.shuffle(order)
+        # Evaluate all prefixes; also grow a valid witness toward 20%.
+        for prefix in ((), witness):
+            selected = list(prefix)
+            used = set(prefix)
+            c = [sum(counts[k][i] for k in prefix) for i in range(3)]
+            n = sum(len(groups[k]) for k in prefix)
+            for k in order:
+                if k in used:
+                    continue
+                next_c = [a + b for a, b in zip(c, counts[k])]
+                if any(next_c[i] >= total[i] for i in range(3)):
+                    if prefix:
+                        continue
+                    break
+                selected.append(k)
+                c = next_c
+                n += len(groups[k])
+                consider(selected, n, c)
+                if prefix and 5 * n >= n_proteins:
+                    break
+    eval_ids = {a for k in best[1] for a in groups[k]}
+    train_ids = {a for ids in groups.values() for a in ids} - eval_ids
+    return train_ids, eval_ids, None
 
 
 @torch.no_grad()
@@ -309,34 +389,57 @@ def linear_probe(records, features, train_ids, eval_ids, device, epochs=15):
 
 
 def run_probes(records, checkpoint_dir, device, epochs=15):
-    train_ids, eval_ids = probe_split(records)
+    diagnostics = annotation_diagnostics(records)
+    print("Annotation diagnostics: " + json.dumps(diagnostics, sort_keys=True), flush=True)
+    train_ids, eval_ids, reason = probe_split(records)
+    feasible = reason is None
     group = {r["accession"]: r["group"] for r in records}
-    assert not ({group[a] for a in train_ids} & {group[a] for a in eval_ids})
+    split = None
+    if feasible:
+        assert not ({group[a] for a in train_ids} & {group[a] for a in eval_ids})
+        def class_counts(ids):
+            return dict(zip(CLASSES, [sum(int((r["labels"] == i).sum()) for r in records
+                                         if r["accession"] in ids) for i in range(3)]))
+        split = dict(train=sorted(train_ids), eval=sorted(eval_ids),
+                     train_groups=len({group[a] for a in train_ids}),
+                     eval_groups=len({group[a] for a in eval_ids}),
+                     eval_fraction=len(eval_ids) / (len(train_ids) + len(eval_ids)),
+                     train_class_counts=class_counts(train_ids), eval_class_counts=class_counts(eval_ids))
+        print("Probe B split: " + json.dumps({k: v for k, v in split.items() if k not in ("train", "eval")}), flush=True)
+    else:
+        print("Probe B infeasible: " + reason, flush=True)
+    eligible = [r for r in records if r["has_ss"] or r["has_domain"]]
     root = Path(checkpoint_dir)
-    tokenizer = Tokenizer.from_file(str(root / "swissprot-25k-bpe-seed19.tokenizer.json"))
     probe_a, probe_b = {}, {}
-    for arm in ARMS:
-        start = time.perf_counter()
+    # Complete A independently, before any linear classifier or BPE load.
+    for arm in ("fixed", "adaptive"):
         model = ProteinEncoder(4096).to(device)
         path = root / f"swissprot-25k-{arm}-seed19-update20000.pt"
         model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
-        features, sizes = extract(model, records, arm, tokenizer, device)
-        del model
-        if arm in ("adaptive", "fixed"):
-            probe_a[arm] = audit(records, {a: [s] for a, s in sizes.items()})
-            if arm == "adaptive":
-                probe_a["random"] = audit(records, random_chunks(records, sizes), repeats=10)
-        probe_b[arm] = linear_probe(records, features, train_ids, eval_ids, device, epochs=epochs)
-        probe_b[arm]["checkpoint"] = str(path)
-        probe_b[arm]["seconds"] = time.perf_counter() - start
-        del features
-        print(f"Frozen {arm}: macro-F1={probe_b[arm]['macro_f1']:.5f}", flush=True)
-    return dict(seed=SEED, annotated_proteins=len(records), ss_proteins=sum(r["has_ss"] for r in records),
-                domain_proteins=sum(r["has_domain"] for r in records),
-                conflicting_ss_residues=sum(int((r["labels"] < 0).sum()) for r in records),
-                split=dict(train=sorted(train_ids), eval=sorted(eval_ids),
-                           train_groups=len({group[a] for a in train_ids}),
-                           eval_groups=len({group[a] for a in eval_ids})),
+        features, sizes = extract(model, eligible, arm, None, device)
+        del model, features
+        probe_a[arm] = audit(eligible, {a: [s] for a, s in sizes.items()})
+        if arm == "adaptive":
+            probe_a["random"] = audit(eligible, random_chunks(eligible, sizes), repeats=10)
+    print("Probe A completed", flush=True)
+    if feasible:
+        tokenizer = Tokenizer.from_file(str(root / "swissprot-25k-bpe-seed19.tokenizer.json"))
+        ss_records = [r for r in eligible if r["has_ss"]]
+        for arm in ARMS:
+            start = time.perf_counter()
+            model = ProteinEncoder(4096).to(device)
+            path = root / f"swissprot-25k-{arm}-seed19-update20000.pt"
+            model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
+            features, _ = extract(model, ss_records, arm, tokenizer, device)
+            del model
+            probe_b[arm] = linear_probe(ss_records, features, train_ids, eval_ids, device, epochs=epochs)
+            probe_b[arm]["checkpoint"] = str(path)
+            probe_b[arm]["seconds"] = time.perf_counter() - start
+            del features
+            print(f"Frozen {arm}: macro-F1={probe_b[arm]['macro_f1']:.5f}", flush=True)
+    return dict(seed=SEED, **{k: diagnostics[k] for k in ("annotated_proteins", "ss_proteins", "domain_proteins", "conflicting_ss_residues")},
+                annotation_diagnostics=diagnostics, split=split,
+                probe_b_status="completed" if feasible else "infeasible", probe_b_reason=reason,
                 settings=dict(encoder_frozen=True, representation="decoded_no_skip before decoder_norm",
                               unmasked=True, epochs=epochs, lr=.001, batch_residues=4096,
                               secondary_structure="coil/other includes unannotated residues of SS-annotated proteins; conflicting labels excluded",
@@ -357,6 +460,9 @@ def print_summary(result):
         boundaries = [" / ".join(fmt(row["boundaries"][k][m]) for m in ("f1", "recall"))
                       for k in ("secondary_structure", "domain")]
         print("| " + " | ".join([arm, *lengths, *boundaries]) + " |")
+    if result["probe_b_status"] == "infeasible":
+        print("Probe B infeasible: " + result["probe_b_reason"])
+        return
     print("\n| Arm | Macro-F1 | Coil acc | Helix acc | Strand acc |")
     print("| --- | ---: | ---: | ---: | ---: |")
     for arm, row in result["probe_b"].items():
@@ -385,6 +491,21 @@ def preflight():
     assert annotated[0]["domain"] == [4, 28] and annotated[0]["site"].sum() == 1
     assert matched_boundaries([1, 2, 10], [2, 12]) == (2, 3, 2)
     assert not annotated[-1]["has_ss"] and annotated[-1]["has_domain"]
+    def rare_case(strand_groups):
+        return [dict(r, group=f"pfam:rare-{i}", **label_features(len(r["sequence"]),
+                     [feature("Helix", 3, 10), feature("Domain", 5, 28)] +
+                     ([feature("Strand", 16, 21)] if i < strand_groups else [])))
+                for i, r in enumerate(records)]
+    rare = rare_case(2)
+    train, eval_ids, reason = probe_split(rare)
+    assert reason is None and (train, eval_ids, reason) == probe_split(rare)
+    assert not (train & eval_ids) and len(eval_ids) == 2
+    for ids in (train, eval_ids):
+        assert all(any(bool((r["labels"] == i).any()) for r in rare if r["accession"] in ids)
+                   for i in range(3))
+    infeasible = rare_case(1)
+    train, eval_ids, reason = probe_split(infeasible)
+    assert train is None and eval_ids is None and "strand" in reason
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         tokenizer = Tokenizer(models.BPE(unk_token="[UNK]"))
@@ -400,6 +521,12 @@ def preflight():
         assert "synthetic-9" not in result["split"]["train"] + result["split"]["eval"]
         atomic_json(root / "result.json", result)
         print_summary(result)
+        partial = run_probes(infeasible, root, "cpu", epochs=15)
+        assert partial["probe_b_status"] == "infeasible" and not partial["probe_b"]
+        assert set(partial["probe_a"]) == {"adaptive", "fixed", "random"}
+        assert partial["annotation_diagnostics"]["per_class_group_counts"]["strand"] == 1
+        atomic_json(root / "infeasible.json", partial)
+        print_summary(partial)
     print("Synthetic CPU preflight passed (all four checkpoint loads, both probes).", flush=True)
 
 
