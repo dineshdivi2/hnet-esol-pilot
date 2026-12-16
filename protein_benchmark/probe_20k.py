@@ -1,11 +1,12 @@
 """Frozen 20K checkpoint probes; no encoder training, no test-set access."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import random
 import tempfile
@@ -20,12 +21,12 @@ from torch.nn.utils.rnn import pad_sequence
 from tokenizers import Tokenizer, models, trainers
 
 from protein_benchmark.scale_run import (
-    ALPHABET, ARMS, IDS, PAD, YEAST_ALPHABET, ProteinEncoder, load_swissprot, piece_batch,
+    ALPHABET, ARMS, IDS, PAD, YEAST_ALPHABET, ProteinEncoder, load_swissprot, piece_batch, span_mask_batch,
 )
 
 CLASSES = ("coil", "helix", "strand")
 FIELDS = "accession,sequence,ft_helix,ft_strand,ft_turn,ft_domain,ft_act_site,ft_binding"
-FEATURE_TYPES = {"Helix", "Strand", "Turn", "Domain", "Active site", "Binding site"}
+FEATURE_TYPES = {"Helix", "Beta strand", "Strand", "Turn", "Domain", "Active site", "Binding site"}
 DATA_SHA = "c598223900dea308fa70b509d2e27566a4a6e5128cb6ec02819269f625197ec2"
 SEED = 19
 
@@ -79,11 +80,13 @@ def fetch_batch(accessions):
 def annotations(records, path, commit=None):
     path = Path(path)
     expected = {r["accession"]: r["original"] for r in records}
+    expected_types = sorted(FEATURE_TYPES)
     if path.exists():
         print(f"Reusing annotation cache: {path}", flush=True)
         cached = json.loads(path.read_text())
-        if cached["corpus_sha256"] != DATA_SHA or set(cached["entries"]) != set(expected):
-            raise ValueError("Annotation cache does not match pinned validation accessions")
+        if (cached["corpus_sha256"] != DATA_SHA or set(cached["entries"]) != set(expected)
+                or cached.get("feature_types") != expected_types):
+            raise ValueError("Annotation cache does not match pinned validation accessions or feature schema")
     else:
         accessions = sorted(expected)
         batches = [accessions[i:i + 40] for i in range(0, len(accessions), 40)]
@@ -103,7 +106,8 @@ def annotations(records, path, commit=None):
                     raise ValueError("Missing annotation accession(s): " + ", ".join(sorted(set(batch) - entries.keys())))
         if len(releases) != 1:
             raise ValueError("UniProt release changed during annotation fetch")
-        cached = dict(corpus_sha256=DATA_SHA, release=next(iter(releases)), entries=entries)
+        cached = dict(corpus_sha256=DATA_SHA, release=next(iter(releases)),
+                      feature_types=expected_types, entries=entries)
         atomic_json(path, cached)
         if commit:
             commit()
@@ -130,7 +134,7 @@ def label_features(length, features):
         if not isinstance(a, int) or not isinstance(b, int) or not 1 <= a <= b <= length:
             continue
         kind = f["type"]
-        if kind in ("Helix", "Strand"):
+        if kind in ("Helix", "Beta strand", "Strand"):
             (helix if kind == "Helix" else strand)[a - 1:b] = True
             has_ss = True
         elif kind == "Domain":
@@ -253,11 +257,96 @@ def probe_split(records):
     return train_ids, eval_ids, None
 
 
+def statistical_baselines(train_records, val_records, mask_seed=173, prior_strength=30.0):
+    """Decompose masked-span validation BPR into corpus unigram, edge n-grams, and per-protein composition."""
+    n_alpha = len(ALPHABET)
+    unigram_counts = [1.0] * n_alpha
+    left_bigram = [[0.0] * n_alpha for _ in range(n_alpha)]
+    right_bigram = [[0.0] * n_alpha for _ in range(n_alpha)]
+    for _, seq in train_records:
+        ids = [IDS[c] for c in seq]
+        for idx in ids:
+            unigram_counts[idx] += 1.0
+        for a, b in zip(ids, ids[1:]):
+            left_bigram[a][b] += 1.0
+            right_bigram[b][a] += 1.0
+    total_uni = sum(unigram_counts)
+    p_uni = [c / total_uni for c in unigram_counts]
+
+    def smooth_row(row, alpha=20.0):
+        s = sum(row) + alpha
+        return [(row[i] + alpha * p_uni[i]) / s for i in range(n_alpha)]
+
+    p_left = [smooth_row(row) for row in left_bigram]
+    p_right = [smooth_row(row) for row in right_bigram]
+
+    masked_inputs, targets = span_mask_batch(val_records, mask_seed)
+    uni_bits = edge_bits = comp_bits = combined_bits = 0.0
+    scored = edge_positions = 0
+    for masked, target_row in zip(masked_inputs, targets):
+        length = len(masked)
+        vis_counts = [0.0] * n_alpha
+        for ch in masked:
+            if ch != "?":
+                vis_counts[IDS[ch]] += 1.0
+        vis_total = sum(vis_counts)
+        denom = vis_total + prior_strength
+        p_comp = [(vis_counts[i] + prior_strength * p_uni[i]) / denom for i in range(n_alpha)]
+        for pos in range(length):
+            y = int(target_row[pos].item())
+            if y == -100:
+                continue
+            scored += 1
+            uni_bits += -math.log2(p_uni[y])
+            comp_bits += -math.log2(p_comp[y])
+            left_vis = masked[pos - 1] if pos > 0 and masked[pos - 1] != "?" else None
+            right_vis = masked[pos + 1] if pos + 1 < length and masked[pos + 1] != "?" else None
+            if left_vis is not None and right_vis is not None:
+                edge_positions += 1
+                p_edge = 0.5 * (p_left[IDS[left_vis]][y] + p_right[IDS[right_vis]][y])
+            elif left_vis is not None:
+                edge_positions += 1
+                p_edge = p_left[IDS[left_vis]][y]
+            elif right_vis is not None:
+                edge_positions += 1
+                p_edge = p_right[IDS[right_vis]][y]
+            else:
+                p_edge = p_uni[y]
+            edge_bits += -math.log2(p_edge)
+            # Combine per-protein composition with flanking bigram ratio (clipped to valid prob via renormalized blend).
+            if left_vis is not None or right_vis is not None:
+                p_l = p_left[IDS[left_vis]] if left_vis is not None else None
+                p_r = p_right[IDS[right_vis]] if right_vis is not None else None
+                unnorm = []
+                for k in range(n_alpha):
+                    ratio = 1.0
+                    if p_l is not None:
+                        ratio *= p_l[k] / p_uni[k]
+                    if p_r is not None:
+                        ratio *= p_r[k] / p_uni[k]
+                    unnorm.append(p_comp[k] * ratio)
+                z = sum(unnorm)
+                p_comb = unnorm[y] / z
+            else:
+                p_comb = p_comp[y]
+            combined_bits += -math.log2(p_comb)
+    return dict(
+        scored_residues=scored,
+        edge_residues=edge_positions,
+        edge_fraction=edge_positions / scored if scored else 0.0,
+        prior_strength=prior_strength,
+        corpus_unigram_bpr=uni_bits / scored,
+        corpus_edge_bigram_bpr=edge_bits / scored,
+        protein_composition_bpr=comp_bits / scored,
+        composition_plus_edge_bigram_bpr=combined_bits / scored,
+    )
+
+
 @torch.no_grad()
 def extract(model, records, arm, tokenizer, device, batch_size=16):
     model.eval()
     model.requires_grad_(False)
-    features, sizes = {}, {}
+    features_no_skip, features_with_skip, sizes = {}, {}, {}
     captures = []
     hook = model.decoder.register_forward_hook(lambda module, args, output: captures.append(output))
     try:
@@ -273,15 +362,17 @@ def extract(model, records, arm, tokenizer, device, batch_size=16):
                 _, _, spans = model(tokens, lengths, arm, pieces)
             # Decoder invocation 0 is decoded_no_skip; invocation 1 includes the local skip.
             assert len(captures) == 2 and captures[0].shape == (*tokens.shape, 256)
+            assert captures[1].shape == (*tokens.shape, 256)
             for j, r in enumerate(batch):
                 a, length = r["accession"], lengths[j]
                 sizes[a] = spans[j].cpu().tolist()
                 assert sum(sizes[a]) == length and min(sizes[a]) > 0
                 if r["has_ss"]:
-                    features[a] = captures[0][j, :length].detach().to("cpu", torch.float16)
+                    features_no_skip[a] = captures[0][j, :length].detach().to("cpu", torch.float16)
+                    features_with_skip[a] = captures[1][j, :length].detach().to("cpu", torch.float16)
     finally:
         hook.remove()
-    return features, sizes
+    return features_no_skip, features_with_skip, sizes
 
 
 def matched_boundaries(pred, truth, tolerance=2):
@@ -410,14 +501,14 @@ def run_probes(records, checkpoint_dir, device, epochs=15):
         print("Probe B infeasible: " + reason, flush=True)
     eligible = [r for r in records if r["has_ss"] or r["has_domain"]]
     root = Path(checkpoint_dir)
-    probe_a, probe_b = {}, {}
+    probe_a, probe_b, probe_b_with_skip = {}, {}, {}
     # Complete A independently, before any linear classifier or BPE load.
     for arm in ("fixed", "adaptive"):
         model = ProteinEncoder(4096).to(device)
         path = root / f"swissprot-25k-{arm}-seed19-update20000.pt"
         model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
-        features, sizes = extract(model, eligible, arm, None, device)
-        del model, features
+        features_ns, features_ws, sizes = extract(model, eligible, arm, None, device)
+        del model, features_ns, features_ws
         probe_a[arm] = audit(eligible, {a: [s] for a, s in sizes.items()})
         if arm == "adaptive":
             probe_a["random"] = audit(eligible, random_chunks(eligible, sizes), repeats=10)
@@ -430,23 +521,28 @@ def run_probes(records, checkpoint_dir, device, epochs=15):
             model = ProteinEncoder(4096).to(device)
             path = root / f"swissprot-25k-{arm}-seed19-update20000.pt"
             model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
-            features, _ = extract(model, ss_records, arm, tokenizer, device)
+            features_ns, features_ws, _ = extract(model, ss_records, arm, tokenizer, device)
             del model
-            probe_b[arm] = linear_probe(ss_records, features, train_ids, eval_ids, device, epochs=epochs)
+            probe_b[arm] = linear_probe(ss_records, features_ns, train_ids, eval_ids, device, epochs=epochs)
             probe_b[arm]["checkpoint"] = str(path)
             probe_b[arm]["seconds"] = time.perf_counter() - start
-            del features
-            print(f"Frozen {arm}: macro-F1={probe_b[arm]['macro_f1']:.5f}", flush=True)
+            start_ws = time.perf_counter()
+            probe_b_with_skip[arm] = linear_probe(ss_records, features_ws, train_ids, eval_ids, device, epochs=epochs)
+            probe_b_with_skip[arm]["checkpoint"] = str(path)
+            probe_b_with_skip[arm]["seconds"] = time.perf_counter() - start_ws
+            del features_ns, features_ws
+            print(f"Frozen {arm}: no_skip macro-F1={probe_b[arm]['macro_f1']:.5f} | "
+                  f"with_skip macro-F1={probe_b_with_skip[arm]['macro_f1']:.5f}", flush=True)
     return dict(seed=SEED, **{k: diagnostics[k] for k in ("annotated_proteins", "ss_proteins", "domain_proteins", "conflicting_ss_residues")},
                 annotation_diagnostics=diagnostics, split=split,
                 probe_b_status="completed" if feasible else "infeasible", probe_b_reason=reason,
-                settings=dict(encoder_frozen=True, representation="decoded_no_skip before decoder_norm",
+                settings=dict(encoder_frozen=True, representation="decoded_no_skip and decoded_with_skip before decoder_norm",
                               unmasked=True, epochs=epochs, lr=.001, batch_residues=4096,
-                              secondary_structure="coil/other includes unannotated residues of SS-annotated proteins; conflicting labels excluded",
+                              secondary_structure="coil/other includes unannotated residues of SS-annotated proteins; conflicting labels excluded; Beta strand mapped to strand",
                               group="pinned primary Pfam, family or accession fallback",
                               boundary_tolerance=2, boundary_matching="one-to-one micro",
                               random_repeats=10, chunk_length="residue-weighted"),
-                probe_a=probe_a, probe_b=probe_b)
+                probe_a=probe_a, probe_b=probe_b, probe_b_with_skip=probe_b_with_skip)
 
 
 def print_summary(result):
@@ -481,7 +577,7 @@ def preflight():
         a = f"synthetic-{i}"
         sequence = "".join(rng.choices(ALPHABET, k=40 + i))
         records.append(dict(accession=a, sequence=sequence, group=f"pfam:{i // 2}"))
-        features = [feature("Helix", 3, 10), feature("Strand", 16, 21),
+        features = [feature("Helix", 3, 10), feature("Beta strand", 16, 21),
                     feature("Domain", 5, 28), feature("Active site", 17, 17)]
         if i == 9:
             features = [feature("Domain", 5, 28)]
@@ -491,10 +587,14 @@ def preflight():
     assert annotated[0]["domain"] == [4, 28] and annotated[0]["site"].sum() == 1
     assert matched_boundaries([1, 2, 10], [2, 12]) == (2, 3, 2)
     assert not annotated[-1]["has_ss"] and annotated[-1]["has_domain"]
+    pairs = [(r["accession"], r["sequence"]) for r in records]
+    stats = statistical_baselines(pairs[:6], pairs[6:])
+    assert all(math.isfinite(stats[k]) and stats[k] > 0 for k in (
+        "corpus_unigram_bpr", "corpus_edge_bigram_bpr", "protein_composition_bpr", "composition_plus_edge_bigram_bpr"))
     def rare_case(strand_groups):
         return [dict(r, group=f"pfam:rare-{i}", **label_features(len(r["sequence"]),
                      [feature("Helix", 3, 10), feature("Domain", 5, 28)] +
-                     ([feature("Strand", 16, 21)] if i < strand_groups else [])))
+                     ([feature("Beta strand", 16, 21)] if i < strand_groups else [])))
                 for i, r in enumerate(records)]
     rare = rare_case(2)
     train, eval_ids, reason = probe_split(rare)
@@ -516,8 +616,10 @@ def preflight():
             torch.save(ProteinEncoder(4096).state_dict(), root / f"swissprot-25k-{arm}-seed19-update20000.pt")
         result = run_probes(annotated, root, "cpu", epochs=15)
         assert set(result["probe_b"]) == set(ARMS)
+        assert set(result["probe_b_with_skip"]) == set(ARMS)
         assert set(result["probe_a"]) == {"adaptive", "fixed", "random"}
         assert all(0 <= r["macro_f1"] <= 1 for r in result["probe_b"].values())
+        assert all(0 <= r["macro_f1"] <= 1 for r in result["probe_b_with_skip"].values())
         assert "synthetic-9" not in result["split"]["train"] + result["split"]["eval"]
         atomic_json(root / "result.json", result)
         print_summary(result)

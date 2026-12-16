@@ -17,16 +17,22 @@ image = (modal.Image.debian_slim(python_version="3.11")
               volumes={"/data": volume}, timeout=900, retries=0, max_containers=1)
 def run_gpu():
     import torch
-    from protein_benchmark.probe_20k import annotations, annotated_records, run_probes, validation_records
+    from protein_benchmark.probe_20k import (
+        annotations, annotated_records, run_probes, statistical_baselines, validation_records,
+    )
+    from protein_benchmark.scale_run import load_swissprot
 
     torch.set_num_threads(4)
+    groups, _ = load_swissprot("/data/swissprot-25k.tsv")
+    baselines = statistical_baselines(groups["train"], groups["validation"])
+    print("Statistical baselines: " + json.dumps(baselines, sort_keys=True), flush=True)
     records = validation_records("/data/swissprot-25k.tsv")
-    cache = annotations(records, "/data/swissprot-25k-val-features.json", commit=volume.commit)
+    cache = annotations(records, "/data/swissprot-25k-val-features-v2.json", commit=volume.commit)
     labeled = annotated_records(records, cache["entries"])
     result = run_probes(labeled, "/data/checkpoints/20k-v1", "cuda")
     result.update(validation_proteins=len(records), annotation_release=cache["release"],
                   corpus_sha256=cache["corpus_sha256"], device=torch.cuda.get_device_name(),
-                  test_reserved=True)
+                  statistical_baselines=baselines, test_reserved=True)
     return result
 
 
@@ -51,8 +57,11 @@ def main(output: str = "results/protein-probe-20k-v1.json"):
     if result["probe_b_status"] == "infeasible":
         print("Probe B infeasible: " + result["probe_b_reason"])
         return
-    print("\n| Arm | Macro-F1 | Coil acc | Helix acc | Strand acc |")
-    print("| --- | ---: | ---: | ---: | ---: |")
+    print("\n| Arm | No-skip F1 | With-skip F1 | No-skip Coil/Helix/Strand acc |")
+    print("| --- | ---: | ---: | --- |")
     for arm, row in result["probe_b"].items():
-        print("| " + " | ".join([arm, fmt(row["macro_f1"]),
-                    *[fmt(row["per_class_accuracy"][k]) for k in ("coil", "helix", "strand")]]) + " |")
+        ws = result.get("probe_b_with_skip", {}).get(arm, {})
+        accs = "/".join(fmt(row["per_class_accuracy"][k]) for k in ("coil", "helix", "strand"))
+        print(f"| {arm} | {fmt(row['macro_f1'])} | {fmt(ws.get('macro_f1'))} | {accs} |")
+    if "statistical_baselines" in result:
+        print("\nStatistical baselines:", json.dumps(result["statistical_baselines"], sort_keys=True))
