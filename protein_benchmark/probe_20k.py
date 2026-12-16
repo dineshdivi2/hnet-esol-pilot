@@ -6,7 +6,6 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
-import math
 from pathlib import Path
 import random
 import tempfile
@@ -116,6 +115,8 @@ def annotations(records, path, commit=None):
 def label_features(length, features):
     """UniProt locations are 1-based inclusive; cuts are 0-based starts of next chunk."""
     labels = torch.zeros(length, dtype=torch.long)
+    helix = torch.zeros(length, dtype=torch.bool)
+    strand = torch.zeros(length, dtype=torch.bool)
     site = torch.zeros(length, dtype=torch.bool)
     domain = set()
     has_ss = has_domain = False
@@ -129,18 +130,19 @@ def label_features(length, features):
             continue
         kind = f["type"]
         if kind in ("Helix", "Strand"):
-            value = 1 if kind == "Helix" else 2
-            region = labels[a - 1:b]
-            if ((region != 0) & (region != value)).any():
-                raise ValueError("Conflicting helix/strand annotation")
-            region.fill_(value)
+            (helix if kind == "Helix" else strand)[a - 1:b] = True
             has_ss = True
         elif kind == "Domain":
             has_domain = True
             domain.update(p for p in (a - 1, b) if 0 < p < length)
         elif kind in ("Active site", "Binding site"):
             site[a - 1:b] = True
-    transitions = (labels[1:] != labels[:-1]).nonzero().flatten().add(1).tolist()
+    labels[helix] = 1
+    labels[strand] = 2
+    conflict = helix & strand
+    labels[conflict] = -1  # omit contradictory evidence, rather than inventing a class
+    has_ss = bool((labels > 0).any())
+    transitions = ((labels[1:] != labels[:-1]) & (labels[1:] >= 0) & (labels[:-1] >= 0)).nonzero().flatten().add(1).tolist()
     return dict(labels=labels, site=site, domain=sorted(domain), transitions=transitions,
                 has_ss=has_ss, has_domain=has_domain)
 
@@ -270,8 +272,10 @@ def random_chunks(records, adaptive, repeats=10):
 def linear_probe(records, features, train_ids, eval_ids, device, epochs=15):
     def stack(ids):
         rows = [r for r in records if r["accession"] in ids]
-        return (torch.cat([features[r["accession"]] for r in rows]).to(device),
-                torch.cat([r["labels"] for r in rows]).to(device))
+        x = torch.cat([features[r["accession"]] for r in rows])
+        y = torch.cat([r["labels"] for r in rows])
+        valid = y >= 0
+        return x[valid].to(device), y[valid].to(device)
     x, y = stack(train_ids)
     vx, vy = stack(eval_ids)
     if not all(torch.bincount(t, minlength=3).min().item() > 0 for t in (y, vy)):
@@ -329,12 +333,13 @@ def run_probes(records, checkpoint_dir, device, epochs=15):
         print(f"Frozen {arm}: macro-F1={probe_b[arm]['macro_f1']:.5f}", flush=True)
     return dict(seed=SEED, annotated_proteins=len(records), ss_proteins=sum(r["has_ss"] for r in records),
                 domain_proteins=sum(r["has_domain"] for r in records),
+                conflicting_ss_residues=sum(int((r["labels"] < 0).sum()) for r in records),
                 split=dict(train=sorted(train_ids), eval=sorted(eval_ids),
                            train_groups=len({group[a] for a in train_ids}),
                            eval_groups=len({group[a] for a in eval_ids})),
                 settings=dict(encoder_frozen=True, representation="decoded_no_skip before decoder_norm",
                               unmasked=True, epochs=epochs, lr=.001, batch_residues=4096,
-                              secondary_structure="coil/other includes unannotated residues of SS-annotated proteins",
+                              secondary_structure="coil/other includes unannotated residues of SS-annotated proteins; conflicting labels excluded",
                               group="pinned primary Pfam, family or accession fallback",
                               boundary_tolerance=2, boundary_matching="one-to-one micro",
                               random_repeats=10, chunk_length="residue-weighted"),
