@@ -269,7 +269,7 @@ class Leap1ProteinEncoder(nn.Module):
             b[row, starts] = 1.0
         return b
 
-    def forward(self, masked_tokens, lengths, *, return_aux=False):
+    def forward(self, masked_tokens, lengths, *, return_aux=False, return_router_logits=False):
         dev = masked_tokens.device
         bsz, seqlen = masked_tokens.shape
         lengths_t = torch.as_tensor(lengths, device=dev, dtype=torch.long)
@@ -288,6 +288,7 @@ class Leap1ProteinEncoder(nn.Module):
         aux_loss = local.new_zeros(())
         p_full = None
         ste_conf = None
+        router_logits = None
 
         if self.arm in ("fixed_ms_plain", "fixed_ms_ngram"):
             b = self._fixed_boundaries(lengths_t, seqlen, dev)
@@ -296,6 +297,7 @@ class Leap1ProteinEncoder(nn.Module):
             k = self.k_proj(local[:, :-1]).float()
             cos = F.cosine_similarity(q, k, dim=-1)
             logits_b = self.router_scale.float().clamp(0.25, 10.0) * (1.0 - cos) + self.router_bias.float()
+            router_logits = F.pad(logits_b, (1, 0), value=0.0)
             p_int = torch.sigmoid(logits_b)
             p_full = F.pad(p_int, (1, 0), value=1.0).masked_fill(pad_mask, 0.0)
             raw_b = (p_full >= 0.5).float()
@@ -390,6 +392,10 @@ class Leap1ProteinEncoder(nn.Module):
 
         span_lens = span_lens_flat.long().view(bsz, max_chunks)
         sizes = [span_lens[row, :counts[row]].detach() for row in range(bsz)]
+        if return_router_logits:
+            if return_aux:
+                return logits_with_skip, logits_no_skip, sizes, aux_loss, router_logits
+            return logits_with_skip, logits_no_skip, sizes, router_logits
         if return_aux:
             return logits_with_skip, logits_no_skip, sizes, aux_loss
         return logits_with_skip, logits_no_skip, sizes
