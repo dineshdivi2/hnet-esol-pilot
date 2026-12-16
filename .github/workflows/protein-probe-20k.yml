@@ -7,6 +7,7 @@ on:
       - protein_benchmark/probe_20k.py
       - protein_benchmark/modal_probe_20k.py
       - .github/workflows/protein-probe-20k.yml
+      - .github/experiment-requests/protein-probe-20k.json
 
 permissions:
   contents: read
@@ -19,10 +20,32 @@ jobs:
   preflight:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      launch_gpu: ${{ steps.request.outputs.launch_gpu }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Detect explicit GPU request
+        id: request
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          launch=false
+          request=.github/experiment-requests/protein-probe-20k.json
+          if [[ "$EVENT" == workflow_dispatch && "$GITHUB_REF_NAME" == codex/esol-pilot && "$GITHUB_REF_TYPE" == branch ]]; then
+            launch=true
+          elif [[ "$EVENT" == push && "$GITHUB_REF_NAME" == codex/esol-pilot && -f "$request" ]]; then
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null && ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "$request"; then
+              python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["experiment"] == "protein-probe-20k" and isinstance(r["request_id"], str) and r["request_id"]' "$request"
+              launch=true
+            fi
+          fi
+          echo "launch_gpu=$launch" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
@@ -34,7 +57,7 @@ jobs:
         run: python -m protein_benchmark.probe_20k --preflight
 
   modal:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/esol-pilot'
+    if: needs.preflight.outputs.launch_gpu == 'true' && github.ref == 'refs/heads/codex/esol-pilot'
     needs: preflight
     runs-on: ubuntu-latest
     environment: modal-compute
