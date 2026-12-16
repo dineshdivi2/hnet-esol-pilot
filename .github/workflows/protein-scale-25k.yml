@@ -64,7 +64,7 @@ jobs:
     needs: preflight
     environment: modal-compute
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 360
     permissions:
       contents: write
     steps:
