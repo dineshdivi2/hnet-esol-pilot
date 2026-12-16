@@ -395,8 +395,9 @@ def run_audited(manifest, device, *, updates=150, seeds=(19, 29, 31), batch_size
                           metadata=dict(manifest_sha256=hashlib.sha256(manifest).hexdigest()))
 
 
-def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
-                   eval_every=1000, sanity_gate=False, metadata=None, checkpoint_dir=None):
+def run_comparison(groups, device, *, updates=20000, seeds=(19,), batch_size=32,
+                   eval_every=1000, sanity_gate=False, metadata=None, checkpoint_dir=None,
+                   checkpoint_every=5000, warmup_updates=200, checkpoint_commit=None):
     train, validation = groups["train"], groups["validation"]
     calibration = random.Random(107).sample(train, min(len(train), 512))
     tokenizer, train_compression = fit_bpe(train, span_mask_batch(calibration, 107)[0])
@@ -419,7 +420,7 @@ def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
             model = ProteinEncoder(4096).to(device)
             parameters = sum(param.numel() for param in model.parameters())
             optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=0.01)
-            warmup = min(200, updates)
+            warmup = min(warmup_updates, updates)
 
             def lr_scale(step):
                 if step < warmup:
@@ -428,7 +429,7 @@ def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
                 return 0.5 * (1 + math.cos(math.pi * progress))
 
             scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_scale)
-            times, readings = [], []
+            times, readings, checkpoints = [], [], []
             window_bits = window_scored = 0
             recent = []
             if device == "cuda":
@@ -481,6 +482,21 @@ def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
                                          train_unigram_last100=recent_train_unigram,
                                          **metrics))
                     window_bits = window_scored = 0
+                if checkpoint_root is not None and update % checkpoint_every == 0:
+                    checkpoint = checkpoint_root / f"swissprot-25k-{arm}-seed{seed}-update{update}.pt"
+                    temporary = checkpoint.with_suffix(".pt.tmp")
+                    torch.save(model.state_dict(), temporary)
+                    temporary.replace(checkpoint)
+                    checkpoints.append(str(checkpoint))
+                    metrics_path = checkpoint.with_suffix(".json")
+                    temporary_metrics = metrics_path.with_suffix(".json.tmp")
+                    temporary_metrics.write_text(json.dumps(dict(seed=seed, arm=arm, update=update, readings=readings, checkpoints=checkpoints), indent=2, allow_nan=False) + "\n", encoding="utf-8")
+                    temporary_metrics.replace(metrics_path)
+                    if arm == "bpe":
+                        tokenizer.save(str(checkpoint.with_suffix(".tokenizer.json")))
+                    if checkpoint_commit is not None:
+                        checkpoint_commit()
+                    print(f"Saved intermediate checkpoint: {checkpoint}", flush=True)
             peak = torch.cuda.max_memory_allocated() if device == "cuda" else None
             unique_train = len({accession for batch in schedule for accession, _ in batch})
             result = dict(seed=seed, arm=arm, unique_train=unique_train, peak_cuda_bytes=peak, readings=readings)
@@ -490,6 +506,7 @@ def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
                 torch.save(model.state_dict(), temporary)
                 temporary.replace(checkpoint)
                 result["checkpoint"] = str(checkpoint)
+                result["intermediate_checkpoints"] = checkpoints
                 if arm == "bpe":
                     tokenizer_path = checkpoint.with_suffix(".tokenizer.json")
                     tokenizer.save(str(tokenizer_path))
@@ -501,10 +518,10 @@ def run_comparison(groups, device, *, updates=4000, seeds=(19,), batch_size=32,
     return dict(**(metadata or {}), sanity_gate=sanity_gate,
                 gate_definition="uncompressed train BPR over updates 901–1000 < matched train-mask unigram - 0.05",
                 router=dict(ste="full_sequence", pooling="within_span_attention", ratio_target=0.2, ratio_weight=0.05),
-                optimizer=dict(lr=5e-4, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(200, updates)),
+                optimizer=dict(lr=5e-4, weight_decay=0.01, grad_clip=1.0, warmup_updates=min(warmup_updates, updates)),
                 device=torch.cuda.get_device_name() if device == "cuda" else device,
                 train_records=len(train), validation_records=len(validation), updates=updates, batch_size=batch_size,
-                warmup_updates_excluded=2, parameters=parameters, bpe_vocab=tokenizer.get_vocab_size(),
+                checkpoint_every=checkpoint_every, warmup_updates_excluded=2, parameters=parameters, bpe_vocab=tokenizer.get_vocab_size(),
                 bpe_train_compression=train_compression, arm0=unigram, results=results)
 
 
