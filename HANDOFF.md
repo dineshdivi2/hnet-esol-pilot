@@ -1,6 +1,34 @@
 # Reconstruction handoff
 
-## Latest handoff: Leap 4 pretrained Swiss-Prot → Mini-MAMMAL-HNet 3-seed KIBA DTI & ATP-pocket breakthrough (2026-12-17 IST)
+## Latest handoff: Track A Complete — Leap 5 Locked KIBA Test Unlock & Leap 6 BindingDB Kd Generalization (2026-12-17 IST)
+
+Both Track A capstone experiments completed on Modal L40S, unlocking the reserved KIBA test set (`24,263` pairs) once and validating cross-family generalization on **BindingDB Kd** (`1,090` targets, `9,864` drugs, `12,084` locked test pairs) with `parasail` BLOSUM62 (`gap 11/1`) homology audits against all 21,253 Swiss-Prot pretraining proteins.
+
+### Leap 5 — Hybrid ~5× Adaptive Protein + 1.0× Intact Ligand on KIBA (3 seeds + ONE-TIME Locked Test Unlock)
+- [Run 49998836455](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49998836455) (L40S training & artifact upload succeeded; artifact saved to [results/mammal-leap5-hybrid-kiba-test-v1.json](results/mammal-leap5-hybrid-kiba-test-v1.json)) · checkpoints `/data/checkpoints/leap5-v1/`.
+- Fixed Leap 4's `2.13×` ligand drag cleanly (`1.00×` exact ligand lock across all 3 arms; matched protein compression `4.97–5.01×`).
+- **3-Seed KIBA Validation (`19, 29, 31`):** `pretrained_unsup_prot_1x_lig` hit a new validation record **`0.6274 ± 0.0145`** (`d=0.6195, p=0.5841, b=0.6786`), beating `pretrained_guided_prot_1x_lig` (`0.6451 ± 0.0073`) and `pretrained_heuristic_5x_1x` (`0.6480 ± 0.0053`).
+- **Locked KIBA Test Set (`9,894` cold-drug / `9,189` cold-prot / `1,381` cold-both / `24,263` total reserved pairs):**
+  - `pretrained_unsup_prot_1x_lig` (3-seed): Test mean **`0.6869 ± 0.0108`** (`d=0.6440/CI=0.7336`, `p=0.6824/CI=0.6995`, `b=0.7343/CI=0.6191`; `SP<30% = 0.8920`).
+  - `pretrained_heuristic_5x_1x` (3-seed): Test mean `0.6890 ± 0.0170` (`d=0.6268/CI=0.7370`, `p=0.6927/CI=0.7018`, `b=0.7474/CI=0.6183`; `SP<30% = 0.7885`).
+  - `pretrained_guided_prot_1x_lig` (3-seed): Test mean `0.6979 ± 0.0240` (`d=0.6337`, `p=0.7143/CI=0.7042`, `b=0.7457/**CI=0.6362**`; **best pretrained `SP<30% = 0.7654 ± 0.0273`**).
+  - **Leap 3 from-scratch checkpoints on the EXACT same locked KIBA test set (`seed=19`, `batch=32`, zero retraining):** `uncompressed_mammal` **`0.7054`** (worst & 2× slowest); `fixed_uniform_5x` `0.6741`; `heuristic_split_5x_1x` `0.6726`; **`adaptive_mammal_hnet` (emergent `5.0×/1.01×`) `0.6560`** (`d=0.6482`, `p=0.6319`, `b=0.6880`, `all24k=0.6580`, `SP<30% = 0.7078`)!
+  - **BLOSUM62 homology note (`parasail`):** Only 2/23 KIBA test kinases had `<30%` cov80 identity to Swiss-Prot 25K (and 4/23 to KIBA train kinases), confirming KIBA is a tight kinase-family benchmark and explaining why validation-checkpoint specialization to 28 Swiss-Prot-seen val kinases slightly hurt pretrained transfer on the 23 test kinases relative to from-scratch `adaptive_mammal_hnet` (`batch=32`).
+- **Locked Test Kinases ATP-Binding Pocket Audit (20/23 matched in UniProt `2026_04`, 3-seed mean):** `pretrained_guided_prot_1x_lig` reproduced **single-residue median ATP-pocket resolution (`mean 2.57 aa, med 1.0`, seeds `2.51/2.48/2.71`)** vs `6.63 aa` $\beta$-strands, `7.35 aa` catalytic domain, `8.45 aa` $\alpha$-helices, and `8.89 aa` non-domain scaffold (`3.5×` coarser than the ATP pocket, 100% sequence-only).
+
+### Leap 6 — BindingDB Kd Multi-Family Generalization & Strict `<30%` BLOSUM62 Audit
+- [Run 50008829357](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/50008829357) · result commit `059cbd7` · [results/mammal-leap6-bindingdb-kd-v1.json](results/mammal-leap6-bindingdb-kd-v1.json) · caches `/data/bindingdb-kd-leap6-cache.json` & `/data/checkpoints/leap6-v1/`.
+- Dataset: TDC `BindingDB_Kd` (Dataverse `4291555`, `pKd` scale): `9,864` drugs, `1,090` diverse protein targets (`763` train / `164` val / `163` test); `19,633` train / `10,495` val / `12,084` locked test pairs (`4,547` cold-drug, `4,426` cold-prot, `1,002` cold-both).
+- **Locked BindingDB Kd Test Results (`pKd` RMSE ↓ / CI ↑):**
+  - `uncompressed_mammal` (`1.00×/1.00×`, s19): Test mean `1.2319` (`d=1.1935/0.7107`, `p=1.1487/0.6866`, `b=1.3536/0.6184`; `SP<30%=1.4003`), `428s`, `4,575 MiB`.
+  - `fixed_uniform_5x` (`4.99×/4.88×`, s19): Test mean `1.2025` (`d=1.1551/0.7279`, `p=1.1324/0.6972`, `b=1.3199/0.6333`; **`SP<30%=1.3345/0.6780`**), `158s`, `1,624 MiB`.
+  - `pretrained_heuristic_5x_1x` (`4.99×/1.00×`, 3-seed): Test mean `1.1740 ± 0.0464` (**`d=1.0751/0.7583`**, `p=1.1462/0.6743`, `b=1.3007/0.6440`; `SP<30%=1.4407`), `170s`, `2,027 MiB`.
+  - **`pretrained_guided_prot_1x_lig` (`4.96×/1.00×`, 3-seed): #1 Val (`1.1298 ± 0.0351`) & #1 Locked Test (`1.1546 ± 0.0734`, `-0.0773` better than Uncompressed MAMMAL!)** — `d=1.0855/0.7510`, **#1 Cold-Prot `1.1059 ± 0.0239` (CI `0.6930`, `-0.0403` better than Heuristic!)**, **#1 Cold-Both `1.2723 ± 0.1208` (CI `0.6544`)**, `SP<30%` (`30` test targets, `577` pairs, exact `cov80` BLOSUM62): `1.4130 ± 0.0633` (CI `0.6518`, beats Heuristic `1.4407`), `202s` (**2.1× faster than Uncompressed**), `2,563 MiB` (**44% less VRAM**).
+- **Honest audit note:** The `non_kinase` local filter (`max_any_identity < 0.30` on any `>=50` aa Smith-Waterman alignment against 229 kinases without an E-value/coverage filter) was overly strict (matched only 1/163 targets due to random local BLOSUM62 hits), whereas the repo-standard `cov80` BLOSUM62 audit cleanly identified **30 strictly `<30%` Swiss-Prot identity test targets (`577` pairs)**.
+
+---
+
+## Earlier handoff: Leap 4 pretrained Swiss-Prot → Mini-MAMMAL-HNet 3-seed KIBA DTI & ATP-pocket breakthrough (2026-12-17 IST)
 
 - [Run 49979809685](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49979809685) · result commit `98150d0` · [results/mammal-leap4-transfer-3seed-v1.json](results/mammal-leap4-transfer-3seed-v1.json) · caches `/data/kiba-val-kinase-features.json` (33/34 val kinases matched, UniProt `2026_04`) & `/data/checkpoints/leap4-v1/`.
 - Transferred 25K Swiss-Prot pretrained protein backbones (AA embeddings, RF=15 `local_enc`, `pool_score`, 4 deep layers, and pretrained routers for adaptive arms) into unified `[PROTEIN] <SEP> [LIGAND]` KIBA DTI across **3 paired seeds (`19, 29, 31`)**, 10 epochs (`batch_size=64`), fixed entity-disjoint split (`seed=19`, 24,263 test pairs still strictly reserved):

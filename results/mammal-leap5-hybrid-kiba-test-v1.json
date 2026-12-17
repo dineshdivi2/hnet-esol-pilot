@@ -1,0 +1,4172 @@
+{
+  "experiment": "leap5-hybrid-5x-prot-1x-lig-kiba-3seed-locked-test",
+  "device": "NVIDIA L40S",
+  "seeds": [
+    19,
+    29,
+    31
+  ],
+  "epochs": 10,
+  "batch_size": 64,
+  "meta": {
+    "seed": 19,
+    "drug_counts": {
+      "train": 1583,
+      "val": 317,
+      "test_reserved": 211
+    },
+    "protein_counts": {
+      "train": 172,
+      "val": 34,
+      "test_reserved": 23
+    },
+    "pair_counts": {
+      "train": 65166,
+      "val_cold_drug": 13022,
+      "val_cold_protein": 13173,
+      "val_cold_both": 2630,
+      "test_reserved": 24263
+    },
+    "smiles_vocab_size": 31,
+    "total_vocab_size": 54,
+    "train_y_mean": 11.75574632767491,
+    "train_y_std": 0.8415498577705544,
+    "test_pair_counts": {
+      "test_cold_drug": 9894,
+      "test_cold_protein": 9189,
+      "test_cold_both": 1381,
+      "test_all_reserved": 24263
+    }
+  },
+  "test_homology_vs_swissprot": {
+    "tool": "parasail_blosum62_sw_stats_11_1",
+    "queries": 23,
+    "references": 21253,
+    "seconds": 55.58878058,
+    "count_below_30pct_cov80": 2,
+    "count_below_30pct_any": 0,
+    "below_30pct_cov80_ids": [
+      "P78527",
+      "Q96RG2"
+    ],
+    "below_30pct_any_ids": [],
+    "per_query": {
+      "P05771": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P06239": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P07948": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P11309": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P11802": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P15735": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P22455": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P36507": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P49137": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P49336": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P51617": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P53350": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "P78527": {
+        "max_cov80_identity": 0.23140495867768596,
+        "max_any_identity": 0.4
+      },
+      "Q04759": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "Q13555": {
+        "max_cov80_identity": 0.996415770609319,
+        "max_any_identity": 0.996415770609319
+      },
+      "Q15418": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "Q86V86": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "Q96KB5": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "Q96RG2": {
+        "max_cov80_identity": 0.2384937238493724,
+        "max_any_identity": 0.42592592592592593
+      },
+      "Q9H4B4": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "Q9Y243": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      },
+      "Q9Y4K4": {
+        "max_cov80_identity": 0.9988179669030733,
+        "max_any_identity": 0.9988179669030733
+      },
+      "Q9Y6M4": {
+        "max_cov80_identity": 1.0,
+        "max_any_identity": 1.0
+      }
+    }
+  },
+  "test_homology_vs_kiba_train": {
+    "tool": "parasail_blosum62_sw_stats_11_1",
+    "queries": 23,
+    "references": 172,
+    "seconds": 0.857683521999995,
+    "count_below_30pct_cov80": 4,
+    "count_below_30pct_any": 0,
+    "below_30pct_cov80_ids": [
+      "P51617",
+      "P78527",
+      "Q96KB5",
+      "Q96RG2"
+    ],
+    "below_30pct_any_ids": [],
+    "per_query": {
+      "P05771": {
+        "max_cov80_identity": 0.7961309523809523,
+        "max_any_identity": 0.7961309523809523
+      },
+      "P06239": {
+        "max_cov80_identity": 0.6968421052631579,
+        "max_any_identity": 0.6968421052631579
+      },
+      "P07948": {
+        "max_cov80_identity": 0.7054263565891473,
+        "max_any_identity": 0.7054263565891473
+      },
+      "P11309": {
+        "max_cov80_identity": 0.583916083916084,
+        "max_any_identity": 0.583916083916084
+      },
+      "P11802": {
+        "max_cov80_identity": 0.7108843537414966,
+        "max_any_identity": 0.7108843537414966
+      },
+      "P15735": {
+        "max_cov80_identity": 0.3299319727891156,
+        "max_any_identity": 0.40942028985507245
+      },
+      "P22455": {
+        "max_cov80_identity": 0.5839506172839506,
+        "max_any_identity": 0.5839506172839506
+      },
+      "P36507": {
+        "max_cov80_identity": 0.8015075376884422,
+        "max_any_identity": 0.8015075376884422
+      },
+      "P49137": {
+        "max_cov80_identity": 0.6743002544529262,
+        "max_any_identity": 0.6743002544529262
+      },
+      "P49336": {
+        "max_cov80_identity": 0.7749003984063745,
+        "max_any_identity": 0.7749003984063745
+      },
+      "P51617": {
+        "max_cov80_identity": 0.29434697855750486,
+        "max_any_identity": 0.3333333333333333
+      },
+      "P53350": {
+        "max_cov80_identity": 0.3103448275862069,
+        "max_any_identity": 0.376984126984127
+      },
+      "P78527": {
+        "max_cov80_identity": 0.0,
+        "max_any_identity": 0.3448275862068966
+      },
+      "Q04759": {
+        "max_cov80_identity": 0.4351851851851852,
+        "max_any_identity": 0.49122807017543857
+      },
+      "Q13555": {
+        "max_cov80_identity": 0.7562724014336918,
+        "max_any_identity": 0.7562724014336918
+      },
+      "Q15418": {
+        "max_cov80_identity": 0.47959183673469385,
+        "max_any_identity": 0.5052910052910053
+      },
+      "Q86V86": {
+        "max_cov80_identity": 0.64,
+        "max_any_identity": 0.64
+      },
+      "Q96KB5": {
+        "max_cov80_identity": 0.2737226277372263,
+        "max_any_identity": 0.3274336283185841
+      },
+      "Q96RG2": {
+        "max_cov80_identity": 0.0,
+        "max_any_identity": 0.39215686274509803
+      },
+      "Q9H4B4": {
+        "max_cov80_identity": 0.3273381294964029,
+        "max_any_identity": 0.4189723320158103
+      },
+      "Q9Y243": {
+        "max_cov80_identity": 0.7727272727272727,
+        "max_any_identity": 0.7727272727272727
+      },
+      "Q9Y4K4": {
+        "max_cov80_identity": 0.5270588235294118,
+        "max_any_identity": 0.5270588235294118
+      },
+      "Q9Y6M4": {
+        "max_cov80_identity": 0.7649667405764967,
+        "max_any_identity": 0.7649667405764967
+      }
+    }
+  },
+  "summary": {
+    "pretrained_heuristic_5x_1x": {
+      "val_mean_cold_rmse": {
+        "mean": 0.6480410431061272,
+        "sd": 0.005304543512639723,
+        "values": [
+          0.642437157869883,
+          0.6551620858053409,
+          0.6465238856431575
+        ]
+      },
+      "val_cold_drug_rmse": {
+        "mean": 0.6362499897476765,
+        "sd": 0.011724786862358174,
+        "values": [
+          0.6244214944866595,
+          0.6522275849994622,
+          0.6321008897569081
+        ]
+      },
+      "val_cold_prot_rmse": {
+        "mean": 0.6093883403053152,
+        "sd": 0.00313149558279128,
+        "values": [
+          0.6071382691843413,
+          0.6138167501770907,
+          0.6072100015545134
+        ]
+      },
+      "val_cold_both_rmse": {
+        "mean": 0.6984847992653895,
+        "sd": 0.001961285134909033,
+        "values": [
+          0.6957517099386481,
+          0.6994419222394697,
+          0.700260765618051
+        ]
+      },
+      "test_mean_cold_rmse": {
+        "mean": 0.6889604160120841,
+        "sd": 0.017024193404523925,
+        "values": [
+          0.677484224731017,
+          0.7130276555734948,
+          0.6763693677317408
+        ]
+      },
+      "test_cold_drug_rmse": {
+        "mean": 0.6268133195960218,
+        "sd": 0.007478881528747818,
+        "values": [
+          0.6273144515203048,
+          0.6357121882326637,
+          0.6174133190350968
+        ]
+      },
+      "test_cold_drug_ci": {
+        "mean": 0.7370393659133999,
+        "sd": 0.007928000508015877,
+        "values": [
+          0.747818815888617,
+          0.7289789889910582,
+          0.7343202928605245
+        ]
+      },
+      "test_cold_prot_rmse": {
+        "mean": 0.692710529610174,
+        "sd": 0.025268286680234512,
+        "values": [
+          0.6697488539706056,
+          0.7279042448702693,
+          0.6804784899896472
+        ]
+      },
+      "test_cold_prot_ci": {
+        "mean": 0.7018464713727425,
+        "sd": 0.011693525640429142,
+        "values": [
+          0.7157664675013492,
+          0.6871545205350615,
+          0.7026184260818166
+        ]
+      },
+      "test_cold_both_rmse": {
+        "mean": 0.7473573988300569,
+        "sd": 0.019949038934876987,
+        "values": [
+          0.7353893687021406,
+          0.7754665336175515,
+          0.7312162941704785
+        ]
+      },
+      "test_cold_both_ci": {
+        "mean": 0.6182521727204453,
+        "sd": 0.016000344353866,
+        "values": [
+          0.6366217572373183,
+          0.5976246839847124,
+          0.6205100769393053
+        ]
+      },
+      "test_all_reserved_rmse": {
+        "mean": 0.6754980458844925,
+        "sd": 0.013783393921280373,
+        "values": [
+          0.6653858559703895,
+          0.6949860718744868,
+          0.6661222098086012
+        ]
+      },
+      "prot_compression": {
+        "mean": 4.986348173721799,
+        "sd": 0.0,
+        "values": [
+          4.986348173721799,
+          4.986348173721799,
+          4.986348173721799
+        ]
+      },
+      "lig_compression": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "train_seconds": {
+        "mean": 474.5182758373333,
+        "sd": 1.2061696500494297,
+        "values": [
+          473.25967652099996,
+          474.150472864,
+          476.14467812700013
+        ]
+      },
+      "test_cold_prot_sp_lt30_rmse": {
+        "mean": 0.788462697100635,
+        "sd": 0.036667719483840754,
+        "values": [
+          0.8136452206765786,
+          0.8151290824400539,
+          0.7366137881852723
+        ]
+      }
+    },
+    "pretrained_unsup_prot_1x_lig": {
+      "val_mean_cold_rmse": {
+        "mean": 0.6274004354231749,
+        "sd": 0.014531963532494566,
+        "values": [
+          0.647082212284206,
+          0.6226818209856296,
+          0.6124372729996889
+        ]
+      },
+      "val_cold_drug_rmse": {
+        "mean": 0.6195204531183256,
+        "sd": 0.01119978806496957,
+        "values": [
+          0.6353441376294768,
+          0.6110076654251138,
+          0.6122095563003861
+        ]
+      },
+      "val_cold_prot_rmse": {
+        "mean": 0.5840668923969781,
+        "sd": 0.017167897938135723,
+        "values": [
+          0.6033581445236315,
+          0.5871880503045968,
+          0.5616544823627061
+        ]
+      },
+      "val_cold_both_rmse": {
+        "mean": 0.6786139607542206,
+        "sd": 0.017121995810488195,
+        "values": [
+          0.7025443546995097,
+          0.6698497472271783,
+          0.6634477803359741
+        ]
+      },
+      "test_mean_cold_rmse": {
+        "mean": 0.6869011685835145,
+        "sd": 0.010787651303078892,
+        "values": [
+          0.6992444035155927,
+          0.6884944429076983,
+          0.6729646593272524
+        ]
+      },
+      "test_cold_drug_rmse": {
+        "mean": 0.6440382476045655,
+        "sd": 0.013335890869746972,
+        "values": [
+          0.6284857568862814,
+          0.6610534865386575,
+          0.6425754993887576
+        ]
+      },
+      "test_cold_drug_ci": {
+        "mean": 0.7335585798842873,
+        "sd": 0.009229547599196284,
+        "values": [
+          0.7437812481246124,
+          0.7214187598770413,
+          0.7354757316512079
+        ]
+      },
+      "test_cold_prot_rmse": {
+        "mean": 0.682382594084756,
+        "sd": 0.02271449300887882,
+        "values": [
+          0.7130833797835338,
+          0.6752186905368867,
+          0.6588457119338473
+        ]
+      },
+      "test_cold_prot_ci": {
+        "mean": 0.6994947002559239,
+        "sd": 0.004180689007166966,
+        "values": [
+          0.6938116217255149,
+          0.700924076402054,
+          0.7037484026402027
+        ]
+      },
+      "test_cold_both_rmse": {
+        "mean": 0.734282664061222,
+        "sd": 0.016197623121459514,
+        "values": [
+          0.7561640738769627,
+          0.7292111516475507,
+          0.7174727666591525
+        ]
+      },
+      "test_cold_both_ci": {
+        "mean": 0.6190579704232614,
+        "sd": 0.008332639765805746,
+        "values": [
+          0.6093765480232508,
+          0.6180804453411567,
+          0.6297169179053766
+        ]
+      },
+      "test_all_reserved_rmse": {
+        "mean": 0.6765084336807395,
+        "sd": 0.011202207595292384,
+        "values": [
+          0.6883679683788446,
+          0.679675245912517,
+          0.6614820867508572
+        ]
+      },
+      "prot_compression": {
+        "mean": 4.974998454064245,
+        "sd": 0.029104442599435343,
+        "values": [
+          5.000520010699071,
+          4.934271795128885,
+          4.99020355636478
+        ]
+      },
+      "lig_compression": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "train_seconds": {
+        "mean": 555.6538888699998,
+        "sd": 2.9985368176417753,
+        "values": [
+          554.1162226339995,
+          553.0002197630001,
+          559.8452242129997
+        ]
+      },
+      "test_cold_prot_sp_lt30_rmse": {
+        "mean": 0.8919883226821544,
+        "sd": 0.05414819580777192,
+        "values": [
+          0.9564835996786508,
+          0.8954941469212989,
+          0.8239872214465137
+        ]
+      }
+    },
+    "pretrained_guided_prot_1x_lig": {
+      "val_mean_cold_rmse": {
+        "mean": 0.6451173136946385,
+        "sd": 0.007251391232389695,
+        "values": [
+          0.648496067595995,
+          0.6350427099275099,
+          0.6518131635604106
+        ]
+      },
+      "val_cold_drug_rmse": {
+        "mean": 0.6363663290929717,
+        "sd": 0.00619908900675366,
+        "values": [
+          0.6451122674290927,
+          0.6325172671075863,
+          0.6314694527422362
+        ]
+      },
+      "val_cold_prot_rmse": {
+        "mean": 0.60941635058831,
+        "sd": 0.019846193634159653,
+        "values": [
+          0.5997189217772942,
+          0.5914554834876109,
+          0.6370746465000249
+        ]
+      },
+      "val_cold_both_rmse": {
+        "mean": 0.6895692614026339,
+        "sd": 0.00818293433306301,
+        "values": [
+          0.7006570135815979,
+          0.6811553791873326,
+          0.6868953914389709
+        ]
+      },
+      "test_mean_cold_rmse": {
+        "mean": 0.6979038342393867,
+        "sd": 0.02404559786076489,
+        "values": [
+          0.6647101352378059,
+          0.7208975520885774,
+          0.7081038153917772
+        ]
+      },
+      "test_cold_drug_rmse": {
+        "mean": 0.633675463532426,
+        "sd": 0.010309497298263678,
+        "values": [
+          0.6192194403475836,
+          0.6392614802789864,
+          0.6425454699707079
+        ]
+      },
+      "test_cold_drug_ci": {
+        "mean": 0.7305553147650515,
+        "sd": 0.008243952322705762,
+        "values": [
+          0.7413536797604838,
+          0.728962785642366,
+          0.7213494788923044
+        ]
+      },
+      "test_cold_prot_rmse": {
+        "mean": 0.7142897938455214,
+        "sd": 0.03520350721133769,
+        "values": [
+          0.6661668588118255,
+          0.7493996876202156,
+          0.7273028351045233
+        ]
+      },
+      "test_cold_prot_ci": {
+        "mean": 0.7042097254354726,
+        "sd": 0.010894647092009652,
+        "values": [
+          0.7193282996108374,
+          0.6940791470249054,
+          0.6992217296706745
+        ]
+      },
+      "test_cold_both_rmse": {
+        "mean": 0.7457462453402129,
+        "sd": 0.027356885297246506,
+        "values": [
+          0.7087441065540084,
+          0.77403148836653,
+          0.7544631411001006
+        ]
+      },
+      "test_cold_both_ci": {
+        "mean": 0.6362367304661077,
+        "sd": 0.01768383315765488,
+        "values": [
+          0.6612304460987775,
+          0.6244899172328425,
+          0.6229898280667032
+        ]
+      },
+      "test_all_reserved_rmse": {
+        "mean": 0.6865390645090194,
+        "sd": 0.021035377955453707,
+        "values": [
+          0.6574337577861089,
+          0.7064200880731873,
+          0.695763347667762
+        ]
+      },
+      "prot_compression": {
+        "mean": 5.005166460412944,
+        "sd": 0.0385095969447973,
+        "values": [
+          5.02172221584459,
+          4.951956257953772,
+          5.04182090744047
+        ]
+      },
+      "lig_compression": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "train_seconds": {
+        "mean": 556.7999129273334,
+        "sd": 8.339856618732854,
+        "values": [
+          551.0838849479987,
+          550.7234386419996,
+          568.5924151920017
+        ]
+      },
+      "test_cold_prot_sp_lt30_rmse": {
+        "mean": 0.7653934972283244,
+        "sd": 0.027267717186500236,
+        "values": [
+          0.7313372877263468,
+          0.7980876016796993,
+          0.7667556022789275
+        ]
+      }
+    }
+  },
+  "leap3_locked_test": {
+    "uncompressed_mammal": {
+      "test_cold_drug": {
+        "n_pairs": 9894,
+        "mse": 0.42732842509041374,
+        "rmse": 0.65370362175103,
+        "pearson": 0.5373600342585633,
+        "ci": 0.7111462368889571,
+        "protein_compression": 1.0,
+        "ligand_compression": 1.0,
+        "overall_compression": 1.0
+      },
+      "test_cold_protein": {
+        "n_pairs": 9189,
+        "mse": 0.5013087247288821,
+        "rmse": 0.7080315845560013,
+        "pearson": 0.5391812863428758,
+        "ci": 0.6965750473398116,
+        "protein_compression": 1.0,
+        "ligand_compression": 1.0,
+        "overall_compression": 1.0
+      },
+      "test_cold_both": {
+        "n_pairs": 1381,
+        "mse": 0.5691241519232745,
+        "rmse": 0.754403175976397,
+        "pearson": 0.2907518937277724,
+        "ci": 0.614174035985822,
+        "protein_compression": 1.0,
+        "ligand_compression": 1.0,
+        "overall_compression": 1.0
+      },
+      "test_all_reserved": {
+        "n_pairs": 24263,
+        "mse": 0.48636465181644445,
+        "rmse": 0.6973984885389732,
+        "pearson": 0.5056127919877753,
+        "ci": 0.6924889965783626,
+        "protein_compression": 1.0,
+        "ligand_compression": 1.0,
+        "overall_compression": 1.0
+      },
+      "test_mean_cold_rmse": 0.7053794607611428,
+      "test_cold_protein_sp_lt30": {
+        "n_pairs": 181,
+        "mse": 0.614126786539756,
+        "rmse": 0.7836624187363816,
+        "pearson": 0.5076083406487105,
+        "ci": 0.7241278881625784,
+        "protein_compression": 1.0,
+        "ligand_compression": 1.0,
+        "overall_compression": 1.0
+      },
+      "test_cold_both_sp_lt30": {
+        "n_pairs": 29,
+        "mse": 0.6470248894027087,
+        "rmse": 0.8043785734358597,
+        "pearson": 0.26900054221165565,
+        "ci": 0.5729442970822282,
+        "protein_compression": 1.0,
+        "ligand_compression": 1.0,
+        "overall_compression": 1.0
+      }
+    },
+    "fixed_uniform_5x": {
+      "test_cold_drug": {
+        "n_pairs": 9894,
+        "mse": 0.42641339916075477,
+        "rmse": 0.6530033684145548,
+        "pearson": 0.5372984890184099,
+        "ci": 0.7192274403376698,
+        "protein_compression": 4.986348173721799,
+        "ligand_compression": 4.8289871673258995,
+        "overall_compression": 4.974254187116227
+      },
+      "test_cold_protein": {
+        "n_pairs": 9189,
+        "mse": 0.4277312471681682,
+        "rmse": 0.654011656752514,
+        "pearson": 0.6354979749252007,
+        "ci": 0.7328386006335306,
+        "protein_compression": 4.978532360152588,
+        "ligand_compression": 4.824539924614154,
+        "overall_compression": 4.963876082079795
+      },
+      "test_cold_both": {
+        "n_pairs": 1381,
+        "mse": 0.5116870089039065,
+        "rmse": 0.71532301018764,
+        "pearson": 0.406320923190294,
+        "ci": 0.6644794737216315,
+        "protein_compression": 4.978493820453619,
+        "ligand_compression": 4.830804393371849,
+        "overall_compression": 4.964223273276037
+      },
+      "test_all_reserved": {
+        "n_pairs": 24263,
+        "mse": 0.45155691013432075,
+        "rmse": 0.6719798435476475,
+        "pearson": 0.5590415452706652,
+        "ci": 0.7132475596121289,
+        "protein_compression": 4.9829496378781455,
+        "ligand_compression": 4.8260952075091605,
+        "overall_compression": 4.96964225172883
+      },
+      "test_mean_cold_rmse": 0.6741126784515696,
+      "test_cold_protein_sp_lt30": {
+        "n_pairs": 181,
+        "mse": 0.7183007442287731,
+        "rmse": 0.8475262498759393,
+        "pearson": 0.4397686400575889,
+        "ci": 0.6850365672124782,
+        "protein_compression": 4.995121951219512,
+        "ligand_compression": 4.797494780793319,
+        "overall_compression": 4.98541810819815
+      },
+      "test_cold_both_sp_lt30": {
+        "n_pairs": 29,
+        "mse": 0.8445920835440496,
+        "rmse": 0.9190169114570469,
+        "pearson": -0.16286232500426742,
+        "ci": 0.46419098143236076,
+        "protein_compression": 4.995121951219512,
+        "ligand_compression": 4.804216867469879,
+        "overall_compression": 4.985024693324837
+      }
+    },
+    "heuristic_split_5x_1x": {
+      "test_cold_drug": {
+        "n_pairs": 9894,
+        "mse": 0.39873061284176003,
+        "rmse": 0.6314511959302636,
+        "pearson": 0.5820806134320933,
+        "ci": 0.7273857930638998,
+        "protein_compression": 4.986348173721799,
+        "ligand_compression": 1.0,
+        "overall_compression": 3.843268726970898
+      },
+      "test_cold_protein": {
+        "n_pairs": 9189,
+        "mse": 0.437284653575094,
+        "rmse": 0.6612750211334872,
+        "pearson": 0.6245557408578377,
+        "ci": 0.732303344982144,
+        "protein_compression": 4.978532360152588,
+        "ligand_compression": 1.0,
+        "overall_compression": 3.6392005897839836
+      },
+      "test_cold_both": {
+        "n_pairs": 1381,
+        "mse": 0.5258572919060501,
+        "rmse": 0.7251601836187989,
+        "pearson": 0.36258741726438737,
+        "ci": 0.6481381760454292,
+        "protein_compression": 4.978493820453619,
+        "ligand_compression": 1.0,
+        "overall_compression": 3.6231161853593017
+      },
+      "test_all_reserved": {
+        "n_pairs": 24263,
+        "mse": 0.4421714174972465,
+        "rmse": 0.6649597111835021,
+        "pearson": 0.5670391507850682,
+        "ci": 0.711903937750626,
+        "protein_compression": 4.9829496378781455,
+        "ligand_compression": 1.0,
+        "overall_compression": 3.7517991875519057
+      },
+      "test_mean_cold_rmse": 0.6726288002275166,
+      "test_cold_protein_sp_lt30": {
+        "n_pairs": 181,
+        "mse": 0.5807102638694971,
+        "rmse": 0.7620434789888941,
+        "pearson": 0.5009807493174061,
+        "ci": 0.6981101546825448,
+        "protein_compression": 4.995121951219512,
+        "ligand_compression": 1.0,
+        "overall_compression": 4.20191373091129
+      },
+      "test_cold_both_sp_lt30": {
+        "n_pairs": 29,
+        "mse": 0.7338904054769391,
+        "rmse": 0.8566740368873911,
+        "pearson": 0.3686483651012267,
+        "ci": 0.6419098143236074,
+        "protein_compression": 4.995121951219512,
+        "ligand_compression": 1.0,
+        "overall_compression": 4.15
+      }
+    },
+    "adaptive_mammal_hnet": {
+      "test_cold_drug": {
+        "n_pairs": 9894,
+        "mse": 0.4201525106771024,
+        "rmse": 0.6481917237030279,
+        "pearson": 0.542232971658169,
+        "ci": 0.7133309550640465,
+        "protein_compression": 5.02629300277642,
+        "ligand_compression": 1.0129485923239514,
+        "overall_compression": 3.879479244947012
+      },
+      "test_cold_protein": {
+        "n_pairs": 9189,
+        "mse": 0.39923535581855263,
+        "rmse": 0.6318507385597905,
+        "pearson": 0.6555279347099854,
+        "ci": 0.7304681241623601,
+        "protein_compression": 4.972295449044428,
+        "ligand_compression": 1.01454522602369,
+        "overall_compression": 3.6537946711978324
+      },
+      "test_cold_both": {
+        "n_pairs": 1381,
+        "mse": 0.4733500019724294,
+        "rmse": 0.6880043618847408,
+        "pearson": 0.4407725553486404,
+        "ci": 0.652453117842669,
+        "protein_compression": 4.977682572445072,
+        "ligand_compression": 1.012710454515206,
+        "overall_compression": 3.638281801464803
+      },
+      "test_all_reserved": {
+        "n_pairs": 24263,
+        "mse": 0.4329357906760016,
+        "rmse": 0.6579785639943003,
+        "pearson": 0.5703984188647555,
+        "ci": 0.7131035687994716,
+        "protein_compression": 4.99266209110912,
+        "ligand_compression": 1.0135382879706671,
+        "overall_compression": 3.7724453536468623
+      },
+      "test_mean_cold_rmse": 0.6560156080491865,
+      "test_cold_protein_sp_lt30": {
+        "n_pairs": 181,
+        "mse": 0.5009652842260259,
+        "rmse": 0.7077890110944263,
+        "pearson": 0.5684078878080115,
+        "ci": 0.7350980519060255,
+        "protein_compression": 5.036384880845629,
+        "ligand_compression": 1.0192947438456421,
+        "overall_compression": 4.245749579868614
+      },
+      "test_cold_both_sp_lt30": {
+        "n_pairs": 29,
+        "mse": 0.6690826928803164,
+        "rmse": 0.817974750759653,
+        "pearson": 0.27206166483758076,
+        "ci": 0.6047745358090185,
+        "protein_compression": 5.0357809055451925,
+        "ligand_compression": 1.0146310432569974,
+        "overall_compression": 4.189449725532199
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "pretrained_heuristic_5x_1x",
+      "seed": 19,
+      "source_checkpoint": "/data/checkpoints/leap1-v1/leap1-fixed_ms_plain-seed19-update10000.pt",
+      "loaded_tensor_count": 67,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2047319552,
+      "total_train_seconds": 473.25967652099996,
+      "best_val": {
+        "epoch": 8,
+        "train_seconds": 379.150080265,
+        "train_norm_mse": 0.3077601616630025,
+        "mean_cold_rmse": 0.642437157869883,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.3899022027769534,
+          "rmse": 0.6244214944866595,
+          "pearson": 0.6678451027671439,
+          "ci": 0.750071524302648,
+          "protein_compression": 4.986346247474688,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8710919723309365
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.36861687790815767,
+          "rmse": 0.6071382691843413,
+          "pearson": 0.7343730622980652,
+          "ci": 0.7699682557644852,
+          "protein_compression": 4.9871853437641755,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8818746268244615
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.48407044188255266,
+          "rmse": 0.6957517099386481,
+          "pearson": 0.595698688615014,
+          "ci": 0.6915257784912117,
+          "protein_compression": 4.987211151155395,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8986223676935494
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.3935234210862209,
+          "rmse": 0.6273144515203048,
+          "pearson": 0.602149873245769,
+          "ci": 0.747818815888617,
+          "protein_compression": 4.986348173721799,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.843268726970898
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.4485635273949396,
+          "rmse": 0.6697488539706056,
+          "pearson": 0.6274700210653358,
+          "ci": 0.7157664675013492,
+          "protein_compression": 4.978532360152588,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6392005897839836
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5407975236001328,
+          "rmse": 0.7353893687021406,
+          "pearson": 0.4069699661545,
+          "ci": 0.6366217572373183,
+          "protein_compression": 4.978493820453619,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6231161853593017
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.44273833732544793,
+          "rmse": 0.6653858559703895,
+          "pearson": 0.5864512732743237,
+          "ci": 0.7118991470534851,
+          "protein_compression": 4.9829496378781455,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.7517991875519057
+        },
+        "test_mean_cold_rmse": 0.677484224731017,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.6620185451298383,
+          "rmse": 0.8136452206765786,
+          "pearson": 0.5188172150771642,
+          "ci": 0.7128341207688823,
+          "protein_compression": 4.995121951219512,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.20191373091129
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 1.0120808079818744,
+          "rmse": 1.0060222701222248,
+          "pearson": 0.07131965691656639,
+          "ci": 0.5371352785145889,
+          "protein_compression": 4.995121951219512,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.15
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 4.997326374053955,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 4.992920875549316,
+          "median": 5.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 4.983798980712891,
+          "median": 5.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 4.996058940887451,
+          "median": 5.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 4.994011878967285,
+          "median": 5.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 5.0,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 4.986274719238281,
+          "median": 5.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 4.9815263748168945,
+          "median": 5.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 4.990682125091553,
+          "median": 5.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 4.988030910491943,
+          "median": 5.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 95.859355114,
+          "train_norm_mse": 0.6474418090446189,
+          "mean_cold_rmse": 0.6750164047195991,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.414130398140565,
+            "rmse": 0.6435296404522212,
+            "pearson": 0.6270682923772407,
+            "ci": 0.7342269394003234,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.470428430375664,
+            "rmse": 0.6858778538308873,
+            "pearson": 0.6489554941171932,
+            "ci": 0.7452350952353755,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4839174024316067,
+            "rmse": 0.6956417198756891,
+            "pearson": 0.5905180758809704,
+            "ci": 0.7091686704820679,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 190.01832800300002,
+          "train_norm_mse": 0.45880893832100034,
+          "mean_cold_rmse": 0.6462355941531367,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.3945266156519586,
+            "rmse": 0.6281135372302993,
+            "pearson": 0.6514557725475569,
+            "ci": 0.7336824019250293,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3936740983787734,
+            "rmse": 0.6274345371262036,
+            "pearson": 0.7158120313163029,
+            "ci": 0.7554231292546056,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.46670582045683284,
+            "rmse": 0.683158708102907,
+            "pearson": 0.6075498209929979,
+            "ci": 0.690477676673477,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 284.585623126,
+          "train_norm_mse": 0.37418542976351316,
+          "mean_cold_rmse": 0.6650209417987256,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.42429326250848615,
+            "rmse": 0.6513779720780295,
+            "pearson": 0.6322122114892298,
+            "ci": 0.7267399791871557,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.39148477773820595,
+            "rmse": 0.6256874441270225,
+            "pearson": 0.7257131890539038,
+            "ci": 0.7636441629733145,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5155202796051674,
+            "rmse": 0.7179974091911248,
+            "pearson": 0.5705421782360335,
+            "ci": 0.6802416814099655,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 379.150080265,
+          "train_norm_mse": 0.3077601616630025,
+          "mean_cold_rmse": 0.642437157869883,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.3899022027769534,
+            "rmse": 0.6244214944866595,
+            "pearson": 0.6678451027671439,
+            "ci": 0.750071524302648,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36861687790815767,
+            "rmse": 0.6071382691843413,
+            "pearson": 0.7343730622980652,
+            "ci": 0.7699682557644852,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.48407044188255266,
+            "rmse": 0.6957517099386481,
+            "pearson": 0.595698688615014,
+            "ci": 0.6915257784912117,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 473.25967652099996,
+          "train_norm_mse": 0.280876605320901,
+          "mean_cold_rmse": 0.646221400864187,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.3978100238432732,
+            "rmse": 0.6307218276255177,
+            "pearson": 0.6623839872458291,
+            "ci": 0.7457144305209881,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3692517410177637,
+            "rmse": 0.607660876655527,
+            "pearson": 0.7362475701725381,
+            "ci": 0.7701951814097387,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49039417687742254,
+            "rmse": 0.7002814983115165,
+            "pearson": 0.5923371897513164,
+            "ci": 0.6878164297024912,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        }
+      ],
+      "checkpoint": "/data/checkpoints/leap5-v1/leap5-pretrained_heuristic_5x_1x-seed19-best.pt"
+    },
+    {
+      "arm": "pretrained_heuristic_5x_1x",
+      "seed": 29,
+      "source_checkpoint": "/data/checkpoints/leap1-v1/leap1-fixed_ms_plain-seed19-update10000.pt",
+      "loaded_tensor_count": 67,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2046402048,
+      "total_train_seconds": 474.150472864,
+      "best_val": {
+        "epoch": 6,
+        "train_seconds": 283.88138391200005,
+        "train_norm_mse": 0.3797987556785082,
+        "mean_cold_rmse": 0.6551620858053409,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.42540082263423074,
+          "rmse": 0.6522275849994622,
+          "pearson": 0.6407454087069725,
+          "ci": 0.7449998491439315,
+          "protein_compression": 4.986346247474688,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8710919723309365
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.37677100279796494,
+          "rmse": 0.6138167501770907,
+          "pearson": 0.729017070256822,
+          "ci": 0.7642606854555674,
+          "protein_compression": 4.9871853437641755,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8818746268244615
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.4892190025860443,
+          "rmse": 0.6994419222394697,
+          "pearson": 0.591575902462608,
+          "ci": 0.6934108090197003,
+          "protein_compression": 4.987211151155395,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8986223676935494
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.4041299862675617,
+          "rmse": 0.6357121882326637,
+          "pearson": 0.5878914605415531,
+          "ci": 0.7289789889910582,
+          "protein_compression": 4.986348173721799,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.843268726970898
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.5298445897001569,
+          "rmse": 0.7279042448702693,
+          "pearson": 0.5676396982819552,
+          "ci": 0.6871545205350615,
+          "protein_compression": 4.978532360152588,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6392005897839836
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.6013483447608211,
+          "rmse": 0.7754665336175515,
+          "pearson": 0.33551991749873467,
+          "ci": 0.5976246839847124,
+          "protein_compression": 4.978493820453619,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6231161853593017
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.4830056400995293,
+          "rmse": 0.6949860718744868,
+          "pearson": 0.5511818314802265,
+          "ci": 0.6872431832090788,
+          "protein_compression": 4.9829496378781455,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.7517991875519057
+        },
+        "test_mean_cold_rmse": 0.7130276555734948,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.6644354210395641,
+          "rmse": 0.8151290824400539,
+          "pearson": 0.4505732079220718,
+          "ci": 0.6672060060837486,
+          "protein_compression": 4.995121951219512,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.20191373091129
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.8981704488211609,
+          "rmse": 0.9477185493706246,
+          "pearson": 0.07081574100985223,
+          "ci": 0.5490716180371353,
+          "protein_compression": 4.995121951219512,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.15
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 4.997326374053955,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 4.992920875549316,
+          "median": 5.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 4.983798980712891,
+          "median": 5.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 4.996058940887451,
+          "median": 5.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 4.994011878967285,
+          "median": 5.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 5.0,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 4.986274719238281,
+          "median": 5.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 4.9815263748168945,
+          "median": 5.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 4.990682125091553,
+          "median": 5.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 4.988030910491943,
+          "median": 5.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 94.12281887300003,
+          "train_norm_mse": 0.6555267818220932,
+          "mean_cold_rmse": 0.6754264268423403,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.43405090175924554,
+            "rmse": 0.6588253955026669,
+            "pearson": 0.6071995050702946,
+            "ci": 0.7208900719768708,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.46702492528732137,
+            "rmse": 0.6833922192177208,
+            "pearson": 0.6424873965523002,
+            "ci": 0.7332207801705019,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4679403626261456,
+            "rmse": 0.684061665806633,
+            "pearson": 0.6027776184949079,
+            "ci": 0.69530049777849,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 188.91129821700008,
+          "train_norm_mse": 0.4670456434445596,
+          "mean_cold_rmse": 0.6691714592108987,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.43884934316257573,
+            "rmse": 0.6624570500512285,
+            "pearson": 0.6268379489947221,
+            "ci": 0.7390477170977622,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.4090271320534256,
+            "rmse": 0.6395522903198968,
+            "pearson": 0.7058064123044251,
+            "ci": 0.7525246061862559,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4977373576014505,
+            "rmse": 0.7055050372615709,
+            "pearson": 0.5928939226313705,
+            "ci": 0.6916164587077386,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 283.88138391200005,
+          "train_norm_mse": 0.3797987556785082,
+          "mean_cold_rmse": 0.6551620858053409,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.42540082263423074,
+            "rmse": 0.6522275849994622,
+            "pearson": 0.6407454087069725,
+            "ci": 0.7449998491439315,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.37677100279796494,
+            "rmse": 0.6138167501770907,
+            "pearson": 0.729017070256822,
+            "ci": 0.7642606854555674,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4892190025860443,
+            "rmse": 0.6994419222394697,
+            "pearson": 0.591575902462608,
+            "ci": 0.6934108090197003,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 378.89140218900013,
+          "train_norm_mse": 0.3194781021892264,
+          "mean_cold_rmse": 0.655384607172773,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4212551749393962,
+            "rmse": 0.6490417358994691,
+            "pearson": 0.6408790446591339,
+            "ci": 0.748563823762001,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.37026917403259274,
+            "rmse": 0.608497472494827,
+            "pearson": 0.7326415346986939,
+            "ci": 0.7663814160373779,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5021346699329091,
+            "rmse": 0.7086146131240232,
+            "pearson": 0.5755670221658054,
+            "ci": 0.6939090843875685,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 474.150472864,
+          "train_norm_mse": 0.2862517253895152,
+          "mean_cold_rmse": 0.656943632627594,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4254992849410634,
+            "rmse": 0.6523030621889364,
+            "pearson": 0.6428401605986066,
+            "ci": 0.7485556854740957,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36740739289969526,
+            "rmse": 0.6061413967876598,
+            "pearson": 0.7367614462114837,
+            "ci": 0.7681127499518259,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5074944383374371,
+            "rmse": 0.712386438906186,
+            "pearson": 0.5794416363471103,
+            "ci": 0.6953292235320131,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        }
+      ],
+      "checkpoint": null
+    },
+    {
+      "arm": "pretrained_heuristic_5x_1x",
+      "seed": 31,
+      "source_checkpoint": "/data/checkpoints/leap1-v1/leap1-fixed_ms_plain-seed19-update10000.pt",
+      "loaded_tensor_count": 67,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2046402048,
+      "total_train_seconds": 476.14467812700013,
+      "best_val": {
+        "epoch": 8,
+        "train_seconds": 380.87198243199987,
+        "train_norm_mse": 0.3179978608163814,
+        "mean_cold_rmse": 0.6465238856431575,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.39955153483147493,
+          "rmse": 0.6321008897569081,
+          "pearson": 0.654604085241126,
+          "ci": 0.7523212646714144,
+          "protein_compression": 4.986346247474688,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8710919723309365
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.3687039859878322,
+          "rmse": 0.6072100015545134,
+          "pearson": 0.7362891629843207,
+          "ci": 0.7777227607823377,
+          "protein_compression": 4.9871853437641755,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8818746268244615
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.49036513986397895,
+          "rmse": 0.700260765618051,
+          "pearson": 0.5904330075262088,
+          "ci": 0.7094950571518276,
+          "protein_compression": 4.987211151155395,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8986223676935494
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.3811992065219342,
+          "rmse": 0.6174133190350968,
+          "pearson": 0.6069494090056876,
+          "ci": 0.7343202928605245,
+          "protein_compression": 4.986348173721799,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.843268726970898
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.46305097533859035,
+          "rmse": 0.6804784899896472,
+          "pearson": 0.6051055278477722,
+          "ci": 0.7026184260818166,
+          "protein_compression": 4.978532360152588,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6392005897839836
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5346772688604078,
+          "rmse": 0.7312162941704785,
+          "pearson": 0.376171532716628,
+          "ci": 0.6205100769393053,
+          "protein_compression": 4.978493820453619,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6231161853593017
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.44371879840029405,
+          "rmse": 0.6661222098086012,
+          "pearson": 0.5781494136503553,
+          "ci": 0.7064820156554584,
+          "protein_compression": 4.9829496378781455,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.7517991875519057
+        },
+        "test_mean_cold_rmse": 0.6763693677317408,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.5425998729446573,
+          "rmse": 0.7366137881852723,
+          "pearson": 0.5464415228150189,
+          "ci": 0.7262960326192479,
+          "protein_compression": 4.995121951219512,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.20191373091129
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.5628606130783989,
+          "rmse": 0.750240370200377,
+          "pearson": 0.37133435855747826,
+          "ci": 0.6445623342175066,
+          "protein_compression": 4.995121951219512,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.15
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 4.997326374053955,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 4.992920875549316,
+          "median": 5.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 4.983798980712891,
+          "median": 5.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 4.996058940887451,
+          "median": 5.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 4.994011878967285,
+          "median": 5.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 5.0,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 4.986274719238281,
+          "median": 5.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 4.9815263748168945,
+          "median": 5.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 4.990682125091553,
+          "median": 5.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 4.988030910491943,
+          "median": 5.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 95.35265264800023,
+          "train_norm_mse": 0.6402861768703348,
+          "mean_cold_rmse": 0.6804011395456194,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.441388243529221,
+            "rmse": 0.6643705619074501,
+            "pearson": 0.5988369370241534,
+            "ci": 0.7214446665233976,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.4598162287205482,
+            "rmse": 0.6780975067942281,
+            "pearson": 0.6609925839109947,
+            "ci": 0.7579931072252698,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.48823108924903835,
+            "rmse": 0.6987353499351799,
+            "pearson": 0.5925586405303971,
+            "ci": 0.7118865925883829,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 190.5306254850002,
+          "train_norm_mse": 0.4652298655254918,
+          "mean_cold_rmse": 0.6468621787885651,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.41270390180487554,
+            "rmse": 0.6424203466616507,
+            "pearson": 0.6338492026268904,
+            "ci": 0.7453703066559815,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3763003275374326,
+            "rmse": 0.6134332298933867,
+            "pearson": 0.7231422030016507,
+            "ci": 0.770771002732449,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.46885922625106413,
+            "rmse": 0.684732959810658,
+            "pearson": 0.5996580211215374,
+            "ci": 0.711319685960746,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 285.550943685,
+          "train_norm_mse": 0.38521370737721106,
+          "mean_cold_rmse": 0.6516278257584979,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.40984169991621583,
+            "rmse": 0.6401888002114813,
+            "pearson": 0.6445491497112658,
+            "ci": 0.7467323781585821,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.37986717933261316,
+            "rmse": 0.616333659094336,
+            "pearson": 0.7335124467714814,
+            "ci": 0.771112625579758,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4877081114196422,
+            "rmse": 0.6983610179696761,
+            "pearson": 0.5955562801290326,
+            "ci": 0.7037808060415384,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 380.87198243199987,
+          "train_norm_mse": 0.3179978608163814,
+          "mean_cold_rmse": 0.6465238856431575,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.39955153483147493,
+            "rmse": 0.6321008897569081,
+            "pearson": 0.654604085241126,
+            "ci": 0.7523212646714144,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3687039859878322,
+            "rmse": 0.6072100015545134,
+            "pearson": 0.7362891629843207,
+            "ci": 0.7777227607823377,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49036513986397895,
+            "rmse": 0.700260765618051,
+            "pearson": 0.5904330075262088,
+            "ci": 0.7094950571518276,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 476.14467812700013,
+          "train_norm_mse": 0.2879496797465951,
+          "mean_cold_rmse": 0.649894954599438,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4046952742342699,
+            "rmse": 0.6361566428437809,
+            "pearson": 0.6545771340497106,
+            "ci": 0.7533145989504653,
+            "protein_compression": 4.986346247474688,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710919723309365
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36909865714969947,
+            "rmse": 0.6075349020012756,
+            "pearson": 0.7372207700996358,
+            "ci": 0.7772107268506484,
+            "protein_compression": 4.9871853437641755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8818746268244615
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4984265664066362,
+            "rmse": 0.7059933189532577,
+            "pearson": 0.5867476353059136,
+            "ci": 0.706578228611658,
+            "protein_compression": 4.987211151155395,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8986223676935494
+          }
+        }
+      ],
+      "checkpoint": null
+    },
+    {
+      "arm": "pretrained_unsup_prot_1x_lig",
+      "seed": 19,
+      "source_checkpoint": "/data/checkpoints/leap2-v1/leap2-adaptive_unsupervised-seed19-update10000.pt",
+      "loaded_tensor_count": 73,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2565914624,
+      "total_train_seconds": 554.1162226339995,
+      "best_val": {
+        "epoch": 8,
+        "train_seconds": 443.4070862919996,
+        "train_norm_mse": 0.30215882156062523,
+        "mean_cold_rmse": 0.647082212284206,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.40366217322014364,
+          "rmse": 0.6353441376294768,
+          "pearson": 0.6536728997655696,
+          "ci": 0.7517396086634788,
+          "protein_compression": 4.999662298227434,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8785319946082977
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.36404105056299935,
+          "rmse": 0.6033581445236315,
+          "pearson": 0.7394679784451836,
+          "ci": 0.7739553013193581,
+          "protein_compression": 4.911506047798219,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.839118089117236
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.49356857032015045,
+          "rmse": 0.7025443546995097,
+          "pearson": 0.5896583634376029,
+          "ci": 0.6944938475646927,
+          "protein_compression": 4.910488028889306,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.854836896995095
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.394994346608922,
+          "rmse": 0.6284857568862814,
+          "pearson": 0.5888275035951936,
+          "ci": 0.7437812481246124,
+          "protein_compression": 5.000520010699071,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.851053271098701
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.5084879065235075,
+          "rmse": 0.7130833797835338,
+          "pearson": 0.5776084365698999,
+          "ci": 0.6938116217255149,
+          "protein_compression": 5.037587944441993,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.66772287698675
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5717841066222048,
+          "rmse": 0.7561640738769627,
+          "pearson": 0.34290731884999476,
+          "ci": 0.6093765480232508,
+          "protein_compression": 5.0697254685014865,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6666198459447212
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.47385045989001806,
+          "rmse": 0.6883679683788446,
+          "pearson": 0.5519083350765536,
+          "ci": 0.7024648474162961,
+          "protein_compression": 5.010608421895609,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.7661624664319495
+        },
+        "test_mean_cold_rmse": 0.6992444035155927,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.9148608764542295,
+          "rmse": 0.9564835996786508,
+          "pearson": 0.32657499556325903,
+          "ci": 0.6493754449550191,
+          "protein_compression": 5.408503312031282,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.476105013690435
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.8697497344642686,
+          "rmse": 0.9326037392506362,
+          "pearson": 0.10650666417154521,
+          "ci": 0.5543766578249337,
+          "protein_compression": 5.390451987656562,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.404701576576577
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 5.566844940185547,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 7.3293681144714355,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 6.993592262268066,
+          "median": 7.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 7.830530643463135,
+          "median": 8.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 6.557201385498047,
+          "median": 6.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 5.846473217010498,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 7.196926593780518,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 7.0351881980896,
+          "median": 7.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 7.9068217277526855,
+          "median": 8.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 6.783961772918701,
+          "median": 7.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 111.52762525699995,
+          "train_norm_mse": 0.6232118944512265,
+          "mean_cold_rmse": 0.6828331543898426,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.43694208751602254,
+            "rmse": 0.6610159510299449,
+            "pearson": 0.6008794752674884,
+            "ci": 0.7281387060678016,
+            "protein_compression": 5.094892231850674,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.931417342460191
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.4547599726239462,
+            "rmse": 0.6743589345622598,
+            "pearson": 0.6518329704417885,
+            "ci": 0.7538059587565142,
+            "protein_compression": 5.020727987296249,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9007103786181236
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5085466631448351,
+            "rmse": 0.7131245775773228,
+            "pearson": 0.5591014103446493,
+            "ci": 0.6990936947126292,
+            "protein_compression": 5.019119321742795,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9167240845397537
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 223.2827852979999,
+          "train_norm_mse": 0.45151092419154043,
+          "mean_cold_rmse": 0.650534963467462,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.40689113083971334,
+            "rmse": 0.6378801853324129,
+            "pearson": 0.6423777584605729,
+            "ci": 0.736341769451699,
+            "protein_compression": 4.925066086855737,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8367093638988976
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.38865930274367666,
+            "rmse": 0.6234254588510776,
+            "pearson": 0.7172163576649461,
+            "ci": 0.7641966978949093,
+            "protein_compression": 4.801724362520708,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7764486650736715
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.47651304933037536,
+            "rmse": 0.6902992462188955,
+            "pearson": 0.6004978712816634,
+            "ci": 0.694145101389488,
+            "protein_compression": 4.801566526342646,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7920377612340235
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 333.5724576969999,
+          "train_norm_mse": 0.3680852876210236,
+          "mean_cold_rmse": 0.6592165408992916,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4204871059606419,
+            "rmse": 0.648449771347513,
+            "pearson": 0.6377978295057077,
+            "ci": 0.7427330382200465,
+            "protein_compression": 5.01271701674429,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.885815227654549
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.38210734247063544,
+            "rmse": 0.618148317534421,
+            "pearson": 0.731710348526238,
+            "ci": 0.7689534624276253,
+            "protein_compression": 4.911439324549354,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.839080233089536
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5055942837420021,
+            "rmse": 0.7110515338159409,
+            "pearson": 0.58561885681561,
+            "ci": 0.6883480890541837,
+            "protein_compression": 4.9097834395569135,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8544330800144753
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 443.4070862919996,
+          "train_norm_mse": 0.30215882156062523,
+          "mean_cold_rmse": 0.647082212284206,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.40366217322014364,
+            "rmse": 0.6353441376294768,
+            "pearson": 0.6536728997655696,
+            "ci": 0.7517396086634788,
+            "protein_compression": 4.999662298227434,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8785319946082977
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36404105056299935,
+            "rmse": 0.6033581445236315,
+            "pearson": 0.7394679784451836,
+            "ci": 0.7739553013193581,
+            "protein_compression": 4.911506047798219,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.839118089117236
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49356857032015045,
+            "rmse": 0.7025443546995097,
+            "pearson": 0.5896583634376029,
+            "ci": 0.6944938475646927,
+            "protein_compression": 4.910488028889306,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.854836896995095
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 554.1162226339995,
+          "train_norm_mse": 0.2712901882293531,
+          "mean_cold_rmse": 0.6515006704148011,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.41078715234591745,
+            "rmse": 0.6409267917211118,
+            "pearson": 0.6514325074431692,
+            "ci": 0.749030220440415,
+            "protein_compression": 4.988620258558653,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8723633082413382
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36577037447363236,
+            "rmse": 0.6047895290707606,
+            "pearson": 0.7420480017752265,
+            "ci": 0.7749603530672127,
+            "protein_compression": 4.885590302231457,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8243933142441993
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5023771549902711,
+            "rmse": 0.708785690452531,
+            "pearson": 0.5878710378033878,
+            "ci": 0.6910802964000886,
+            "protein_compression": 4.884564873212385,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8399590898827154
+          }
+        }
+      ],
+      "checkpoint": "/data/checkpoints/leap5-v1/leap5-pretrained_unsup_prot_1x_lig-seed19-best.pt"
+    },
+    {
+      "arm": "pretrained_unsup_prot_1x_lig",
+      "seed": 29,
+      "source_checkpoint": "/data/checkpoints/leap2-v1/leap2-adaptive_unsupervised-seed19-update10000.pt",
+      "loaded_tensor_count": 73,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2555346944,
+      "total_train_seconds": 553.0002197630001,
+      "best_val": {
+        "epoch": 8,
+        "train_seconds": 443.1835205299999,
+        "train_norm_mse": 0.320130831747516,
+        "mean_cold_rmse": 0.6226818209856296,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.3733303672082477,
+          "rmse": 0.6110076654251138,
+          "pearson": 0.6811054363673014,
+          "ci": 0.7620296466580352,
+          "protein_compression": 4.934637800669634,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8420954146169923
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.3447898064205137,
+          "rmse": 0.5871880503045968,
+          "pearson": 0.7588502501606851,
+          "ci": 0.7911386636461514,
+          "protein_compression": 4.878477927583333,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8203447502836183
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.4486986838603147,
+          "rmse": 0.6698497472271783,
+          "pearson": 0.6308685854778708,
+          "ci": 0.727653925785696,
+          "protein_compression": 4.8778296727506465,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8360866738319865
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.43699171206491505,
+          "rmse": 0.6610534865386575,
+          "pearson": 0.5631174938261423,
+          "ci": 0.7214187598770413,
+          "protein_compression": 4.934271795128885,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8145540351809895
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.4559202800503479,
+          "rmse": 0.6752186905368867,
+          "pearson": 0.6224107742835242,
+          "ci": 0.700924076402054,
+          "protein_compression": 4.928749185608893,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6149790826850334
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5317489036871471,
+          "rmse": 0.7292111516475507,
+          "pearson": 0.3957716146103356,
+          "ci": 0.6180804453411567,
+          "protein_compression": 4.949989197072407,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.609412215987654
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.4619584399062406,
+          "rmse": 0.679675245912517,
+          "pearson": 0.5704807612983277,
+          "ci": 0.6976580238441769,
+          "protein_compression": 4.927977462112024,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.723105164674044
+        },
+        "test_mean_cold_rmse": 0.6884944429076983,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.8019097671703048,
+          "rmse": 0.8954941469212989,
+          "pearson": 0.3436271753850765,
+          "ci": 0.6495372467801437,
+          "protein_compression": 5.094247313305665,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.268480526604498
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.9349547448181793,
+          "rmse": 0.9669305791100927,
+          "pearson": -0.012640898843670348,
+          "ci": 0.5384615384615384,
+          "protein_compression": 5.078843851547802,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.204649287825854
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 6.582887649536133,
+          "median": 6.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 7.137498378753662,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 6.9501872062683105,
+          "median": 7.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 7.798213481903076,
+          "median": 8.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 6.543964862823486,
+          "median": 6.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 7.410788536071777,
+          "median": 8.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 6.968073844909668,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 6.918847560882568,
+          "median": 7.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 7.609317779541016,
+          "median": 8.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 6.7474565505981445,
+          "median": 7.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 111.32002994599998,
+          "train_norm_mse": 0.6379102501831766,
+          "mean_cold_rmse": 0.6746103332778827,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4314016854023173,
+            "rmse": 0.6568117579659467,
+            "pearson": 0.624081577611326,
+            "ci": 0.7397894922661122,
+            "protein_compression": 4.917459485563463,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8324249502900134
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.4545121674912086,
+            "rmse": 0.6741751756711372,
+            "pearson": 0.6750839912129777,
+            "ci": 0.7552889488745396,
+            "protein_compression": 4.918100049652822,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8428578641488778
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.48003290006378946,
+            "rmse": 0.6928440661965645,
+            "pearson": 0.618440998239665,
+            "ci": 0.7262994676884961,
+            "protein_compression": 4.917827763899196,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8590416149411806
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 222.59589754699982,
+          "train_norm_mse": 0.46402562338716263,
+          "mean_cold_rmse": 0.6428182820745553,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.39805621692831505,
+            "rmse": 0.6309169651612763,
+            "pearson": 0.6573885782156671,
+            "ci": 0.7568862487018438,
+            "protein_compression": 4.918354287037084,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8329291372035312
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.38793678055283015,
+            "rmse": 0.6228457116757168,
+            "pearson": 0.7310640566084218,
+            "ci": 0.7829289061503322,
+            "protein_compression": 4.873649286593115,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8175943158740306
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4552095234316943,
+            "rmse": 0.6746921693866724,
+            "pearson": 0.6380942185939206,
+            "ci": 0.7321657323809426,
+            "protein_compression": 4.872575976470467,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.833064056353074
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 332.77622723299964,
+          "train_norm_mse": 0.3855312262918577,
+          "mean_cold_rmse": 0.6310149496660912,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.38273843851834355,
+            "rmse": 0.6186585799278497,
+            "pearson": 0.6687841051885669,
+            "ci": 0.755993617465004,
+            "protein_compression": 4.975379687693503,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8649563183698143
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36422629399619455,
+            "rmse": 0.6035116353445015,
+            "pearson": 0.7443096217005776,
+            "ci": 0.7783823197365661,
+            "protein_compression": 4.966697136697718,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.870334954206943
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4500727741768907,
+            "rmse": 0.6708746337259225,
+            "pearson": 0.6316334191592379,
+            "ci": 0.7183416575908813,
+            "protein_compression": 4.9655257936507935,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.88628398373812
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 443.1835205299999,
+          "train_norm_mse": 0.320130831747516,
+          "mean_cold_rmse": 0.6226818209856296,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.3733303672082477,
+            "rmse": 0.6110076654251138,
+            "pearson": 0.6811054363673014,
+            "ci": 0.7620296466580352,
+            "protein_compression": 4.934637800669634,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8420954146169923
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3447898064205137,
+            "rmse": 0.5871880503045968,
+            "pearson": 0.7588502501606851,
+            "ci": 0.7911386636461514,
+            "protein_compression": 4.878477927583333,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8203447502836183
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4486986838603147,
+            "rmse": 0.6698497472271783,
+            "pearson": 0.6308685854778708,
+            "ci": 0.727653925785696,
+            "protein_compression": 4.8778296727506465,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8360866738319865
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 553.0002197630001,
+          "train_norm_mse": 0.28668847600394776,
+          "mean_cold_rmse": 0.6253220281608107,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.37591707339932257,
+            "rmse": 0.6131207657544495,
+            "pearson": 0.6794635202454341,
+            "ci": 0.7620762929423709,
+            "protein_compression": 4.978759659181165,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.866848175716346
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.34178366513358827,
+            "rmse": 0.5846226690212998,
+            "pearson": 0.7578568395292784,
+            "ci": 0.7881445929376949,
+            "protein_compression": 4.923736684051977,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.84605248910039
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.45998596257515406,
+            "rmse": 0.678222649706683,
+            "pearson": 0.6163973841381252,
+            "ci": 0.719942380796663,
+            "protein_compression": 4.922728830273369,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8618474033532944
+          }
+        }
+      ],
+      "checkpoint": null
+    },
+    {
+      "arm": "pretrained_unsup_prot_1x_lig",
+      "seed": 31,
+      "source_checkpoint": "/data/checkpoints/leap2-v1/leap2-adaptive_unsupervised-seed19-update10000.pt",
+      "loaded_tensor_count": 73,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2588428288,
+      "total_train_seconds": 559.8452242129997,
+      "best_val": {
+        "epoch": 10,
+        "train_seconds": 559.8452242129997,
+        "train_norm_mse": 0.2642393217836091,
+        "mean_cold_rmse": 0.6124372729996889,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.37480054082551567,
+          "rmse": 0.6122095563003861,
+          "pearson": 0.6865424070257861,
+          "ci": 0.7604467165779704,
+          "protein_compression": 4.986481279319381,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8711674739134674
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.31545575755811933,
+          "rmse": 0.5616544823627061,
+          "pearson": 0.7766723334294231,
+          "ci": 0.7950283600341836,
+          "protein_compression": 4.898460290974051,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.831711096794414
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.44016295723273086,
+          "rmse": 0.6634477803359741,
+          "pearson": 0.641288773699781,
+          "ci": 0.7191497052737689,
+          "protein_compression": 4.897747057277367,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8475299065349486
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.41290327241471114,
+          "rmse": 0.6425754993887576,
+          "pearson": 0.5959453820243261,
+          "ci": 0.7354757316512079,
+          "protein_compression": 4.99020355636478,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8453877322722363
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.43407767213361814,
+          "rmse": 0.6588457119338473,
+          "pearson": 0.6354385807160218,
+          "ci": 0.7037484026402027,
+          "protein_compression": 5.066700308868436,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6817000513785443
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5147671708975387,
+          "rmse": 0.7174727666591525,
+          "pearson": 0.4218290990494346,
+          "ci": 0.6297169179053766,
+          "protein_compression": 5.077977489177489,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.670528201755381
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.4375585510922686,
+          "rmse": 0.6614820867508572,
+          "pearson": 0.5935199517833658,
+          "ci": 0.6995655310015458,
+          "protein_compression": 5.015807738020236,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.76885699271488
+        },
+        "test_mean_cold_rmse": 0.6729646593272524,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.6789549411071459,
+          "rmse": 0.8239872214465137,
+          "pearson": 0.47434844067573334,
+          "ci": 0.6846482428321792,
+          "protein_compression": 4.991624249279578,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.199555296504976
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.7206736225150899,
+          "rmse": 0.848924980498919,
+          "pearson": 0.26998497446345654,
+          "ci": 0.623342175066313,
+          "protein_compression": 4.97670521199933,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.137926474477651
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 5.2406415939331055,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 7.089476108551025,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 7.007495880126953,
+          "median": 7.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 7.607461929321289,
+          "median": 8.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 6.5789475440979,
+          "median": 6.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 5.701244831085205,
+          "median": 5.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 7.124123573303223,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 6.886298656463623,
+          "median": 7.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 7.7790350914001465,
+          "median": 8.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 6.831238746643066,
+          "median": 7.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 112.37087240599976,
+          "train_norm_mse": 0.6370299387141931,
+          "mean_cold_rmse": 0.6584267278289865,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4175770262752679,
+            "rmse": 0.6462020011383962,
+            "pearson": 0.6227317844672411,
+            "ci": 0.7305567038848878,
+            "protein_compression": 4.9460562778121,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8485130640869603
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.42964440200744974,
+            "rmse": 0.6554726554231304,
+            "pearson": 0.6816821424961236,
+            "ci": 0.7533293548505907,
+            "protein_compression": 4.937664482496698,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.853937614930385
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4537444059044898,
+            "rmse": 0.6736055269254326,
+            "pearson": 0.6193799521290472,
+            "ci": 0.7073041361669038,
+            "protein_compression": 4.938799503488961,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8710370367536506
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 224.5031671859997,
+          "train_norm_mse": 0.4516186134942731,
+          "mean_cold_rmse": 0.6358799148943403,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4073817536506831,
+            "rmse": 0.6382646423315983,
+            "pearson": 0.653323352543037,
+            "ci": 0.7423334019684334,
+            "protein_compression": 4.856521407059695,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7979686438596882
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.35046709487932814,
+            "rmse": 0.5920026139125808,
+            "pearson": 0.7475698389433099,
+            "ci": 0.7802492352185398,
+            "protein_compression": 4.740900828563762,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.74139340626848
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4588334880938284,
+            "rmse": 0.6773724884388415,
+            "pearson": 0.626160545562534,
+            "ci": 0.7103282592783408,
+            "protein_compression": 4.74065584176772,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7565884853491243
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 336.96431210699984,
+          "train_norm_mse": 0.3630478950518972,
+          "mean_cold_rmse": 0.6274282083510196,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.3955779917072663,
+            "rmse": 0.628949911922457,
+            "pearson": 0.6625159878101657,
+            "ci": 0.7501390787087567,
+            "protein_compression": 4.968108439288163,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8608839781244493
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3316272517025434,
+            "rmse": 0.5758708637381678,
+            "pearson": 0.7644829958751976,
+            "ci": 0.7826533392832646,
+            "protein_compression": 4.900490527537368,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.832864513896278
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.45895726723361463,
+            "rmse": 0.6774638493924341,
+            "pearson": 0.6177830123280258,
+            "ci": 0.7051422514841899,
+            "protein_compression": 4.900118989655451,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8488909936742326
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 448.41700761199945,
+          "train_norm_mse": 0.29637881880945965,
+          "mean_cold_rmse": 0.6163008884433646,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.3770719819385047,
+            "rmse": 0.6140618714254328,
+            "pearson": 0.6804755174546018,
+            "ci": 0.7576265020765206,
+            "protein_compression": 4.94082511778293,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.845573962256687
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3203882230193931,
+            "rmse": 0.5660284648490684,
+            "pearson": 0.7717841575294956,
+            "ci": 0.7939487117349049,
+            "protein_compression": 4.844502442139311,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.800960423911244
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.44730993149676634,
+            "rmse": 0.6688123290555926,
+            "pearson": 0.6306642620227149,
+            "ci": 0.7163074084184159,
+            "protein_compression": 4.8436573464009225,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.816394883293762
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 559.8452242129997,
+          "train_norm_mse": 0.2642393217836091,
+          "mean_cold_rmse": 0.6124372729996889,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.37480054082551567,
+            "rmse": 0.6122095563003861,
+            "pearson": 0.6865424070257861,
+            "ci": 0.7604467165779704,
+            "protein_compression": 4.986481279319381,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8711674739134674
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.31545575755811933,
+            "rmse": 0.5616544823627061,
+            "pearson": 0.7766723334294231,
+            "ci": 0.7950283600341836,
+            "protein_compression": 4.898460290974051,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.831711096794414
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.44016295723273086,
+            "rmse": 0.6634477803359741,
+            "pearson": 0.641288773699781,
+            "ci": 0.7191497052737689,
+            "protein_compression": 4.897747057277367,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8475299065349486
+          }
+        }
+      ],
+      "checkpoint": null
+    },
+    {
+      "arm": "pretrained_guided_prot_1x_lig",
+      "seed": 19,
+      "source_checkpoint": "/data/checkpoints/leap2-v1/leap2-adaptive_struct_guided-seed19-update10000.pt",
+      "loaded_tensor_count": 73,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2526928384,
+      "total_train_seconds": 551.0838849479987,
+      "best_val": {
+        "epoch": 8,
+        "train_seconds": 441.89195357499875,
+        "train_norm_mse": 0.3135196636993003,
+        "mean_cold_rmse": 0.648496067595995,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.41616983758750514,
+          "rmse": 0.6451122674290927,
+          "pearson": 0.6436152594872068,
+          "ci": 0.7467515659918549,
+          "protein_compression": 5.025320018239647,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.892836347693272
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.35966278513772043,
+          "rmse": 0.5997189217772942,
+          "pearson": 0.7425758948048498,
+          "ci": 0.7569248018720932,
+          "protein_compression": 4.963059879395361,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8682835731064347
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.49092025068108347,
+          "rmse": 0.7006570135815979,
+          "pearson": 0.5900750437179398,
+          "ci": 0.6879210846099213,
+          "protein_compression": 4.964071966849459,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.885455746316513
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.38343271530437456,
+          "rmse": 0.6192194403475836,
+          "pearson": 0.6020215485100749,
+          "ci": 0.7413536797604838,
+          "protein_compression": 5.02172221584459,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.862675930341919
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.44377828377921463,
+          "rmse": 0.6661668588118255,
+          "pearson": 0.6277192178588488,
+          "ci": 0.7193282996108374,
+          "protein_compression": 4.662133110501277,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.48242375322965
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5023182085750396,
+          "rmse": 0.7087441065540084,
+          "pearson": 0.42977119433078514,
+          "ci": 0.6612304460987775,
+          "protein_compression": 4.658687543289974,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.4662317580388846
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.4322191458767641,
+          "rmse": 0.6574337577861089,
+          "pearson": 0.5897144752697043,
+          "ci": 0.7141633249867244,
+          "protein_compression": 4.849928972267902,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6820269541778976
+        },
+        "test_mean_cold_rmse": 0.6647101352378059,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.5348542284189293,
+          "rmse": 0.7313372877263468,
+          "pearson": 0.5117061995295474,
+          "ci": 0.6958449291308006,
+          "protein_compression": 6.107892568792223,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.920353086981814
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.5669898165051563,
+          "rmse": 0.7529872618478723,
+          "pearson": 0.3733110405799241,
+          "ci": 0.649867374005305,
+          "protein_compression": 6.0839991804958,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.8318406423718345
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 2.946524143218994,
+          "median": 1.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 7.749671459197998,
+          "median": 8.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 8.589892387390137,
+          "median": 9.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 8.54913330078125,
+          "median": 9.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 6.851244926452637,
+          "median": 7.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 2.51037335395813,
+          "median": 1.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 7.347903728485107,
+          "median": 8.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 9.013635635375977,
+          "median": 9.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 8.457903861999512,
+          "median": 9.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 6.569718837738037,
+          "median": 6.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 110.22795680299942,
+          "train_norm_mse": 0.62580340537695,
+          "mean_cold_rmse": 0.6703946831916783,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.42206625556286825,
+            "rmse": 0.6496662647566581,
+            "pearson": 0.6159566499627681,
+            "ci": 0.731483542396907,
+            "protein_compression": 5.1913920478907425,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.984437975021298
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.449754883777979,
+            "rmse": 0.6706376695190772,
+            "pearson": 0.6627258043047011,
+            "ci": 0.7354086343039514,
+            "protein_compression": 5.2091958456430625,
+            "ligand_compression": 1.0,
+            "overall_compression": 4.005253705547966
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4773153337159735,
+            "rmse": 0.6908801152992996,
+            "pearson": 0.5908511055122609,
+            "ci": 0.6898671379553537,
+            "protein_compression": 5.212834497142873,
+            "ligand_compression": 1.0,
+            "overall_compression": 4.025279166815848
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 220.7920211909991,
+          "train_norm_mse": 0.45943067906473756,
+          "mean_cold_rmse": 0.6594798254593359,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.43174705970904625,
+            "rmse": 0.6570746226335683,
+            "pearson": 0.6160469170562162,
+            "ci": 0.7232545423556201,
+            "protein_compression": 4.885513369081501,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.814391161049169
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.38239502669162734,
+            "rmse": 0.6183809721293398,
+            "pearson": 0.718608628082992,
+            "ci": 0.7495695018338208,
+            "protein_compression": 4.821964567123018,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7880609280206925
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49418633781063226,
+            "rmse": 0.7029838816150995,
+            "pearson": 0.5740272496669091,
+            "ci": 0.6744064715861926,
+            "protein_compression": 4.823991100356806,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8050285138395066
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 331.3726795509988,
+          "train_norm_mse": 0.3772713510763774,
+          "mean_cold_rmse": 0.6574604469662871,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.43918758210737324,
+            "rmse": 0.6627122921052342,
+            "pearson": 0.6230698082527923,
+            "ci": 0.7352355577810501,
+            "protein_compression": 5.023186570680167,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8916485028315977
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.36834616557613714,
+            "rmse": 0.606915286985043,
+            "pearson": 0.7394378155260068,
+            "ci": 0.7654140629045095,
+            "protein_compression": 4.938517964724654,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8544204098526382
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49386284973611594,
+            "rmse": 0.702753761808584,
+            "pearson": 0.5901738450288392,
+            "ci": 0.6929011986247662,
+            "protein_compression": 4.940225594502151,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8718517299700768
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 441.89195357499875,
+          "train_norm_mse": 0.3135196636993003,
+          "mean_cold_rmse": 0.648496067595995,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.41616983758750514,
+            "rmse": 0.6451122674290927,
+            "pearson": 0.6436152594872068,
+            "ci": 0.7467515659918549,
+            "protein_compression": 5.025320018239647,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.892836347693272
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.35966278513772043,
+            "rmse": 0.5997189217772942,
+            "pearson": 0.7425758948048498,
+            "ci": 0.7569248018720932,
+            "protein_compression": 4.963059879395361,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8682835731064347
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49092025068108347,
+            "rmse": 0.7006570135815979,
+            "pearson": 0.5900750437179398,
+            "ci": 0.6879210846099213,
+            "protein_compression": 4.964071966849459,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.885455746316513
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 551.0838849479987,
+          "train_norm_mse": 0.282944598254383,
+          "mean_cold_rmse": 0.6535996908162702,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4235604741326845,
+            "rmse": 0.6508152380919523,
+            "pearson": 0.6416894165313737,
+            "ci": 0.7440436995624645,
+            "protein_compression": 4.986574117955037,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.871219382959902
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3635473661012467,
+            "rmse": 0.6029488917820869,
+            "pearson": 0.7436653468415663,
+            "ci": 0.755930425838217,
+            "protein_compression": 4.927889973860719,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8484051268910866
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.49989841002171026,
+            "rmse": 0.7070349425747714,
+            "pearson": 0.5886307804403984,
+            "ci": 0.6839982335990699,
+            "protein_compression": 4.929537030973741,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8657424917955123
+          }
+        }
+      ],
+      "checkpoint": "/data/checkpoints/leap5-v1/leap5-pretrained_guided_prot_1x_lig-seed19-best.pt"
+    },
+    {
+      "arm": "pretrained_guided_prot_1x_lig",
+      "seed": 29,
+      "source_checkpoint": "/data/checkpoints/leap2-v1/leap2-adaptive_struct_guided-seed19-update10000.pt",
+      "loaded_tensor_count": 73,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2561900032,
+      "total_train_seconds": 550.7234386419996,
+      "best_val": {
+        "epoch": 8,
+        "train_seconds": 439.9829601880001,
+        "train_norm_mse": 0.3120222627911881,
+        "mean_cold_rmse": 0.6350427099275099,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.4000780931892497,
+          "rmse": 0.6325172671075863,
+          "pearson": 0.6581591074226519,
+          "ci": 0.7484373825572274,
+          "protein_compression": 4.955298630511773,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8537016107959166
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.3498195889475636,
+          "rmse": 0.5914554834876109,
+          "pearson": 0.7479852034429096,
+          "ci": 0.767938935983615,
+          "protein_compression": 5.017825361423723,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8990831907519437
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.4639726505958388,
+          "rmse": 0.6811553791873326,
+          "pearson": 0.6071145366361095,
+          "ci": 0.6938724396425336,
+          "protein_compression": 5.020819882934846,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.9176870524418597
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.40865524016848104,
+          "rmse": 0.6392614802789864,
+          "pearson": 0.5802103081300117,
+          "ci": 0.728962785642366,
+          "protein_compression": 4.951956257953772,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.824324495817426
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.5615998918052767,
+          "rmse": 0.7493996876202156,
+          "pearson": 0.5373118774825137,
+          "ci": 0.6940791470249054,
+          "protein_compression": 4.521158951587877,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.410341330210141
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5991247449829057,
+          "rmse": 0.77403148836653,
+          "pearson": 0.3412894367771447,
+          "ci": 0.6244899172328425,
+          "protein_compression": 4.526266723466256,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.39919685125366
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.49902934083332984,
+          "rmse": 0.7064200880731873,
+          "pearson": 0.5314481864493145,
+          "ci": 0.6904377685067666,
+          "protein_compression": 4.756412136086936,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.6322762062911664
+        },
+        "test_mean_cold_rmse": 0.7208975520885774,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.6369438199548544,
+          "rmse": 0.7980876016796993,
+          "pearson": 0.49308714671251186,
+          "ci": 0.6935473432140314,
+          "protein_compression": 5.737138612022535,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.687840377849535
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.712365056061007,
+          "rmse": 0.8440172131307554,
+          "pearson": 0.14548334720265568,
+          "ci": 0.5596816976127321,
+          "protein_compression": 5.7261858850752025,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.614511134051025
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 2.922459840774536,
+          "median": 1.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 7.861042022705078,
+          "median": 8.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 8.540684700012207,
+          "median": 9.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 8.81450366973877,
+          "median": 9.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 7.077844142913818,
+          "median": 7.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 2.4771783351898193,
+          "median": 1.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 7.332836151123047,
+          "median": 8.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 8.680008888244629,
+          "median": 9.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 8.53344440460205,
+          "median": 9.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 6.593656539916992,
+          "median": 7.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 109.7021291330002,
+          "train_norm_mse": 0.649267267695353,
+          "mean_cold_rmse": 0.674717366457207,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.45101333254526954,
+            "rmse": 0.671575262011094,
+            "pearson": 0.6130785161666,
+            "ci": 0.7298157226958456,
+            "protein_compression": 4.767191106987983,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7470273246610226
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.44466028066486396,
+            "rmse": 0.6668285241835895,
+            "pearson": 0.6682050888957901,
+            "ci": 0.7582250371114507,
+            "protein_compression": 4.841213931629434,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7990802835936117
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.47025074902501507,
+            "rmse": 0.6857483131769374,
+            "pearson": 0.6094148629246154,
+            "ci": 0.7140719236969455,
+            "protein_compression": 4.843507756925643,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8163085191645845
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 219.75025124100011,
+          "train_norm_mse": 0.45972253086814935,
+          "mean_cold_rmse": 0.6433085590295413,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.40060806758153006,
+            "rmse": 0.632936069110878,
+            "pearson": 0.6460103473745125,
+            "ci": 0.7427272818700648,
+            "protein_compression": 4.856315940426832,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.7978520650782586
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3847822249091829,
+            "rmse": 0.620308169307146,
+            "pearson": 0.7238873995009372,
+            "ci": 0.7678421873256857,
+            "protein_compression": 4.865735257578267,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.81308320387896
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4578977694413129,
+            "rmse": 0.6766814386705999,
+            "pearson": 0.6143562463614325,
+            "ci": 0.7045453769082829,
+            "protein_compression": 4.866943377684679,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.829821500215744
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 330.1619734340002,
+          "train_norm_mse": 0.3774523063251151,
+          "mean_cold_rmse": 0.6364698101849909,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4078744157563238,
+            "rmse": 0.638650464461057,
+            "pearson": 0.64666722579127,
+            "ci": 0.7436302348379065,
+            "protein_compression": 4.907627215107288,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8268814871943184
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3553685596112305,
+            "rmse": 0.5961279725119687,
+            "pearson": 0.7433255931782371,
+            "ci": 0.7669188047897658,
+            "protein_compression": 4.9614854757679625,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8673953657185427
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4551269775013648,
+            "rmse": 0.6746309935819469,
+            "pearson": 0.6167600685473542,
+            "ci": 0.6933973001518272,
+            "protein_compression": 4.964150530316818,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8855005068812978
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 439.9829601880001,
+          "train_norm_mse": 0.3120222627911881,
+          "mean_cold_rmse": 0.6350427099275099,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4000780931892497,
+            "rmse": 0.6325172671075863,
+            "pearson": 0.6581591074226519,
+            "ci": 0.7484373825572274,
+            "protein_compression": 4.955298630511773,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8537016107959166
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.3498195889475636,
+            "rmse": 0.5914554834876109,
+            "pearson": 0.7479852034429096,
+            "ci": 0.767938935983615,
+            "protein_compression": 5.017825361423723,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8990831907519437
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4639726505958388,
+            "rmse": 0.6811553791873326,
+            "pearson": 0.6071145366361095,
+            "ci": 0.6938724396425336,
+            "protein_compression": 5.020819882934846,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9176870524418597
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 550.7234386419996,
+          "train_norm_mse": 0.28036535645344307,
+          "mean_cold_rmse": 0.639035157927068,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4040129362817117,
+            "rmse": 0.6356201194752348,
+            "pearson": 0.6591392794765186,
+            "ci": 0.7488612351777296,
+            "protein_compression": 4.994009604295998,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8753750455586795
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.35147701769546646,
+            "rmse": 0.5928549718906526,
+            "pearson": 0.7485990917813795,
+            "ci": 0.7673222800549372,
+            "protein_compression": 5.05548336714476,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9201533251956455
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.47421180358546544,
+            "rmse": 0.6886303824153168,
+            "pearson": 0.5994428750567172,
+            "ci": 0.6924493502855651,
+            "protein_compression": 5.05780544111284,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.938586486886254
+          }
+        }
+      ],
+      "checkpoint": null
+    },
+    {
+      "arm": "pretrained_guided_prot_1x_lig",
+      "seed": 31,
+      "source_checkpoint": "/data/checkpoints/leap2-v1/leap2-adaptive_struct_guided-seed19-update10000.pt",
+      "loaded_tensor_count": 73,
+      "parameters": 4096518,
+      "peak_cuda_bytes": 2561244672,
+      "total_train_seconds": 568.5924151920017,
+      "best_val": {
+        "epoch": 4,
+        "train_seconds": 223.4198491870011,
+        "train_norm_mse": 0.46335209545636435,
+        "mean_cold_rmse": 0.6518131635604106,
+        "val_cold_drug": {
+          "n_pairs": 13022,
+          "mse": 0.39875366974657933,
+          "rmse": 0.6314694527422362,
+          "pearson": 0.6572764075366889,
+          "ci": 0.7481124465254936,
+          "protein_compression": 5.0469736075739755,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.904876434290586
+        },
+        "val_cold_protein": {
+          "n_pairs": 13173,
+          "mse": 0.4058641052131317,
+          "rmse": 0.6370746465000249,
+          "pearson": 0.7026076522802718,
+          "ci": 0.7590467334717261,
+          "protein_compression": 5.122552300069537,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.9574624298246985
+        },
+        "val_cold_both": {
+          "n_pairs": 2630,
+          "mse": 0.4718252787800971,
+          "rmse": 0.6868953914389709,
+          "pearson": 0.6045278611898476,
+          "ci": 0.6919170698364993,
+          "protein_compression": 5.127784967916843,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.977900042065205
+        }
+      },
+      "locked_test": {
+        "test_cold_drug": {
+          "n_pairs": 9894,
+          "mse": 0.4128646809798779,
+          "rmse": 0.6425454699707079,
+          "pearson": 0.5634253724075631,
+          "ci": 0.7213494788923044,
+          "protein_compression": 5.04182090744047,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.8736675789597714
+        },
+        "test_cold_protein": {
+          "n_pairs": 9189,
+          "mse": 0.5289694139510774,
+          "rmse": 0.7273028351045233,
+          "pearson": 0.5420596179400671,
+          "ci": 0.6992217296706745,
+          "protein_compression": 4.712655737075503,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.5079161814555557
+        },
+        "test_cold_both": {
+          "n_pairs": 1381,
+          "mse": 0.5692146312786304,
+          "rmse": 0.7544631411001006,
+          "pearson": 0.3333040232573032,
+          "ci": 0.6229898280667032,
+          "protein_compression": 4.700685418977578,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.487233519928637
+        },
+        "test_all_reserved": {
+          "n_pairs": 24263,
+          "mse": 0.48408663595785106,
+          "rmse": 0.695763347667762,
+          "pearson": 0.5327954317789374,
+          "ci": 0.702134289313574,
+          "protein_compression": 4.895891809813545,
+          "ligand_compression": 1.0,
+          "overall_compression": 3.706266365563391
+        },
+        "test_mean_cold_rmse": 0.7081038153917772,
+        "test_cold_protein_sp_lt30": {
+          "n_pairs": 181,
+          "mse": 0.5879141536261209,
+          "rmse": 0.7667556022789275,
+          "pearson": 0.4134964273498604,
+          "ci": 0.6775289625266973,
+          "protein_compression": 5.773596660644197,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.710999176635831
+        },
+        "test_cold_both_sp_lt30": {
+          "n_pairs": 29,
+          "mse": 0.6832357806381659,
+          "rmse": 0.8265807768380329,
+          "pearson": 0.22554016271151942,
+          "ci": 0.5676392572944297,
+          "protein_compression": 5.775184753014392,
+          "ligand_compression": 1.0,
+          "overall_compression": 4.644648953540152
+        }
+      },
+      "val_pocket_audit": {
+        "annotated_kinases": 33,
+        "ligand": {
+          "tokens": 2070,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 374,
+          "mean": 2.8449196815490723,
+          "median": 1.0
+        },
+        "domain_non_site": {
+          "tokens": 13702,
+          "mean": 7.783243179321289,
+          "median": 8.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 8271,
+          "mean": 8.645025253295898,
+          "median": 9.0
+        },
+        "helix": {
+          "tokens": 3806,
+          "mean": 8.431160926818848,
+          "median": 9.0
+        },
+        "strand": {
+          "tokens": 3173,
+          "mean": 7.2587456703186035,
+          "median": 7.0
+        }
+      },
+      "test_pocket_audit": {
+        "annotated_kinases": 20,
+        "ligand": {
+          "tokens": 1154,
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "active_atp_site": {
+          "tokens": 241,
+          "mean": 2.709543466567993,
+          "median": 1.0
+        },
+        "domain_non_site": {
+          "tokens": 6703,
+          "mean": 7.364463806152344,
+          "median": 7.0
+        },
+        "non_domain_scaffold": {
+          "tokens": 4547,
+          "mean": 8.967671394348145,
+          "median": 9.0
+        },
+        "helix": {
+          "tokens": 3005,
+          "mean": 8.345091819763184,
+          "median": 9.0
+        },
+        "strand": {
+          "tokens": 1671,
+          "mean": 6.712148189544678,
+          "median": 7.0
+        }
+      },
+      "history": [
+        {
+          "epoch": 2,
+          "train_seconds": 111.10530152500087,
+          "train_norm_mse": 0.6377139816077113,
+          "mean_cold_rmse": 0.6935422444097327,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.45583387343028586,
+            "rmse": 0.6751547033312335,
+            "pearson": 0.5829094399495512,
+            "ci": 0.7129079995003224,
+            "protein_compression": 4.963925935619095,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8585400150824554
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.4769052960682597,
+            "rmse": 0.6905833013245105,
+            "pearson": 0.6422009393479226,
+            "ci": 0.728732910183617,
+            "protein_compression": 4.972600978774527,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8736629018278252
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5110658942413694,
+            "rmse": 0.7148887285734539,
+            "pearson": 0.5663795263333122,
+            "ci": 0.6841786623860636,
+            "protein_compression": 4.976555393370142,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.89256319161664
+          }
+        },
+        {
+          "epoch": 4,
+          "train_seconds": 223.4198491870011,
+          "train_norm_mse": 0.46335209545636435,
+          "mean_cold_rmse": 0.6518131635604106,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.39875366974657933,
+            "rmse": 0.6314694527422362,
+            "pearson": 0.6572764075366889,
+            "ci": 0.7481124465254936,
+            "protein_compression": 5.0469736075739755,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.904876434290586
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.4058641052131317,
+            "rmse": 0.6370746465000249,
+            "pearson": 0.7026076522802718,
+            "ci": 0.7590467334717261,
+            "protein_compression": 5.122552300069537,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9574624298246985
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4718252787800971,
+            "rmse": 0.6868953914389709,
+            "pearson": 0.6045278611898476,
+            "ci": 0.6919170698364993,
+            "protein_compression": 5.127784967916843,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.977900042065205
+          }
+        },
+        {
+          "epoch": 6,
+          "train_seconds": 338.00385575900236,
+          "train_norm_mse": 0.3840442213638374,
+          "mean_cold_rmse": 0.6551250229059428,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.41343196883010364,
+            "rmse": 0.6429867563411424,
+            "pearson": 0.6462664970991129,
+            "ci": 0.7411614885100608,
+            "protein_compression": 5.0751654290590125,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9205083645841863
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.38413871466178623,
+            "rmse": 0.6197892501986351,
+            "pearson": 0.72899797774735,
+            "ci": 0.7595374159754587,
+            "protein_compression": 5.1588387124392385,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9775329640039403
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.4936454421734761,
+            "rmse": 0.7025990621780506,
+            "pearson": 0.5858827601767992,
+            "ci": 0.6797747714594577,
+            "protein_compression": 5.162117978791685,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.997078766643031
+          }
+        },
+        {
+          "epoch": 8,
+          "train_seconds": 452.4730250160019,
+          "train_norm_mse": 0.3224994661807429,
+          "mean_cold_rmse": 0.6546302679240553,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.39389514663100866,
+            "rmse": 0.6276106648480478,
+            "pearson": 0.6581075707174554,
+            "ci": 0.7472716886034327,
+            "protein_compression": 4.955898786784887,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8540383450014524
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.388598235500177,
+            "rmse": 0.6233764797457289,
+            "pearson": 0.7168431846855889,
+            "ci": 0.7568477365618116,
+            "protein_compression": 5.027804284198274,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9046750962406365
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.508231627269937,
+            "rmse": 0.7129036591783893,
+            "pearson": 0.5615747392640126,
+            "ci": 0.6778414506101816,
+            "protein_compression": 5.030576813585418,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.9232086013500678
+          }
+        },
+        {
+          "epoch": 10,
+          "train_seconds": 568.5924151920017,
+          "train_norm_mse": 0.2919580768263726,
+          "mean_cold_rmse": 0.6540420151720596,
+          "val_cold_drug": {
+            "n_pairs": 13022,
+            "mse": 0.4027704917619629,
+            "rmse": 0.6346420185915544,
+            "pearson": 0.6569194840769805,
+            "ci": 0.7451522931710369,
+            "protein_compression": 4.9788970851253795,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.8669250813803404
+          },
+          "val_cold_protein": {
+            "n_pairs": 13173,
+            "mse": 0.38043964027236477,
+            "rmse": 0.6167978925647888,
+            "pearson": 0.7260068751120634,
+            "ci": 0.7596509121596916,
+            "protein_compression": 5.057400973944746,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.921223899572306
+          },
+          "val_cold_both": {
+            "n_pairs": 2630,
+            "mse": 0.5050747815713262,
+            "rmse": 0.7106861343598355,
+            "pearson": 0.5718199509367157,
+            "ci": 0.6805158959003537,
+            "protein_compression": 5.05955952726608,
+            "ligand_compression": 1.0,
+            "overall_compression": 3.93957557481949
+          }
+        }
+      ],
+      "checkpoint": null
+    }
+  ],
+  "test_unlocked_once": true,
+  "test_kinase_annotation_meta": {
+    "release": "2026_04",
+    "matched_val_kinases": 20,
+    "total_val_kinases": 23
+  }
+}
