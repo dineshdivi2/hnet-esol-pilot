@@ -1,6 +1,21 @@
 # Reconstruction handoff
 
-## Latest handoff: Leaps 0–3 H-Net × MAMMAL protein and cross-modal DTI breakthroughs (2026-12-17 IST)
+## Latest handoff: Leap 4 pretrained Swiss-Prot → Mini-MAMMAL-HNet 3-seed KIBA DTI & ATP-pocket breakthrough (2026-12-17 IST)
+
+- [Run 49979809685](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/49979809685) · result commit `98150d0` · [results/mammal-leap4-transfer-3seed-v1.json](results/mammal-leap4-transfer-3seed-v1.json) · caches `/data/kiba-val-kinase-features.json` (33/34 val kinases matched, UniProt `2026_04`) & `/data/checkpoints/leap4-v1/`.
+- Transferred 25K Swiss-Prot pretrained protein backbones (AA embeddings, RF=15 `local_enc`, `pool_score`, 4 deep layers, and pretrained routers for adaptive arms) into unified `[PROTEIN] <SEP> [LIGAND]` KIBA DTI across **3 paired seeds (`19, 29, 31`)**, 10 epochs (`batch_size=64`), fixed entity-disjoint split (`seed=19`, 24,263 test pairs still strictly reserved):
+  - **`pretrained_heuristic_5x_1x`** (from Leap 1 `fixed_ms_plain`, `4.99× / 1.00×`): Mean Cold RMSE `0.6512 ± 0.0111` | Cold-Drug **`0.6339 ± 0.0086`** (CI `0.7455`) | Cold-Prot `0.6302 ± 0.0098` (CI `0.7580`; SP-unseen **`0.6244 ± 0.0146`**) | Cold-Both **`0.6895 ± 0.0201`** (CI `0.6976`; SP-unseen **`0.7084 ± 0.0123`**) | `478s`.
+  - **`pretrained_unsup_mammal_hnet`** (from Leap 2 `adaptive_unsupervised`, `4.08× / 2.33×`): Mean Cold RMSE `0.6492 ± 0.0134` | Cold-Drug `0.6384 ± 0.0115` (CI **`0.7519`**) | Cold-Prot `0.5985 ± 0.0048` (CI `0.7701`; SP-unseen `0.6404 ± 0.0270`) | Cold-Both `0.7107 ± 0.0258` (CI `0.6919`; SP-unseen `0.7415 ± 0.0346`) | `565s`.
+  - **`pretrained_guided_mammal_hnet`** (from Leap 2 `adaptive_struct_guided`, `4.12× / 2.13×`, 100% sequence-only inference): **#1 Mean Cold RMSE `0.6464 ± 0.0020`** (5.5× lower seed SD; `-0.0644` vs Leap 3 `uncompressed_mammal` `0.7108` and `-0.0368` vs from-scratch `heuristic_split_5x_1x` `0.6832`) | Cold-Drug `0.6474 ± 0.0052` (CI `0.7466`) | **#1 Cold-Prot `0.5968 ± 0.0154`** (**CI `0.7720`**, Pearson $r$ `0.7449`; SP-unseen `0.6273 ± 0.0354`) | Cold-Both `0.6950 ± 0.0074` (**CI `0.6988`**; SP-unseen `0.7491 ± 0.0132`) | `563s`.
+- **Kinase ATP-Binding Pocket Chunk-Length Audit (33 unseen KIBA validation kinases, 3-seed mean):**
+  - `pretrained_guided_mammal_hnet` allocated **single-residue median resolution (`mean 2.27 aa, median 1.0`, seeds `2.06/2.30/2.44`) to Active/ATP-Binding Sites** (`n=374`) vs **`5.90` aa on $\beta$-strands**, **`6.86` aa on Catalytic Domain**, **`7.86` aa on $\alpha$-helices**, and **`8.10` aa on Non-Domain Scaffold** (`3.6×` coarser than the ATP pocket!). Even unsupervised `pretrained_unsup_mammal_hnet` refined Active/ATP-Binding Sites (`4.49` aa, med `3.3`) vs Domain/Scaffold (`5.90–5.94` aa) and Helices (`6.54` aa).
+- **Decontamination & mechanistic diagnosis (honest caveats):**
+  - 28 of 34 KIBA validation kinases appeared in Swiss-Prot 25K self-supervised MLM pretraining (zero binding labels); 6 kinases (2,190 cold-protein / 443 cold-both pairs) were strictly unseen in Swiss-Prot. On strictly Swiss-Prot-unseen Cold-Protein, `pretrained_guided` (`0.6273`) and `pretrained_heuristic` (`0.6244`) tie (both far better than from-scratch `0.667–0.695`), while `pretrained_heuristic` leads Cold-Drug (`0.6339` vs `0.6474`) and SP-unseen Cold-Both (`0.7084` vs `0.7491`) because the transferred Swiss-Prot router over-compressed unseen SMILES ligands (`2.13×`, residue-weighted mean `4.46` tokens) instead of `1.00×`.
+  - **Next logical experiment (Leap 5 / final test-unlock candidate):** Hybrid **Structure-Guided Adaptive Protein H-Net + Uncompressed `1.0×` Intact-Token Ligand** (combining the `0.5968` Cold-Protein / `2.27` aa ATP-pocket advantage with the `0.6339` Cold-Drug `1.0×` ligand advantage), followed by a single locked evaluation on the reserved 24,263 KIBA test pairs.
+
+---
+
+## Earlier handoff: Leaps 0–3 H-Net × MAMMAL protein and cross-modal DTI breakthroughs (2026-12-17 IST)
 
 All four research leaps completed on Modal L40S via hardened GitHub Actions workflows on `codex/esol-pilot`, preserving all reserved test splits (Swiss-Prot 1,249 test proteins; KIBA 211 test drugs + 23 test proteins / 24,263 test pairs). All numbers below are single-seed (`seed=19`), validation-only measurements.
 
