@@ -1,6 +1,42 @@
 # Reconstruction handoff
 
-## Latest handoff: Track A Complete — Leap 5 Locked KIBA Test Unlock & Leap 6 BindingDB Kd Generalization (2026-12-17 IST)
+## Latest handoff: Rung 1 (Paper-Lock BindingDB OOD) & Rung 2 (Zero-Shot Pocket Discovery + 2×–10× Dial) Complete (2026-12-18 IST)
+
+Both authorized hill-climb rungs (**Rung 1 — A** and **Rung 2 — E**) completed on Modal L40S (~70.9 min total L40S ≈ ~\$2.48; estimated ~\$12.60 remaining in the \$30 monthly cycle). **Stopped here as instructed — Rungs 3–5 not yet launched.**
+
+### Rung 1 (A) — BindingDB Kd Fixed `cov80`/UniProt Non-Kinase Filter, 3-Seed Baselines & OOD-Safe Transfer
+- [Run 50272861731](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/50272861731) (`58.77 min` L40S ≈ ~\$2.06) · result commit `5c093d9` · [results/mammal-rung1-bindingdb-ood-v1.json](results/mammal-rung1-bindingdb-ood-v1.json) · checkpoints `/data/checkpoints/rung1-v1/` · caches `/data/bindingdb-kd-homology-audit-v1.json` & `/data/bindingdb-test-target-features-v2.json`.
+- **Fixed Non-Kinase Filter (`parasail` BLOSUM62 `cov80` + UniProt `2026_04` `protein_families`/domains):** Recovered **112/163** `cov80` non-kinase targets (`1,665` CP pairs) and **104/163 strict non-kinase targets** (`1,278` CP pairs, `253` CB pairs across GPCR1 `22`, nuclear receptors `7`, ion channels `4`, ARTD/PARP `3`, vesicular transporters `2`, Ras GTPases `2`, STATs `2`, etc.), plus **30/163** `<30%` `cov80` Swiss-Prot targets (`577` CP pairs) and **26/163** strict non-kinase + `<30%` Swiss-Prot targets (`276` CP pairs).
+- **Val-Only OOD Recipe Screen (Seed 19, `eval_every=1`, zero test leakage):** `strong_l2sp_ep8` (`8 ep`, `pretrained_lr=8e-5`, `l2sp=0.05`, `ema=0.990`, `router_entropy=0.025`) won validation (`val_mean=1.0821`, `val_sp30=1.5587`, composite `1.3204`) over `gentle_ema_no_l2sp` (`1.3846`) and `gentle_l2sp_ema` (`1.4094`).
+- **Symmetric 3-Seed Locked BindingDB Kd Test (`seeds=19, 29, 31`, `pKd` RMSE ↓):**
+  - `uncompressed_mammal` (`1.00×/1.00×`): Mean `1.2343 ± 0.0136` | CD `1.1506` | CP `1.2010` | CB `1.3514` | Strict NK `1.7483 ± 0.0268` | `SP<30%` `1.4787 ± 0.1727` | `NK+SP<30%` `1.7792 ± 0.2394` | `286s` | `4,574 MiB`.
+  - `fixed_uniform_5x` (`4.99×/4.88×`): Mean `1.1680 ± 0.0392` | CD `1.0770` | CP `1.1610` | CB `1.2660` | Strict NK `1.6768 ± 0.0450` | `SP<30%` `1.4602 ± 0.1275` | `NK+SP<30%` `1.7557 ± 0.1787` | `109s` | `1,624 MiB`.
+  - `pretrained_heuristic_5x_1x_ood` (`4.99×/1.00×`): Mean `1.1370 ± 0.0138` | CD `1.0212` | CP `1.1280` | CB `1.2620` | Strict NK `1.6263 ± 0.0488` | **`SP<30%` `1.3970 ± 0.0174`** | **`NK+SP<30%` `1.6995 ± 0.0290`** | `124s` | `2,075 MiB`.
+  - **`pretrained_guided_prot_1x_lig_ood` (`4.70×/1.00×`): #1 Overall `1.1032 ± 0.0089`** (`-0.1311` vs Uncompressed, `-0.0338` vs Heuristic) | **#1 CD `1.0023 ± 0.0082`** | **#1 CP `1.1024 ± 0.0160`** | **#1 CB `1.2049 ± 0.0183`** (Seed 31 spike eliminated: `1.2068 / 1.1816 / 1.2264`) | **#1 Strict NK CP `1.5742 ± 0.0301`** (`-0.0521` vs Heuristic, `-0.1741` vs Uncompressed) | **#1 Strict NK CB `1.5716 ± 0.0503`** | `SP<30%` `1.4036 ± 0.0076` (beats Fixed-5× `1.4602` by `-0.0566` with **16.8× tighter SD**!) | `147s` (`1.95×` faster) | `2,659 MiB` (`-42%` VRAM).
+- **Gate 1 Verdict:** Cleared decisively. The Leap 6 `<30%` OOD paradox was a single-seed variance artifact (`fixed_uniform_5x` 3-seed SD = `0.1275`) compounded by 12-ep overfitting (`eval_every=2`). Reusable hooks (`router_bias_shift`, `max_block_override`, `extra_router_logits`, `return_router_probs`) are live in `ModularMammalHNet`.
+
+### Rung 2 (E) — Zero-Shot Non-Kinase Pocket Discovery & Test-Time `2×–10×` Compression Dial
+- [Run 50304927287](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/50304927287) (`12.13 min` L40S ≈ ~\$0.42) · result commit `3474f21` · [results/mammal-rung2-pocket-dial-v1.json](results/mammal-rung2-pocket-dial-v1.json).
+- **Part 1 — Sequence-Only Zero-Shot Non-Kinase Active/Binding-Site Discovery (`57` annotated strict non-kinase test targets, `554/30,870` residues = `1.79%` base rate):**
+  - `AA-Propensity` (Swiss-Prot 25K train empirical `P(site|AA)`): `p_raw` micro-AUROC **`0.7410`** (macro `0.7553`), micro-AP `0.0519` (`2.89×` lift over random).
+  - `Zero-Shot leap2_struct_guided` (ZERO BindingDB fine-tuning): `p_raw` micro-AUROC `0.7133` (`4.80×` AP lift), **`p_win3` micro-AP `0.0916` (`5.11×` lift — +76% higher AP than AA-propensity!)**, `scaffold/site = 1.12×`.
+  - `Zero-Shot leap2_unsupervised`: `p_raw` micro-AUROC `0.4260` (`0.84×` lift), `p_win3` `0.5588` (`1.35×` lift), `ratio = 1.04×` (proving structural guidance is causal).
+  - `Rung 1 Guided` (3-seed, sequence-only): `p_win3` micro-AP `0.0778 ± 0.0022` (`4.34×` lift), `p_raw` micro-AUROC `0.6860 ± 0.0075`, discrete `inv_span` AUROC jumps `0.5727 → 0.6224 ± 0.0028`, `scaffold/site = 1.31× ± 0.01×` (`5.98 ± 0.04 aa` site vs `7.85 aa` scaffold). Per-family highlights: ABCB transporter `0.999` (`8.29×` zoom), Ras GTPases `0.868` (`1.89×`), AB hydrolase `0.828` (`3.10×`), PARP `0.694` (`1.58×`), GPCR1 `0.655` (`1.36×`).
+  - **Honest caveat & Rung 3 motivation:** Simple AA-propensity beats Guided on global AUROC (`0.741` vs `0.713`; and `0.840` vs `0.725` on the 16 `<30%` Swiss-Prot non-kinases) because catalytic residues are AA-biased, whereas Guided strongly dominates **pocket localization AP** (`5.11×` vs `2.89×`), except on truly alien `<30%` folds where sequence-only pretraining fades (`1.12×` span ratio) — directly motivating **Rung 3 (C: Drug-Conditioned Cross-Modal Router)**.
+- **Part 2 — Single-Checkpoint Test-Time Compression Dial (`2× → 10×`, 3-seed mean, val-calibrated → locked test, exact `1.00×` ligand):**
+  - `uncompressed_1x` (ref): `1.00×` | `1.2276` (s19) | `27.35 ms/b` | `959 MiB`.
+  - `pretrained_heuristic_5x` (ref): `4.99×` | `1.1433` (s19) | `14.86 ms/b` | `583 MiB`.
+  - `dial_2x`: `2.02×` | `1.1120 ± 0.0088` | `19.04 ms/b` (`1.44×`) | `992 MiB`.
+  - `dial_3x`: `3.03×` | `1.1055 ± 0.0105` | `15.84 ms/b` (`1.73×`) | `876 MiB` (`-8.7%`).
+  - `native_0shift`: **`4.70×`** | **`1.1032 ± 0.0089`** (U-shaped optimum) | `13.84 ms/b` (`1.98×`) | `786 MiB` (`-18.1%`).
+  - `dial_5x`: `5.03×` | `1.1049 ± 0.0085` | `13.57 ms/b` (`2.01×`) | `777 MiB` (`-19.0%`).
+  - `dial_7.5x`: `7.50×` | `1.1119 ± 0.0105` | **`13.02 ms/b` (`2.10×`)** | **`741 MiB` (`-22.7%`)**.
+  - `dial_10x`: **`9.99×`** | **`1.1129 ± 0.0092`** (`+0.0097` degradation only; still beats Heuristic `1.1370` & Uncompressed `1.2343`!) | `13.04 ms/b` (`2.10×`) | `741 MiB` (`-22.7%`).
+  - **Length scaling (`B=16`, L40S):** Crossover around `L≈800`; at `L=2048`, `5×` hits **`2.08×` speedup (`6.46 ms` vs `13.41 ms`) & `-20.5%` VRAM (`410` vs `516 MiB`)**; at 4 layers/`d=256`, `7.5× → 10×` hits an `O(L)` local-conv latency floor until deeper/longer models (Rung 5).
+
+---
+
+## Earlier handoff: Track A Complete — Leap 5 Locked KIBA Test Unlock & Leap 6 BindingDB Kd Generalization (2026-12-17 IST)
 
 Both Track A capstone experiments completed on Modal L40S, unlocking the reserved KIBA test set (`24,263` pairs) once and validating cross-family generalization on **BindingDB Kd** (`1,090` targets, `9,864` drugs, `12,084` locked test pairs) with `parasail` BLOSUM62 (`gap 11/1`) homology audits against all 21,253 Swiss-Prot pretraining proteins.
 
