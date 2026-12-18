@@ -1,0 +1,4525 @@
+{
+  "experiment": "rung2-zero-shot-pocket-discovery-and-compression-dial",
+  "device": "NVIDIA L40S",
+  "seeds": [
+    19,
+    29,
+    31
+  ],
+  "part1_zero_shot_pocket_discovery": {
+    "cohort_meta": {
+      "strict_non_kinase_targets": 104,
+      "strict_nk_with_sites": 57,
+      "strict_nk_sp_lt30_targets": 26,
+      "strict_nk_sp_lt30_with_sites": 16
+    },
+    "aa_propensity_baseline": {
+      "meta": {
+        "used_swissprot_train_proteins": 9379,
+        "swissprot_site_base_rate": 0.019738159385557345,
+        "table": {
+          "A": 0.009297458914519354,
+          "C": 0.07651265394132523,
+          "D": 0.043194360191555946,
+          "E": 0.019333099116723634,
+          "F": 0.011956007118746668,
+          "G": 0.03420088489088141,
+          "H": 0.06095273116458679,
+          "I": 0.009546643214561838,
+          "K": 0.023673303694542923,
+          "L": 0.0068736567234728915,
+          "M": 0.008061690374737626,
+          "N": 0.02225463733439875,
+          "P": 0.005566873569146856,
+          "Q": 0.011583706940749299,
+          "R": 0.022447316558448494,
+          "S": 0.018533527018816356,
+          "T": 0.019116302739074505,
+          "V": 0.011670831448856282,
+          "W": 0.015981895668009345,
+          "Y": 0.021219654841187277
+        }
+      },
+      "eval": {
+        "strict_non_kinase": {
+          "evaluated_targets": 57,
+          "total_residues": 30870,
+          "positive_site_residues": 554,
+          "base_rate": 0.017946226109491415,
+          "mean_compression": null,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.7409690728180613,
+              "micro_ap": 0.051870010237103796,
+              "micro_ap_lift": 2.8903018339700255,
+              "macro_auroc": 0.7553215539277816,
+              "macro_ap": 0.09203615831380649
+            },
+            "p_win3": {
+              "micro_auroc": 0.7026792217046628,
+              "micro_ap": 0.04665491529764674,
+              "micro_ap_lift": 2.599706200791254,
+              "macro_auroc": 0.6955505242873972,
+              "macro_ap": 0.08840376554430306
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": null,
+            "domain_non_site": null,
+            "non_domain_scaffold": null,
+            "scaffold_to_site_ratio": null,
+            "domain_to_site_ratio": null
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.7547616752299611,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6902331399181066,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6323972224414109,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.3694206008583691,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the small GTPase superfamily. Ras family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6726809981816442,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.512987012987013,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6005873715124816,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the ABC transporter superfamily. ABCB family. Multidrug resistance exporter (TC 3.A.1.201) subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8885467980295566,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the ALB/AFP/VDB family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7418151362874981,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the APP family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8513440860215054,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            }
+          ]
+        },
+        "strict_nk_sp_lt30": {
+          "evaluated_targets": 16,
+          "total_residues": 9798,
+          "positive_site_residues": 125,
+          "base_rate": 0.012757705654215147,
+          "mean_compression": null,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.8398796650470381,
+              "micro_ap": 0.1153597563861683,
+              "micro_ap_lift": 9.042359144573416,
+              "macro_auroc": 0.8116797541168297,
+              "macro_ap": 0.15437117803434763
+            },
+            "p_win3": {
+              "micro_auroc": 0.7602274371963197,
+              "micro_ap": 0.06288194429036448,
+              "micro_ap_lift": 4.928938321255929,
+              "macro_auroc": 0.7010683076286877,
+              "macro_ap": 0.08097720187067438
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": null,
+            "domain_non_site": null,
+            "non_domain_scaffold": null,
+            "scaffold_to_site_ratio": null,
+            "domain_to_site_ratio": null
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.9149841553245215,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.512987012987013,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6005873715124816,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the JARID1 histone demethylase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6595894263217098,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the alpha-carbonic anhydrase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6515151515151515,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the calycin superfamily. Fatty-acid binding protein (FABP) family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.5224806201550387,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. Suvar3-9 subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.9418793793793794,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the class-I aminoacyl-tRNA synthetase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6105675146771037,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the heat shock protein 90 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6267908309455588,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the integrin alpha chain family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6649514676646007,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            }
+          ]
+        },
+        "all_test_targets": {
+          "evaluated_targets": 113,
+          "total_residues": 68402,
+          "positive_site_residues": 1263,
+          "base_rate": 0.018464372386772315,
+          "mean_compression": null,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.6814667369100846,
+              "micro_ap": 0.034377455747225734,
+              "micro_ap_lift": 1.861826387982371,
+              "macro_auroc": 0.6966178466542647,
+              "macro_ap": 0.06446596211527542
+            },
+            "p_win3": {
+              "micro_auroc": 0.6595059572996578,
+              "micro_ap": 0.029640440128226187,
+              "micro_ap_lift": 1.6052774233182325,
+              "macro_auroc": 0.6625119507172657,
+              "macro_ap": 0.06213516758732267
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": null,
+            "domain_non_site": null,
+            "non_domain_scaffold": null,
+            "scaffold_to_site_ratio": null,
+            "domain_to_site_ratio": null
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.7547616752299611,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6902331399181066,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. Tyr protein kinase family. Ephrin receptor subfamily",
+              "targets": 5,
+              "macro_auroc_p_win3": 0.6638599471927333,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. CDC2/CDKX subfamily",
+              "targets": 4,
+              "macro_auroc_p_win3": 0.6011219793513147,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family. S6 kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.655487911112199,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. MAP kinase kinase kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.6324725677342758,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. STE20 subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.6423345913027582,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family. TGFB receptor subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.6582868775554832,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6323972224414109,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.3694206008583691,
+              "site_mean_span": null,
+              "nondom_mean_span": null,
+              "scaffold_to_site_ratio": null
+            }
+          ]
+        }
+      }
+    },
+    "zero_shot_swissprot": {
+      "leap2_struct_guided": {
+        "strict_non_kinase": {
+          "evaluated_targets": 57,
+          "total_residues": 30870,
+          "positive_site_residues": 554,
+          "base_rate": 0.017946226109491415,
+          "mean_compression": 7.514078475945249,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.7132700119511304,
+              "micro_ap": 0.08617172238874479,
+              "micro_ap_lift": 4.801662581481141,
+              "macro_auroc": 0.6923645842688109,
+              "macro_ap": 0.10810440788686704
+            },
+            "p_win3": {
+              "micro_auroc": 0.7048164865581935,
+              "micro_ap": 0.0916357784311197,
+              "micro_ap_lift": 5.106130830629359,
+              "macro_auroc": 0.6816895232385104,
+              "macro_ap": 0.1055856865148872
+            },
+            "inv_span": {
+              "micro_auroc": 0.5727242539831942,
+              "micro_ap": 0.030973716961949605,
+              "micro_ap_lift": 1.7259181274645927,
+              "macro_auroc": 0.5521044091904469,
+              "macro_ap": 0.06001877620361722
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 8.532490974729242,
+              "median": 9.0,
+              "count": 554
+            },
+            "domain_non_site": {
+              "mean": 9.465532792165957,
+              "median": 10.0,
+              "count": 7761
+            },
+            "non_domain_scaffold": {
+              "mean": 9.565628869626748,
+              "median": 10.0,
+              "count": 22612
+            },
+            "scaffold_to_site_ratio": 1.121082799613543,
+            "domain_to_site_ratio": 1.1093516325068626
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.7003948389389909,
+              "site_mean_span": 8.816091954022989,
+              "nondom_mean_span": 9.522794552989934,
+              "scaffold_to_site_ratio": 1.0801605294786496
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6690330541621679,
+              "site_mean_span": 9.08,
+              "nondom_mean_span": 9.850948509485095,
+              "scaffold_to_site_ratio": 1.0849062235115743
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7020024574179076,
+              "site_mean_span": 9.642857142857142,
+              "nondom_mean_span": 9.562992125984252,
+              "scaffold_to_site_ratio": 0.9917177019539225
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7140557939914163,
+              "site_mean_span": 8.6,
+              "nondom_mean_span": 9.80171489817792,
+              "scaffold_to_site_ratio": 1.1397342904858048
+            },
+            {
+              "family": "Belongs to the small GTPase superfamily. Ras family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.8784338769602013,
+              "site_mean_span": 6.054054054054054,
+              "nondom_mean_span": 9.163690476190476,
+              "scaffold_to_site_ratio": 1.5136453018707483
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.4724025974025974,
+              "site_mean_span": 10.625,
+              "nondom_mean_span": 9.458064516129033,
+              "scaffold_to_site_ratio": 0.8901707779886149
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8502202643171806,
+              "site_mean_span": 6.333333333333333,
+              "nondom_mean_span": 9.026315789473685,
+              "scaffold_to_site_ratio": 1.4252077562326873
+            },
+            {
+              "family": "Belongs to the ABC transporter superfamily. ABCB family. Multidrug resistance exporter (TC 3.A.1.201) subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.9998768472906404,
+              "site_mean_span": 2.375,
+              "nondom_mean_span": 9.342105263157896,
+              "scaffold_to_site_ratio": 3.9335180055401664
+            },
+            {
+              "family": "Belongs to the ALB/AFP/VDB family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6628597533120146,
+              "site_mean_span": 8.363636363636363,
+              "nondom_mean_span": 12.538461538461538,
+              "scaffold_to_site_ratio": 1.4991638795986622
+            },
+            {
+              "family": "Belongs to the APP family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7501612903225806,
+              "site_mean_span": 8.32,
+              "nondom_mean_span": 9.81163434903047,
+              "scaffold_to_site_ratio": 1.1792829746430853
+            }
+          ]
+        },
+        "all_test_targets": {
+          "evaluated_targets": 113,
+          "total_residues": 68402,
+          "positive_site_residues": 1263,
+          "base_rate": 0.018464372386772315,
+          "mean_compression": 7.351227503486457,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.856795276487464,
+              "micro_ap": 0.5313630344283701,
+              "micro_ap_lift": 28.777746857457934,
+              "macro_auroc": 0.8286763598049818,
+              "macro_ap": 0.49121441398535065
+            },
+            "p_win3": {
+              "micro_auroc": 0.8463720879610713,
+              "micro_ap": 0.48146412262220617,
+              "micro_ap_lift": 26.075303971183015,
+              "macro_auroc": 0.8165398051488423,
+              "macro_ap": 0.45462226300310676
+            },
+            "inv_span": {
+              "micro_auroc": 0.7349107464351412,
+              "micro_ap": 0.22222592925124132,
+              "micro_ap_lift": 12.035390350469841,
+              "macro_auroc": 0.7116699960068464,
+              "macro_ap": 0.2754979963947315
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 5.787806809184481,
+              "median": 6.0,
+              "count": 1263
+            },
+            "domain_non_site": {
+              "mean": 9.46659203806059,
+              "median": 10.0,
+              "count": 28586
+            },
+            "non_domain_scaffold": {
+              "mean": 9.580949671546062,
+              "median": 10.0,
+              "count": 38666
+            },
+            "scaffold_to_site_ratio": 1.65536791178696,
+            "domain_to_site_ratio": 1.6356095409125206
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.7003948389389909,
+              "site_mean_span": 8.816091954022989,
+              "nondom_mean_span": 9.522794552989934,
+              "scaffold_to_site_ratio": 1.0801605294786496
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6690330541621679,
+              "site_mean_span": 9.08,
+              "nondom_mean_span": 9.850948509485095,
+              "scaffold_to_site_ratio": 1.0849062235115743
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. Tyr protein kinase family. Ephrin receptor subfamily",
+              "targets": 5,
+              "macro_auroc_p_win3": 0.9799026888967532,
+              "site_mean_span": 2.7636363636363637,
+              "nondom_mean_span": 9.923250564334086,
+              "scaffold_to_site_ratio": 3.5906498752524656
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. CDC2/CDKX subfamily",
+              "targets": 4,
+              "macro_auroc_p_win3": 0.9269211392557071,
+              "site_mean_span": 3.9056603773584904,
+              "nondom_mean_span": 9.250517598343686,
+              "scaffold_to_site_ratio": 2.3684900131024897
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family. S6 kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9828481737058588,
+              "site_mean_span": 3.1636363636363636,
+              "nondom_mean_span": 9.938888888888888,
+              "scaffold_to_site_ratio": 3.141602809706258
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. MAP kinase kinase kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9905013783322563,
+              "site_mean_span": 2.8484848484848486,
+              "nondom_mean_span": 9.597465298732649,
+              "scaffold_to_site_ratio": 3.3693229240231637
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. STE20 subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.933690840249171,
+              "site_mean_span": 4.466666666666667,
+              "nondom_mean_span": 9.702734839476813,
+              "scaffold_to_site_ratio": 2.172254068539585
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family. TGFB receptor subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9906021409443139,
+              "site_mean_span": 3.757575757575758,
+              "nondom_mean_span": 9.452459016393442,
+              "scaffold_to_site_ratio": 2.515573770491803
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7020024574179076,
+              "site_mean_span": 9.642857142857142,
+              "nondom_mean_span": 9.562992125984252,
+              "scaffold_to_site_ratio": 0.9917177019539225
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7140557939914163,
+              "site_mean_span": 8.6,
+              "nondom_mean_span": 9.80171489817792,
+              "scaffold_to_site_ratio": 1.1397342904858048
+            }
+          ]
+        },
+        "strict_nk_sp_lt30": {
+          "evaluated_targets": 16,
+          "total_residues": 9798,
+          "positive_site_residues": 125,
+          "base_rate": 0.012757705654215147,
+          "mean_compression": 7.603745769019688,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.7244879561666494,
+              "micro_ap": 0.026366575690182567,
+              "micro_ap_lift": 2.0667176688992703,
+              "macro_auroc": 0.6555615287161808,
+              "macro_ap": 0.04859537328562978
+            },
+            "p_win3": {
+              "micro_auroc": 0.6629198800785692,
+              "micro_ap": 0.018807586156117172,
+              "micro_ap_lift": 1.4742138332610883,
+              "macro_auroc": 0.597963780537985,
+              "macro_ap": 0.03495920752300774
+            },
+            "inv_span": {
+              "micro_auroc": 0.5465841000723664,
+              "micro_ap": 0.014733663348420816,
+              "micro_ap_lift": 1.1548834679026172,
+              "macro_auroc": 0.49957333108943136,
+              "macro_ap": 0.027300536509359968
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 8.984,
+              "median": 9.0,
+              "count": 125
+            },
+            "domain_non_site": {
+              "mean": 9.638819095477388,
+              "median": 10.0,
+              "count": 1592
+            },
+            "non_domain_scaffold": {
+              "mean": 9.515870075336544,
+              "median": 10.0,
+              "count": 8097
+            },
+            "scaffold_to_site_ratio": 1.0592019229003278,
+            "domain_to_site_ratio": 1.0728872546168062
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7712234628130117,
+              "site_mean_span": 8.416666666666666,
+              "nondom_mean_span": 9.551282051282051,
+              "scaffold_to_site_ratio": 1.1348057882711349
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.4724025974025974,
+              "site_mean_span": 10.625,
+              "nondom_mean_span": 9.458064516129033,
+              "scaffold_to_site_ratio": 0.8901707779886149
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8502202643171806,
+              "site_mean_span": 6.333333333333333,
+              "nondom_mean_span": 9.026315789473685,
+              "scaffold_to_site_ratio": 1.4252077562326873
+            },
+            {
+              "family": "Belongs to the JARID1 histone demethylase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7457817772778402,
+              "site_mean_span": 9.0,
+              "nondom_mean_span": 9.246196403872752,
+              "scaffold_to_site_ratio": 1.0273551559858614
+            },
+            {
+              "family": "Belongs to the alpha-carbonic anhydrase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.658102766798419,
+              "site_mean_span": 8.166666666666666,
+              "nondom_mean_span": 8.333333333333334,
+              "scaffold_to_site_ratio": 1.0204081632653064
+            },
+            {
+              "family": "Belongs to the calycin superfamily. Fatty-acid binding protein (FABP) family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.2868217054263566,
+              "site_mean_span": 10.0,
+              "nondom_mean_span": 9.315384615384616,
+              "scaffold_to_site_ratio": 0.9315384615384616
+            },
+            {
+              "family": "Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. Suvar3-9 subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7921671671671672,
+              "site_mean_span": 8.458333333333334,
+              "nondom_mean_span": 9.638743455497382,
+              "scaffold_to_site_ratio": 1.1395558765120057
+            },
+            {
+              "family": "Belongs to the class-I aminoacyl-tRNA synthetase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.2436399217221135,
+              "site_mean_span": 8.0,
+              "nondom_mean_span": 9.612903225806452,
+              "scaffold_to_site_ratio": 1.2016129032258065
+            },
+            {
+              "family": "Belongs to the heat shock protein 90 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6851002865329513,
+              "site_mean_span": 10.6,
+              "nondom_mean_span": 9.603719599427754,
+              "scaffold_to_site_ratio": 0.9060112829648824
+            },
+            {
+              "family": "Belongs to the integrin alpha chain family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.718103145830897,
+              "site_mean_span": 8.352941176470589,
+              "nondom_mean_span": 9.533969010727056,
+              "scaffold_to_site_ratio": 1.1413906562138023
+            }
+          ]
+        }
+      },
+      "leap2_unsupervised": {
+        "strict_non_kinase": {
+          "evaluated_targets": 57,
+          "total_residues": 30870,
+          "positive_site_residues": 554,
+          "base_rate": 0.017946226109491415,
+          "mean_compression": 5.134928238493804,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.4260385075043477,
+              "micro_ap": 0.015017673351372537,
+              "micro_ap_lift": 0.8368151197777441,
+              "macro_auroc": 0.40797783049162195,
+              "macro_ap": 0.027692874909406116
+            },
+            "p_win3": {
+              "micro_auroc": 0.5587607763804889,
+              "micro_ap": 0.024216349851948794,
+              "micro_ap_lift": 1.349383970992165,
+              "macro_auroc": 0.5567620004337875,
+              "macro_ap": 0.05212475910523213
+            },
+            "inv_span": {
+              "micro_auroc": 0.5202230548213451,
+              "micro_ap": 0.019569600772820373,
+              "micro_ap_lift": 1.0904577181533663,
+              "macro_auroc": 0.4935997165278839,
+              "macro_ap": 0.034792890052222324
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 7.061371841155235,
+              "median": 7.0,
+              "count": 554
+            },
+            "domain_non_site": {
+              "mean": 7.266718206416699,
+              "median": 7.0,
+              "count": 7761
+            },
+            "non_domain_scaffold": {
+              "mean": 7.331151600919865,
+              "median": 7.0,
+              "count": 22612
+            },
+            "scaffold_to_site_ratio": 1.0382050068787334,
+            "domain_to_site_ratio": 1.0290802367982748
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.4836459190725196,
+              "site_mean_span": 7.103448275862069,
+              "nondom_mean_span": 7.24097098875074,
+              "scaffold_to_site_ratio": 1.0193599935619972
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6196838132769257,
+              "site_mean_span": 7.28,
+              "nondom_mean_span": 7.899277326106595,
+              "scaffold_to_site_ratio": 1.085065566772884
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.4538012196909064,
+              "site_mean_span": 8.285714285714286,
+              "nondom_mean_span": 6.409448818897638,
+              "scaffold_to_site_ratio": 0.7735541677979907
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.5890557939914163,
+              "site_mean_span": 5.4,
+              "nondom_mean_span": 7.520900321543408,
+              "scaffold_to_site_ratio": 1.3927593188043348
+            },
+            {
+              "family": "Belongs to the small GTPase superfamily. Ras family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6856771581012537,
+              "site_mean_span": 4.702702702702703,
+              "nondom_mean_span": 7.1875,
+              "scaffold_to_site_ratio": 1.5283764367816093
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.4034090909090909,
+              "site_mean_span": 9.125,
+              "nondom_mean_span": 5.858064516129033,
+              "scaffold_to_site_ratio": 0.6419796730004419
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.697503671071953,
+              "site_mean_span": 7.666666666666667,
+              "nondom_mean_span": 7.7894736842105265,
+              "scaffold_to_site_ratio": 1.0160183066361557
+            },
+            {
+              "family": "Belongs to the ABC transporter superfamily. ABCB family. Multidrug resistance exporter (TC 3.A.1.201) subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8233990147783251,
+              "site_mean_span": 2.5,
+              "nondom_mean_span": 7.11578947368421,
+              "scaffold_to_site_ratio": 2.8463157894736844
+            },
+            {
+              "family": "Belongs to the ALB/AFP/VDB family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6232678544236333,
+              "site_mean_span": 5.545454545454546,
+              "nondom_mean_span": 10.615384615384615,
+              "scaffold_to_site_ratio": 1.9142496847414878
+            },
+            {
+              "family": "Belongs to the APP family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.5802150537634408,
+              "site_mean_span": 4.64,
+              "nondom_mean_span": 7.249307479224377,
+              "scaffold_to_site_ratio": 1.56235074983284
+            }
+          ]
+        },
+        "all_test_targets": {
+          "evaluated_targets": 113,
+          "total_residues": 68402,
+          "positive_site_residues": 1263,
+          "base_rate": 0.018464372386772315,
+          "mean_compression": 5.085940869734093,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.43203770643659506,
+              "micro_ap": 0.01600499560411836,
+              "micro_ap_lift": 0.8668042037315156,
+              "macro_auroc": 0.4229588203901203,
+              "macro_ap": 0.02778905683985762
+            },
+            "p_win3": {
+              "micro_auroc": 0.5833772000908009,
+              "micro_ap": 0.024560643612680143,
+              "micro_ap_lift": 1.3301640098135765,
+              "macro_auroc": 0.5809051614832691,
+              "macro_ap": 0.04692208765530309
+            },
+            "inv_span": {
+              "micro_auroc": 0.5454816638368938,
+              "micro_ap": 0.020860297914572612,
+              "micro_ap_lift": 1.1297593808017385,
+              "macro_auroc": 0.5300704499178253,
+              "macro_ap": 0.03444465681671784
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 6.666666666666667,
+              "median": 7.0,
+              "count": 1263
+            },
+            "domain_non_site": {
+              "mean": 7.213985867207724,
+              "median": 7.0,
+              "count": 28586
+            },
+            "non_domain_scaffold": {
+              "mean": 7.2345730098794805,
+              "median": 7.0,
+              "count": 38666
+            },
+            "scaffold_to_site_ratio": 1.085185951481922,
+            "domain_to_site_ratio": 1.0820978800811587
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.4836459190725196,
+              "site_mean_span": 7.103448275862069,
+              "nondom_mean_span": 7.24097098875074,
+              "scaffold_to_site_ratio": 1.0193599935619972
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6196838132769257,
+              "site_mean_span": 7.28,
+              "nondom_mean_span": 7.899277326106595,
+              "scaffold_to_site_ratio": 1.085065566772884
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. Tyr protein kinase family. Ephrin receptor subfamily",
+              "targets": 5,
+              "macro_auroc_p_win3": 0.5414015472904221,
+              "site_mean_span": 7.418181818181818,
+              "nondom_mean_span": 7.031602708803612,
+              "scaffold_to_site_ratio": 0.9478876200593104
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. CDC2/CDKX subfamily",
+              "targets": 4,
+              "macro_auroc_p_win3": 0.5744407970068515,
+              "site_mean_span": 6.622641509433962,
+              "nondom_mean_span": 7.068322981366459,
+              "scaffold_to_site_ratio": 1.0672966325140238
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family. S6 kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.7039618041244298,
+              "site_mean_span": 5.581818181818182,
+              "nondom_mean_span": 6.8277777777777775,
+              "scaffold_to_site_ratio": 1.2232175171914585
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. MAP kinase kinase kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.5510412142344111,
+              "site_mean_span": 7.393939393939394,
+              "nondom_mean_span": 6.581170790585396,
+              "scaffold_to_site_ratio": 0.8900763774152379
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. STE20 subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.5464335068125251,
+              "site_mean_span": 6.888888888888889,
+              "nondom_mean_span": 6.630202140309156,
+              "scaffold_to_site_ratio": 0.962448697786813
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family. TGFB receptor subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.7168194746039057,
+              "site_mean_span": 4.424242424242424,
+              "nondom_mean_span": 7.18360655737705,
+              "scaffold_to_site_ratio": 1.6236918931057716
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.4538012196909064,
+              "site_mean_span": 8.285714285714286,
+              "nondom_mean_span": 6.409448818897638,
+              "scaffold_to_site_ratio": 0.7735541677979907
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.5890557939914163,
+              "site_mean_span": 5.4,
+              "nondom_mean_span": 7.520900321543408,
+              "scaffold_to_site_ratio": 1.3927593188043348
+            }
+          ]
+        },
+        "strict_nk_sp_lt30": {
+          "evaluated_targets": 16,
+          "total_residues": 9798,
+          "positive_site_residues": 125,
+          "base_rate": 0.012757705654215147,
+          "mean_compression": 4.931619067780536,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.4430600640959371,
+              "micro_ap": 0.011274950304444956,
+              "micro_ap_lift": 0.8837757046636133,
+              "macro_auroc": 0.42602874077856123,
+              "macro_ap": 0.0217263358161992
+            },
+            "p_win3": {
+              "micro_auroc": 0.558285537061925,
+              "micro_ap": 0.020754801471421683,
+              "micro_ap_lift": 1.6268443585359171,
+              "macro_auroc": 0.5455018837362989,
+              "macro_ap": 0.0442055883479923
+            },
+            "inv_span": {
+              "micro_auroc": 0.4745981598263207,
+              "micro_ap": 0.016460178447579216,
+              "micro_ap_lift": 1.2902146274350492,
+              "macro_auroc": 0.48026869052189053,
+              "macro_ap": 0.03261227298811674
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 7.448,
+              "median": 8.0,
+              "count": 125
+            },
+            "domain_non_site": {
+              "mean": 7.113693467336684,
+              "median": 7.0,
+              "count": 1592
+            },
+            "non_domain_scaffold": {
+              "mean": 7.1421514141039895,
+              "median": 7.0,
+              "count": 8097
+            },
+            "scaffold_to_site_ratio": 0.9589354745037579,
+            "domain_to_site_ratio": 0.9551145901365042
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.47265700778123454,
+              "site_mean_span": 8.125,
+              "nondom_mean_span": 7.196314102564102,
+              "scaffold_to_site_ratio": 0.8857001972386588
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.4034090909090909,
+              "site_mean_span": 9.125,
+              "nondom_mean_span": 5.858064516129033,
+              "scaffold_to_site_ratio": 0.6419796730004419
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.697503671071953,
+              "site_mean_span": 7.666666666666667,
+              "nondom_mean_span": 7.7894736842105265,
+              "scaffold_to_site_ratio": 1.0160183066361557
+            },
+            {
+              "family": "Belongs to the JARID1 histone demethylase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.703037120359955,
+              "site_mean_span": 7.285714285714286,
+              "nondom_mean_span": 7.154910096818811,
+              "scaffold_to_site_ratio": 0.9820464838770917
+            },
+            {
+              "family": "Belongs to the alpha-carbonic anhydrase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7075098814229249,
+              "site_mean_span": 4.666666666666667,
+              "nondom_mean_span": 5.333333333333333,
+              "scaffold_to_site_ratio": 1.1428571428571428
+            },
+            {
+              "family": "Belongs to the calycin superfamily. Fatty-acid binding protein (FABP) family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.2062015503875969,
+              "site_mean_span": 9.4,
+              "nondom_mean_span": 5.753846153846154,
+              "scaffold_to_site_ratio": 0.6121112929623568
+            },
+            {
+              "family": "Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. Suvar3-9 subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.3760844177510844,
+              "site_mean_span": 8.666666666666666,
+              "nondom_mean_span": 7.226178010471204,
+              "scaffold_to_site_ratio": 0.8337897704389852
+            },
+            {
+              "family": "Belongs to the class-I aminoacyl-tRNA synthetase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6467710371819961,
+              "site_mean_span": 8.0,
+              "nondom_mean_span": 7.2082111436950145,
+              "scaffold_to_site_ratio": 0.9010263929618768
+            },
+            {
+              "family": "Belongs to the heat shock protein 90 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.4432664756446991,
+              "site_mean_span": 11.0,
+              "nondom_mean_span": 7.357653791130186,
+              "scaffold_to_site_ratio": 0.6688776173754715
+            },
+            {
+              "family": "Belongs to the integrin alpha chain family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8818266869372003,
+              "site_mean_span": 4.823529411764706,
+              "nondom_mean_span": 6.501787842669845,
+              "scaffold_to_site_ratio": 1.3479316259193583
+            }
+          ]
+        }
+      }
+    },
+    "rung1_finetuned_guided": {
+      "seed19": {
+        "strict_non_kinase": {
+          "evaluated_targets": 57,
+          "total_residues": 30870,
+          "positive_site_residues": 554,
+          "base_rate": 0.017946226109491415,
+          "mean_compression": 4.310619950928855,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.6917689923658522,
+              "micro_ap": 0.06513855718093362,
+              "micro_ap_lift": 3.62965209417946,
+              "macro_auroc": 0.6784344341434607,
+              "macro_ap": 0.09344081056863233
+            },
+            "p_win3": {
+              "micro_auroc": 0.6834287145318411,
+              "micro_ap": 0.0787473988734718,
+              "micro_ap_lift": 4.387964265747427,
+              "macro_auroc": 0.6677183368078969,
+              "macro_ap": 0.10777712380530335
+            },
+            "inv_span": {
+              "micro_auroc": 0.6223371938326642,
+              "micro_ap": 0.029509728885584712,
+              "micro_ap_lift": 1.644341752162455,
+              "macro_auroc": 0.6148772640468588,
+              "macro_ap": 0.04560931699358169
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 6.0108303249097474,
+              "median": 5.0,
+              "count": 554
+            },
+            "domain_non_site": {
+              "mean": 7.403556242752223,
+              "median": 8.0,
+              "count": 7761
+            },
+            "non_domain_scaffold": {
+              "mean": 7.897222713603396,
+              "median": 8.0,
+              "count": 22612
+            },
+            "scaffold_to_site_ratio": 1.3138322472481325,
+            "domain_to_site_ratio": 1.2317027502957152
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6643879118547565,
+              "site_mean_span": 8.057471264367816,
+              "nondom_mean_span": 8.921255180580225,
+              "scaffold_to_site_ratio": 1.10720285408057
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6550871343749071,
+              "site_mean_span": 5.92,
+              "nondom_mean_span": 8.023035230352303,
+              "scaffold_to_site_ratio": 1.3552424375595107
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6941549525988886,
+              "site_mean_span": 5.857142857142857,
+              "nondom_mean_span": 9.248031496062993,
+              "scaffold_to_site_ratio": 1.5789322066449012
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6988197424892704,
+              "site_mean_span": 6.6,
+              "nondom_mean_span": 8.056806002143622,
+              "scaffold_to_site_ratio": 1.2207281821429732
+            },
+            {
+              "family": "Belongs to the small GTPase superfamily. Ras family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.8677788074388526,
+              "site_mean_span": 3.6216216216216215,
+              "nondom_mean_span": 6.8601190476190474,
+              "scaffold_to_site_ratio": 1.8942119758351101
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.463474025974026,
+              "site_mean_span": 7.75,
+              "nondom_mean_span": 7.245161290322581,
+              "scaffold_to_site_ratio": 0.9348595213319458
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8281938325991189,
+              "site_mean_span": 2.0,
+              "nondom_mean_span": 6.206140350877193,
+              "scaffold_to_site_ratio": 3.1030701754385963
+            },
+            {
+              "family": "Belongs to the ABC transporter superfamily. ABCB family. Multidrug resistance exporter (TC 3.A.1.201) subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.9991379310344828,
+              "site_mean_span": 1.0,
+              "nondom_mean_span": 8.294736842105262,
+              "scaffold_to_site_ratio": 8.294736842105262
+            },
+            {
+              "family": "Belongs to the ALB/AFP/VDB family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.635602253692706,
+              "site_mean_span": 6.7272727272727275,
+              "nondom_mean_span": 11.615384615384615,
+              "scaffold_to_site_ratio": 1.7266112266112266
+            },
+            {
+              "family": "Belongs to the APP family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7058602150537634,
+              "site_mean_span": 6.8,
+              "nondom_mean_span": 9.487534626038782,
+              "scaffold_to_site_ratio": 1.3952256802998209
+            }
+          ]
+        },
+        "all_test_targets": {
+          "evaluated_targets": 113,
+          "total_residues": 68402,
+          "positive_site_residues": 1263,
+          "base_rate": 0.018464372386772315,
+          "mean_compression": 4.381166524323629,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.8453495346515071,
+              "micro_ap": 0.47559830527921865,
+              "micro_ap_lift": 25.757620964140234,
+              "macro_auroc": 0.8209570295975105,
+              "macro_ap": 0.44856301378975494
+            },
+            "p_win3": {
+              "micro_auroc": 0.825597565240768,
+              "micro_ap": 0.41716437018183355,
+              "micro_ap_lift": 22.59293527250814,
+              "macro_auroc": 0.7999459910475997,
+              "macro_ap": 0.4052092921842799
+            },
+            "inv_span": {
+              "micro_auroc": 0.7640706567838598,
+              "micro_ap": 0.07343736145145235,
+              "micro_ap_lift": 3.9772465542377233,
+              "macro_auroc": 0.7435345421207052,
+              "macro_ap": 0.09829756104674453
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 4.021377672209026,
+              "median": 2.0,
+              "count": 1263
+            },
+            "domain_non_site": {
+              "mean": 7.267648499265374,
+              "median": 7.0,
+              "count": 28586
+            },
+            "non_domain_scaffold": {
+              "mean": 8.217839962757978,
+              "median": 8.0,
+              "count": 38666
+            },
+            "scaffold_to_site_ratio": 2.043538466816957,
+            "domain_to_site_ratio": 1.8072534070825295
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6643879118547565,
+              "site_mean_span": 8.057471264367816,
+              "nondom_mean_span": 8.921255180580225,
+              "scaffold_to_site_ratio": 1.10720285408057
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6550871343749071,
+              "site_mean_span": 5.92,
+              "nondom_mean_span": 8.023035230352303,
+              "scaffold_to_site_ratio": 1.3552424375595107
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. Tyr protein kinase family. Ephrin receptor subfamily",
+              "targets": 5,
+              "macro_auroc_p_win3": 0.9479759298660074,
+              "site_mean_span": 2.672727272727273,
+              "nondom_mean_span": 8.918735891647856,
+              "scaffold_to_site_ratio": 3.3369420002764083
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. CDC2/CDKX subfamily",
+              "targets": 4,
+              "macro_auroc_p_win3": 0.9100071229892099,
+              "site_mean_span": 2.490566037735849,
+              "nondom_mean_span": 8.474120082815736,
+              "scaffold_to_site_ratio": 3.4024876090093485
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family. S6 kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9554759766665937,
+              "site_mean_span": 2.309090909090909,
+              "nondom_mean_span": 9.290740740740741,
+              "scaffold_to_site_ratio": 4.023549139690872
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. MAP kinase kinase kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9826375764212631,
+              "site_mean_span": 1.9696969696969697,
+              "nondom_mean_span": 9.375377187688594,
+              "scaffold_to_site_ratio": 4.75980687990344
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. STE20 subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9394374573778655,
+              "site_mean_span": 2.7777777777777777,
+              "nondom_mean_span": 9.237812128418549,
+              "scaffold_to_site_ratio": 3.325612366230678
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family. TGFB receptor subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9693710077585184,
+              "site_mean_span": 1.9393939393939394,
+              "nondom_mean_span": 8.104918032786886,
+              "scaffold_to_site_ratio": 4.179098360655738
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6941549525988886,
+              "site_mean_span": 5.857142857142857,
+              "nondom_mean_span": 9.248031496062993,
+              "scaffold_to_site_ratio": 1.5789322066449012
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6988197424892704,
+              "site_mean_span": 6.6,
+              "nondom_mean_span": 8.056806002143622,
+              "scaffold_to_site_ratio": 1.2207281821429732
+            }
+          ]
+        },
+        "strict_nk_sp_lt30": {
+          "evaluated_targets": 16,
+          "total_residues": 9798,
+          "positive_site_residues": 125,
+          "base_rate": 0.012757705654215147,
+          "mean_compression": 4.321972060016366,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.6854113511837072,
+              "micro_ap": 0.02227110549923803,
+              "micro_ap_lift": 1.7456983334522735,
+              "macro_auroc": 0.6411727694460418,
+              "macro_ap": 0.03792532238686935
+            },
+            "p_win3": {
+              "micro_auroc": 0.6420196423033185,
+              "micro_ap": 0.01773399061274965,
+              "micro_ap_lift": 1.3900611201897686,
+              "macro_auroc": 0.6033787359844613,
+              "macro_ap": 0.029654899414758913
+            },
+            "inv_span": {
+              "micro_auroc": 0.5308028533030084,
+              "micro_ap": 0.014815170062772807,
+              "micro_ap_lift": 1.1612722902003836,
+              "macro_auroc": 0.5159356916684366,
+              "macro_ap": 0.023963015682912488
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 7.4,
+              "median": 8.0,
+              "count": 125
+            },
+            "domain_non_site": {
+              "mean": 7.124371859296482,
+              "median": 7.0,
+              "count": 1592
+            },
+            "non_domain_scaffold": {
+              "mean": 8.013461775966407,
+              "median": 8.0,
+              "count": 8097
+            },
+            "scaffold_to_site_ratio": 1.0829002399954604,
+            "domain_to_site_ratio": 0.962752953958984
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7026814204365379,
+              "site_mean_span": 9.708333333333334,
+              "nondom_mean_span": 8.905448717948717,
+              "scaffold_to_site_ratio": 0.917299438758666
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.463474025974026,
+              "site_mean_span": 7.75,
+              "nondom_mean_span": 7.245161290322581,
+              "scaffold_to_site_ratio": 0.9348595213319458
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8281938325991189,
+              "site_mean_span": 2.0,
+              "nondom_mean_span": 6.206140350877193,
+              "scaffold_to_site_ratio": 3.1030701754385963
+            },
+            {
+              "family": "Belongs to the JARID1 histone demethylase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7561867266591676,
+              "site_mean_span": 8.142857142857142,
+              "nondom_mean_span": 8.380359612724758,
+              "scaffold_to_site_ratio": 1.0291669699837422
+            },
+            {
+              "family": "Belongs to the alpha-carbonic anhydrase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6337285902503293,
+              "site_mean_span": 4.833333333333333,
+              "nondom_mean_span": 10.333333333333334,
+              "scaffold_to_site_ratio": 2.137931034482759
+            },
+            {
+              "family": "Belongs to the calycin superfamily. Fatty-acid binding protein (FABP) family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.3116279069767442,
+              "site_mean_span": 5.8,
+              "nondom_mean_span": 4.6461538461538465,
+              "scaffold_to_site_ratio": 0.8010610079575597
+            },
+            {
+              "family": "Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. Suvar3-9 subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7153403403403403,
+              "site_mean_span": 8.541666666666666,
+              "nondom_mean_span": 8.99476439790576,
+              "scaffold_to_site_ratio": 1.0530455880475036
+            },
+            {
+              "family": "Belongs to the class-I aminoacyl-tRNA synthetase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.34637964774951074,
+              "site_mean_span": 5.0,
+              "nondom_mean_span": 7.760508308895406,
+              "scaffold_to_site_ratio": 1.5521016617790813
+            },
+            {
+              "family": "Belongs to the heat shock protein 90 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6736389684813754,
+              "site_mean_span": 5.8,
+              "nondom_mean_span": 8.227467811158798,
+              "scaffold_to_site_ratio": 1.4185289329584134
+            },
+            {
+              "family": "Belongs to the integrin alpha chain family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.787919541574085,
+              "site_mean_span": 4.294117647058823,
+              "nondom_mean_span": 7.9213349225268175,
+              "scaffold_to_site_ratio": 1.8446944340130946
+            }
+          ]
+        }
+      },
+      "seed29": {
+        "strict_non_kinase": {
+          "evaluated_targets": 57,
+          "total_residues": 30870,
+          "positive_site_residues": 554,
+          "base_rate": 0.017946226109491415,
+          "mean_compression": 4.34157944184836,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.6908582783608327,
+              "micro_ap": 0.06531773924013243,
+              "micro_ap_lift": 3.639636480763336,
+              "macro_auroc": 0.6826910298497677,
+              "macro_ap": 0.09373727044417268
+            },
+            "p_win3": {
+              "micro_auroc": 0.6808375960937094,
+              "micro_ap": 0.08000542252240998,
+              "micro_ap_lift": 4.458063886763171,
+              "macro_auroc": 0.6754120755140465,
+              "macro_ap": 0.10884160826023753
+            },
+            "inv_span": {
+              "micro_auroc": 0.6189777544164167,
+              "micro_ap": 0.029126668466051945,
+              "micro_ap_lift": 1.6229968511679125,
+              "macro_auroc": 0.6226738152992726,
+              "macro_ap": 0.04553311505772668
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 5.998194945848375,
+              "median": 5.0,
+              "count": 554
+            },
+            "domain_non_site": {
+              "mean": 7.215436155134648,
+              "median": 7.0,
+              "count": 7761
+            },
+            "non_domain_scaffold": {
+              "mean": 7.803334512648151,
+              "median": 8.0,
+              "count": 22612
+            },
+            "scaffold_to_site_ratio": 1.3009471321116688,
+            "domain_to_site_ratio": 1.2029345862006002
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6654487554684271,
+              "site_mean_span": 7.103448275862069,
+              "nondom_mean_span": 8.845470692717585,
+              "scaffold_to_site_ratio": 1.24523616547966
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6710846199963226,
+              "site_mean_span": 5.64,
+              "nondom_mean_span": 8.05691056910569,
+              "scaffold_to_site_ratio": 1.4285302427492361
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6928308777941856,
+              "site_mean_span": 5.571428571428571,
+              "nondom_mean_span": 8.972440944881889,
+              "scaffold_to_site_ratio": 1.610438118312134
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7681330472103004,
+              "site_mean_span": 4.2,
+              "nondom_mean_span": 7.702036441586281,
+              "scaffold_to_site_ratio": 1.833818200377686
+            },
+            {
+              "family": "Belongs to the small GTPase superfamily. Ras family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.8697146557086803,
+              "site_mean_span": 3.8378378378378377,
+              "nondom_mean_span": 6.229166666666667,
+              "scaffold_to_site_ratio": 1.623092723004695
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.450487012987013,
+              "site_mean_span": 7.25,
+              "nondom_mean_span": 6.922580645161291,
+              "scaffold_to_site_ratio": 0.9548387096774194
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8208516886930984,
+              "site_mean_span": 2.0,
+              "nondom_mean_span": 6.495614035087719,
+              "scaffold_to_site_ratio": 3.2478070175438596
+            },
+            {
+              "family": "Belongs to the ABC transporter superfamily. ABCB family. Multidrug resistance exporter (TC 3.A.1.201) subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.9995073891625615,
+              "site_mean_span": 1.0,
+              "nondom_mean_span": 8.547368421052632,
+              "scaffold_to_site_ratio": 8.547368421052632
+            },
+            {
+              "family": "Belongs to the ALB/AFP/VDB family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.5870260392873459,
+              "site_mean_span": 6.090909090909091,
+              "nondom_mean_span": 10.615384615384615,
+              "scaffold_to_site_ratio": 1.742824339839265
+            },
+            {
+              "family": "Belongs to the APP family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6832258064516129,
+              "site_mean_span": 10.08,
+              "nondom_mean_span": 9.490304709141274,
+              "scaffold_to_site_ratio": 0.9414984830497295
+            }
+          ]
+        },
+        "all_test_targets": {
+          "evaluated_targets": 113,
+          "total_residues": 68402,
+          "positive_site_residues": 1263,
+          "base_rate": 0.018464372386772315,
+          "mean_compression": 4.427561379244601,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.8471721322364539,
+              "micro_ap": 0.4918648966942097,
+              "micro_ap_lift": 26.638592766173662,
+              "macro_auroc": 0.824499174982496,
+              "macro_ap": 0.46289006204860006
+            },
+            "p_win3": {
+              "micro_auroc": 0.829078508458781,
+              "micro_ap": 0.4335956386639639,
+              "micro_ap_lift": 23.482825713295693,
+              "macro_auroc": 0.8069119741486603,
+              "macro_ap": 0.4166444437214271
+            },
+            "inv_span": {
+              "micro_auroc": 0.76720068363153,
+              "micro_ap": 0.0780041825604343,
+              "micro_ap_lift": 4.224578064527971,
+              "macro_auroc": 0.7506712122436433,
+              "macro_ap": 0.10474571912708718
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 3.9667458432304037,
+              "median": 2.0,
+              "count": 1263
+            },
+            "domain_non_site": {
+              "mean": 7.15490100048975,
+              "median": 7.0,
+              "count": 28586
+            },
+            "non_domain_scaffold": {
+              "mean": 8.162287280815187,
+              "median": 8.0,
+              "count": 38666
+            },
+            "scaffold_to_site_ratio": 2.0576784103132897,
+            "domain_to_site_ratio": 1.80372055162047
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6654487554684271,
+              "site_mean_span": 7.103448275862069,
+              "nondom_mean_span": 8.845470692717585,
+              "scaffold_to_site_ratio": 1.24523616547966
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6710846199963226,
+              "site_mean_span": 5.64,
+              "nondom_mean_span": 8.05691056910569,
+              "scaffold_to_site_ratio": 1.4285302427492361
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. Tyr protein kinase family. Ephrin receptor subfamily",
+              "targets": 5,
+              "macro_auroc_p_win3": 0.9593383425720609,
+              "site_mean_span": 2.327272727272727,
+              "nondom_mean_span": 9.209179834462002,
+              "scaffold_to_site_ratio": 3.9570694601203917
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. CDC2/CDKX subfamily",
+              "targets": 4,
+              "macro_auroc_p_win3": 0.9031250335484717,
+              "site_mean_span": 2.490566037735849,
+              "nondom_mean_span": 8.320910973084887,
+              "scaffold_to_site_ratio": 3.3409718301022653
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family. S6 kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9604928894670617,
+              "site_mean_span": 2.3454545454545452,
+              "nondom_mean_span": 9.21111111111111,
+              "scaffold_to_site_ratio": 3.927217915590009
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. MAP kinase kinase kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9853980577121072,
+              "site_mean_span": 2.090909090909091,
+              "nondom_mean_span": 9.246831623415812,
+              "scaffold_to_site_ratio": 4.422397732937997
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. STE20 subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.951050103827729,
+              "site_mean_span": 2.3333333333333335,
+              "nondom_mean_span": 9.137931034482758,
+              "scaffold_to_site_ratio": 3.9162561576354675
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family. TGFB receptor subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9764410382887713,
+              "site_mean_span": 1.878787878787879,
+              "nondom_mean_span": 8.108196721311476,
+              "scaffold_to_site_ratio": 4.315653093601269
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6928308777941856,
+              "site_mean_span": 5.571428571428571,
+              "nondom_mean_span": 8.972440944881889,
+              "scaffold_to_site_ratio": 1.610438118312134
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7681330472103004,
+              "site_mean_span": 4.2,
+              "nondom_mean_span": 7.702036441586281,
+              "scaffold_to_site_ratio": 1.833818200377686
+            }
+          ]
+        },
+        "strict_nk_sp_lt30": {
+          "evaluated_targets": 16,
+          "total_residues": 9798,
+          "positive_site_residues": 125,
+          "base_rate": 0.012757705654215147,
+          "mean_compression": 4.441909860985316,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.7017603638995141,
+              "micro_ap": 0.023453310666416052,
+              "micro_ap_lift": 1.8383643032763557,
+              "macro_auroc": 0.6567260441192788,
+              "macro_ap": 0.03965208828820596
+            },
+            "p_win3": {
+              "micro_auroc": 0.6481422516282436,
+              "micro_ap": 0.017753492733861863,
+              "micro_ap_lift": 1.3915897744510282,
+              "macro_auroc": 0.6091165260280471,
+              "macro_ap": 0.03041923048203313
+            },
+            "inv_span": {
+              "micro_auroc": 0.5528258037837279,
+              "micro_ap": 0.015125182326060938,
+              "micro_ap_lift": 1.1855722914459605,
+              "macro_auroc": 0.5444236137084171,
+              "macro_ap": 0.025259637906350448
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 7.08,
+              "median": 7.0,
+              "count": 125
+            },
+            "domain_non_site": {
+              "mean": 7.055276381909548,
+              "median": 7.0,
+              "count": 1592
+            },
+            "non_domain_scaffold": {
+              "mean": 7.93639619612202,
+              "median": 8.0,
+              "count": 8097
+            },
+            "scaffold_to_site_ratio": 1.1209599147065,
+            "domain_to_site_ratio": 0.9965079635465462
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7269630513104838,
+              "site_mean_span": 7.166666666666667,
+              "nondom_mean_span": 8.806089743589743,
+              "scaffold_to_site_ratio": 1.228756708407871
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.450487012987013,
+              "site_mean_span": 7.25,
+              "nondom_mean_span": 6.922580645161291,
+              "scaffold_to_site_ratio": 0.9548387096774194
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8208516886930984,
+              "site_mean_span": 2.0,
+              "nondom_mean_span": 6.495614035087719,
+              "scaffold_to_site_ratio": 3.2478070175438596
+            },
+            {
+              "family": "Belongs to the JARID1 histone demethylase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7937289088863893,
+              "site_mean_span": 8.0,
+              "nondom_mean_span": 8.287690179806363,
+              "scaffold_to_site_ratio": 1.0359612724757954
+            },
+            {
+              "family": "Belongs to the alpha-carbonic anhydrase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.642292490118577,
+              "site_mean_span": 7.666666666666667,
+              "nondom_mean_span": 10.333333333333334,
+              "scaffold_to_site_ratio": 1.3478260869565217
+            },
+            {
+              "family": "Belongs to the calycin superfamily. Fatty-acid binding protein (FABP) family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.32248062015503876,
+              "site_mean_span": 6.0,
+              "nondom_mean_span": 4.638461538461539,
+              "scaffold_to_site_ratio": 0.7730769230769231
+            },
+            {
+              "family": "Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. Suvar3-9 subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.730397063730397,
+              "site_mean_span": 7.708333333333333,
+              "nondom_mean_span": 9.007329842931938,
+              "scaffold_to_site_ratio": 1.1685184661100894
+            },
+            {
+              "family": "Belongs to the class-I aminoacyl-tRNA synthetase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.350293542074364,
+              "site_mean_span": 6.0,
+              "nondom_mean_span": 7.60117302052786,
+              "scaffold_to_site_ratio": 1.2668621700879765
+            },
+            {
+              "family": "Belongs to the heat shock protein 90 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6664756446991404,
+              "site_mean_span": 5.0,
+              "nondom_mean_span": 8.032904148783977,
+              "scaffold_to_site_ratio": 1.6065808297567954
+            },
+            {
+              "family": "Belongs to the integrin alpha chain family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7618991930768331,
+              "site_mean_span": 5.705882352941177,
+              "nondom_mean_span": 7.976162097735399,
+              "scaffold_to_site_ratio": 1.3978840789845544
+            }
+          ]
+        }
+      },
+      "seed31": {
+        "strict_non_kinase": {
+          "evaluated_targets": 57,
+          "total_residues": 30870,
+          "positive_site_residues": 554,
+          "base_rate": 0.017946226109491415,
+          "mean_compression": 4.321656898886376,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.6754083223499476,
+              "micro_ap": 0.05633119359264422,
+              "micro_ap_lift": 3.1388879895395796,
+              "macro_auroc": 0.6642164159298182,
+              "macro_ap": 0.09142055184256696
+            },
+            "p_win3": {
+              "micro_auroc": 0.667862712520774,
+              "micro_ap": 0.07478167827180211,
+              "micro_ap_lift": 4.166986296481103,
+              "macro_auroc": 0.6571841420128792,
+              "macro_ap": 0.1022823088985922
+            },
+            "inv_span": {
+              "micro_auroc": 0.6258709701850496,
+              "micro_ap": 0.028222481893582188,
+              "micro_ap_lift": 1.572613747391484,
+              "macro_auroc": 0.6113623889686601,
+              "macro_ap": 0.04335919184304936
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 5.922382671480144,
+              "median": 6.0,
+              "count": 554
+            },
+            "domain_non_site": {
+              "mean": 7.153201906970751,
+              "median": 7.0,
+              "count": 7761
+            },
+            "non_domain_scaffold": {
+              "mean": 7.864319830178666,
+              "median": 8.0,
+              "count": 22612
+            },
+            "scaffold_to_site_ratio": 1.3278979536479676,
+            "domain_to_site_ratio": 1.2078250095890875
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.671240824921108,
+              "site_mean_span": 6.620689655172414,
+              "nondom_mean_span": 8.952042628774423,
+              "scaffold_to_site_ratio": 1.352131438721137
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6494536776763037,
+              "site_mean_span": 6.76,
+              "nondom_mean_span": 8.149954832881662,
+              "scaffold_to_site_ratio": 1.2056146202487665
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6372310085558724,
+              "site_mean_span": 6.071428571428571,
+              "nondom_mean_span": 8.866141732283465,
+              "scaffold_to_site_ratio": 1.4603056970819825
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7659871244635192,
+              "site_mean_span": 4.8,
+              "nondom_mean_span": 7.753483386923901,
+              "scaffold_to_site_ratio": 1.6153090389424793
+            },
+            {
+              "family": "Belongs to the small GTPase superfamily. Ras family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.8632884597637505,
+              "site_mean_span": 4.108108108108108,
+              "nondom_mean_span": 6.717261904761905,
+              "scaffold_to_site_ratio": 1.635122963659148
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.38636363636363635,
+              "site_mean_span": 7.5,
+              "nondom_mean_span": 6.948387096774193,
+              "scaffold_to_site_ratio": 0.9264516129032258
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8355359765051396,
+              "site_mean_span": 2.0,
+              "nondom_mean_span": 6.37280701754386,
+              "scaffold_to_site_ratio": 3.18640350877193
+            },
+            {
+              "family": "Belongs to the ABC transporter superfamily. ABCB family. Multidrug resistance exporter (TC 3.A.1.201) subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.9975369458128078,
+              "site_mean_span": 1.0,
+              "nondom_mean_span": 8.18421052631579,
+              "scaffold_to_site_ratio": 8.18421052631579
+            },
+            {
+              "family": "Belongs to the ALB/AFP/VDB family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6200700472057256,
+              "site_mean_span": 6.909090909090909,
+              "nondom_mean_span": 10.923076923076923,
+              "scaffold_to_site_ratio": 1.5809716599190284
+            },
+            {
+              "family": "Belongs to the APP family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6851612903225807,
+              "site_mean_span": 6.56,
+              "nondom_mean_span": 9.177285318559557,
+              "scaffold_to_site_ratio": 1.3989764205121276
+            }
+          ]
+        },
+        "all_test_targets": {
+          "evaluated_targets": 113,
+          "total_residues": 68402,
+          "positive_site_residues": 1263,
+          "base_rate": 0.018464372386772315,
+          "mean_compression": 4.369452814365078,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.8393009164275385,
+              "micro_ap": 0.4941823169534653,
+              "micro_ap_lift": 26.76410043091919,
+              "macro_auroc": 0.8142776112735082,
+              "macro_ap": 0.46365769760479725
+            },
+            "p_win3": {
+              "micro_auroc": 0.8240304379339364,
+              "micro_ap": 0.4338262559503472,
+              "micro_ap_lift": 23.49531556572894,
+              "macro_auroc": 0.7989395336431789,
+              "macro_ap": 0.4168629912079743
+            },
+            "inv_span": {
+              "micro_auroc": 0.7691691420914649,
+              "micro_ap": 0.07352738064158326,
+              "micro_ap_lift": 3.982121845325082,
+              "macro_auroc": 0.744505294450641,
+              "macro_ap": 0.09740770040221831
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 3.9216152019002375,
+              "median": 2.0,
+              "count": 1263
+            },
+            "domain_non_site": {
+              "mean": 7.089379416497586,
+              "median": 7.0,
+              "count": 28586
+            },
+            "non_domain_scaffold": {
+              "mean": 8.190787772202968,
+              "median": 8.0,
+              "count": 38666
+            },
+            "scaffold_to_site_ratio": 2.088626076376408,
+            "domain_to_site_ratio": 1.80777028125105
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.671240824921108,
+              "site_mean_span": 6.620689655172414,
+              "nondom_mean_span": 8.952042628774423,
+              "scaffold_to_site_ratio": 1.352131438721137
+            },
+            {
+              "family": "Belongs to the G protein-coupled receptor 1 family",
+              "targets": 6,
+              "macro_auroc_p_win3": 0.6494536776763037,
+              "site_mean_span": 6.76,
+              "nondom_mean_span": 8.149954832881662,
+              "scaffold_to_site_ratio": 1.2056146202487665
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. Tyr protein kinase family. Ephrin receptor subfamily",
+              "targets": 5,
+              "macro_auroc_p_win3": 0.9672913848436897,
+              "site_mean_span": 2.6,
+              "nondom_mean_span": 9.134687735139202,
+              "scaffold_to_site_ratio": 3.513341436592001
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. CDC2/CDKX subfamily",
+              "targets": 4,
+              "macro_auroc_p_win3": 0.9048899342719489,
+              "site_mean_span": 2.2264150943396226,
+              "nondom_mean_span": 8.198757763975156,
+              "scaffold_to_site_ratio": 3.682492893988841
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family. S6 kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9615861056480451,
+              "site_mean_span": 2.309090909090909,
+              "nondom_mean_span": 8.996296296296297,
+              "scaffold_to_site_ratio": 3.8960338291046956
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. MAP kinase kinase kinase subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9869048785685508,
+              "site_mean_span": 2.1818181818181817,
+              "nondom_mean_span": 9.410983705491853,
+              "scaffold_to_site_ratio": 4.313367531683767
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. STE Ser/Thr protein kinase family. STE20 subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.9300756224367722,
+              "site_mean_span": 2.6444444444444444,
+              "nondom_mean_span": 9.317479191438764,
+              "scaffold_to_site_ratio": 3.5234165009642386
+            },
+            {
+              "family": "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family. TGFB receptor subfamily",
+              "targets": 3,
+              "macro_auroc_p_win3": 0.979641924466561,
+              "site_mean_span": 1.7878787878787878,
+              "nondom_mean_span": 8.250819672131147,
+              "scaffold_to_site_ratio": 4.61486524034454
+            },
+            {
+              "family": "Belongs to the ARTD/PARP family",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.6372310085558724,
+              "site_mean_span": 6.071428571428571,
+              "nondom_mean_span": 8.866141732283465,
+              "scaffold_to_site_ratio": 1.4603056970819825
+            },
+            {
+              "family": "Belongs to the glutamate-gated ion channel (TC 1.A.10.1) family. NR1/GRIN1 subfamily",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7659871244635192,
+              "site_mean_span": 4.8,
+              "nondom_mean_span": 7.753483386923901,
+              "scaffold_to_site_ratio": 1.6153090389424793
+            }
+          ]
+        },
+        "strict_nk_sp_lt30": {
+          "evaluated_targets": 16,
+          "total_residues": 9798,
+          "positive_site_residues": 125,
+          "base_rate": 0.012757705654215147,
+          "mean_compression": 4.396384369933972,
+          "signals": {
+            "p_raw": {
+              "micro_auroc": 0.6719239119197767,
+              "micro_ap": 0.021904257549011007,
+              "micro_ap_lift": 1.7169433237216787,
+              "macro_auroc": 0.6283220716805421,
+              "macro_ap": 0.03852309448824215
+            },
+            "p_win3": {
+              "micro_auroc": 0.624578104000827,
+              "micro_ap": 0.016388618220938258,
+              "micro_ap_lift": 1.2846054506300244,
+              "macro_auroc": 0.5858418981980872,
+              "macro_ap": 0.02782720660577684
+            },
+            "inv_span": {
+              "micro_auroc": 0.5757709087149798,
+              "micro_ap": 0.01567931951647964,
+              "micro_ap_lift": 1.2290077809797402,
+              "macro_auroc": 0.5300513414117637,
+              "macro_ap": 0.025029920559723425
+            }
+          },
+          "chunk_resolution": {
+            "active_binding_site": {
+              "mean": 6.816,
+              "median": 7.0,
+              "count": 125
+            },
+            "domain_non_site": {
+              "mean": 7.001884422110553,
+              "median": 7.0,
+              "count": 1592
+            },
+            "non_domain_scaffold": {
+              "mean": 7.982339137952328,
+              "median": 8.0,
+              "count": 8097
+            },
+            "scaffold_to_site_ratio": 1.1711178312723487,
+            "domain_to_site_ratio": 1.0272717755443888
+          },
+          "top_families": [
+            {
+              "family": "(unannotated)",
+              "targets": 2,
+              "macro_auroc_p_win3": 0.7051057216462336,
+              "site_mean_span": 7.166666666666667,
+              "nondom_mean_span": 8.976762820512821,
+              "scaffold_to_site_ratio": 1.2525715563506261
+            },
+            {
+              "family": "Belongs to the 2'-deoxynucleoside 5'-phosphate N-hydrolase 1 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.38636363636363635,
+              "site_mean_span": 7.5,
+              "nondom_mean_span": 6.948387096774193,
+              "scaffold_to_site_ratio": 0.9264516129032258
+            },
+            {
+              "family": "Belongs to the AB hydrolase superfamily. AB hydrolase 2 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.8355359765051396,
+              "site_mean_span": 2.0,
+              "nondom_mean_span": 6.37280701754386,
+              "scaffold_to_site_ratio": 3.18640350877193
+            },
+            {
+              "family": "Belongs to the JARID1 histone demethylase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7080989876265467,
+              "site_mean_span": 8.142857142857142,
+              "nondom_mean_span": 8.607192254495159,
+              "scaffold_to_site_ratio": 1.0570236102011599
+            },
+            {
+              "family": "Belongs to the alpha-carbonic anhydrase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6752305665349143,
+              "site_mean_span": 7.5,
+              "nondom_mean_span": 9.0,
+              "scaffold_to_site_ratio": 1.2
+            },
+            {
+              "family": "Belongs to the calycin superfamily. Fatty-acid binding protein (FABP) family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.30697674418604654,
+              "site_mean_span": 5.8,
+              "nondom_mean_span": 4.6461538461538465,
+              "scaffold_to_site_ratio": 0.8010610079575597
+            },
+            {
+              "family": "Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. Suvar3-9 subfamily",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7374457791124458,
+              "site_mean_span": 7.416666666666667,
+              "nondom_mean_span": 8.974869109947644,
+              "scaffold_to_site_ratio": 1.210094711453615
+            },
+            {
+              "family": "Belongs to the class-I aminoacyl-tRNA synthetase family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.38747553816046965,
+              "site_mean_span": 5.0,
+              "nondom_mean_span": 7.320625610948191,
+              "scaffold_to_site_ratio": 1.4641251221896383
+            },
+            {
+              "family": "Belongs to the heat shock protein 90 family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.6716332378223495,
+              "site_mean_span": 6.4,
+              "nondom_mean_span": 8.19456366237482,
+              "scaffold_to_site_ratio": 1.2804005722460656
+            },
+            {
+              "family": "Belongs to the integrin alpha chain family",
+              "targets": 1,
+              "macro_auroc_p_win3": 0.7304408841071219,
+              "site_mean_span": 5.294117647058823,
+              "nondom_mean_span": 8.079856972586413,
+              "scaffold_to_site_ratio": 1.526195205932989
+            }
+          ]
+        }
+      }
+    },
+    "rung1_guided_3seed_summary": {
+      "strict_non_kinase": {
+        "p_raw_micro_auroc": {
+          "mean": 0.6860118643588775,
+          "sd": 0.007507049014141761,
+          "values": [
+            0.6917689923658522,
+            0.6908582783608327,
+            0.6754083223499476
+          ]
+        },
+        "p_win3_micro_auroc": {
+          "mean": 0.6773763410487748,
+          "sd": 0.006809812504354766,
+          "values": [
+            0.6834287145318411,
+            0.6808375960937094,
+            0.667862712520774
+          ]
+        },
+        "p_win3_macro_auroc": {
+          "mean": 0.6667715181116076,
+          "sd": 0.007471579001499669,
+          "values": [
+            0.6677183368078969,
+            0.6754120755140465,
+            0.6571841420128792
+          ]
+        },
+        "p_win3_micro_ap": {
+          "mean": 0.0778448332225613,
+          "sd": 0.002226034525726907,
+          "values": [
+            0.0787473988734718,
+            0.08000542252240998,
+            0.07478167827180211
+          ]
+        },
+        "p_win3_ap_lift": {
+          "mean": 4.337671482997234,
+          "sd": 0.12403914405990919,
+          "values": [
+            4.387964265747427,
+            4.458063886763171,
+            4.166986296481103
+          ]
+        },
+        "inv_span_micro_auroc": {
+          "mean": 0.6223953061447102,
+          "sd": 0.002814443543442856,
+          "values": [
+            0.6223371938326642,
+            0.6189777544164167,
+            0.6258709701850496
+          ]
+        },
+        "scaffold_to_site_ratio": {
+          "mean": 1.3142257776692563,
+          "sd": 0.011006145102157526,
+          "values": [
+            1.3138322472481325,
+            1.3009471321116688,
+            1.3278979536479676
+          ]
+        },
+        "site_mean_span": {
+          "mean": 5.977135980746088,
+          "sd": 0.03905856165371249,
+          "values": [
+            6.0108303249097474,
+            5.998194945848375,
+            5.922382671480144
+          ]
+        }
+      },
+      "strict_nk_sp_lt30": {
+        "p_raw_micro_auroc": {
+          "mean": 0.6863652090009994,
+          "sd": 0.01219934015255199,
+          "values": [
+            0.6854113511837072,
+            0.7017603638995141,
+            0.6719239119197767
+          ]
+        },
+        "p_win3_micro_auroc": {
+          "mean": 0.638246665977463,
+          "sd": 0.009983111609722681,
+          "values": [
+            0.6420196423033185,
+            0.6481422516282436,
+            0.624578104000827
+          ]
+        },
+        "p_win3_macro_auroc": {
+          "mean": 0.5994457200701985,
+          "sd": 0.00990045574008825,
+          "values": [
+            0.6033787359844613,
+            0.6091165260280471,
+            0.5858418981980872
+          ]
+        },
+        "p_win3_micro_ap": {
+          "mean": 0.017292033855849927,
+          "sd": 0.0006388609343897963,
+          "values": [
+            0.01773399061274965,
+            0.017753492733861863,
+            0.016388618220938258
+          ]
+        },
+        "p_win3_ap_lift": {
+          "mean": 1.3554187817569403,
+          "sd": 0.050076475481209755,
+          "values": [
+            1.3900611201897686,
+            1.3915897744510282,
+            1.2846054506300244
+          ]
+        },
+        "inv_span_micro_auroc": {
+          "mean": 0.553133188600572,
+          "sd": 0.018359418399516433,
+          "values": [
+            0.5308028533030084,
+            0.5528258037837279,
+            0.5757709087149798
+          ]
+        },
+        "scaffold_to_site_ratio": {
+          "mean": 1.1249926619914363,
+          "sd": 0.03612739625890719,
+          "values": [
+            1.0829002399954604,
+            1.1209599147065,
+            1.1711178312723487
+          ]
+        },
+        "site_mean_span": {
+          "mean": 7.0986666666666665,
+          "sd": 0.23878209499225225,
+          "values": [
+            7.4,
+            7.08,
+            6.816
+          ]
+        }
+      },
+      "all_test_targets": {
+        "p_raw_micro_auroc": {
+          "mean": 0.8439408611051665,
+          "sd": 0.0033642513231277346,
+          "values": [
+            0.8453495346515071,
+            0.8471721322364539,
+            0.8393009164275385
+          ]
+        },
+        "p_win3_micro_auroc": {
+          "mean": 0.8262355038778284,
+          "sd": 0.002109656889076522,
+          "values": [
+            0.825597565240768,
+            0.829078508458781,
+            0.8240304379339364
+          ]
+        },
+        "p_win3_macro_auroc": {
+          "mean": 0.8019324996131463,
+          "sd": 0.0035449131737465525,
+          "values": [
+            0.7999459910475997,
+            0.8069119741486603,
+            0.7989395336431789
+          ]
+        },
+        "p_win3_micro_ap": {
+          "mean": 0.4281954215987149,
+          "sd": 0.0078006994389223094,
+          "values": [
+            0.41716437018183355,
+            0.4335956386639639,
+            0.4338262559503472
+          ]
+        },
+        "p_win3_ap_lift": {
+          "mean": 23.190358850510922,
+          "sd": 0.4224730348544455,
+          "values": [
+            22.59293527250814,
+            23.482825713295693,
+            23.49531556572894
+          ]
+        },
+        "inv_span_micro_auroc": {
+          "mean": 0.7668134941689516,
+          "sd": 0.002099376870711124,
+          "values": [
+            0.7640706567838598,
+            0.76720068363153,
+            0.7691691420914649
+          ]
+        },
+        "scaffold_to_site_ratio": {
+          "mean": 2.063280984502218,
+          "sd": 0.018828431729757535,
+          "values": [
+            2.043538466816957,
+            2.0576784103132897,
+            2.088626076376408
+          ]
+        },
+        "site_mean_span": {
+          "mean": 3.969912905779889,
+          "sd": 0.04078938043512685,
+          "values": [
+            4.021377672209026,
+            3.9667458432304037,
+            3.9216152019002375
+          ]
+        }
+      }
+    }
+  },
+  "part2_test_time_compression_dial": {
+    "reference_arms": {
+      "uncompressed_mammal_1x": {
+        "test": {
+          "test_mean_cold_rmse": 1.2276055945371838,
+          "test_cold_drug": {
+            "count": 4547,
+            "rmse": 1.111148348904489,
+            "ci": 0.6799413491718612,
+            "protein_compression": 1.0,
+            "ligand_compression": 1.0
+          },
+          "test_cold_protein": {
+            "count": 4426,
+            "rmse": 1.2041672806529655,
+            "ci": 0.6094016577857758,
+            "protein_compression": 1.0,
+            "ligand_compression": 1.0
+          },
+          "test_cold_both": {
+            "count": 1002,
+            "rmse": 1.3675011540540967,
+            "ci": 0.5685474772203994,
+            "protein_compression": 1.0,
+            "ligand_compression": 1.0
+          },
+          "prot_compression": 1.0,
+          "lig_compression": 1.0,
+          "test_cp_strict_non_kinase": {
+            "count": 1278,
+            "rmse": 1.7772002400561089,
+            "ci": 0.5355529809127327,
+            "protein_compression": 1.0,
+            "ligand_compression": 1.0
+          },
+          "test_cp_sp_lt30": {
+            "count": 577,
+            "rmse": 1.6945019844362768,
+            "ci": 0.5096374137847876,
+            "protein_compression": 1.0,
+            "ligand_compression": 1.0
+          }
+        },
+        "hardware": {
+          "n_batches": 40,
+          "n_pairs": 2560,
+          "total_seconds": 1.0941002289999986,
+          "ms_per_batch": 27.352505724999965,
+          "pairs_per_sec": 2339.8221955769313,
+          "peak_mib": 959.3984375
+        }
+      },
+      "fixed_uniform_5x": {
+        "test": {
+          "test_mean_cold_rmse": 1.2147344075231266,
+          "test_cold_drug": {
+            "count": 4547,
+            "rmse": 1.11987303807614,
+            "ci": 0.6679524935812963,
+            "protein_compression": 4.985046995884354,
+            "ligand_compression": 4.87782059357516
+          },
+          "test_cold_protein": {
+            "count": 4426,
+            "rmse": 1.1993115561693242,
+            "ci": 0.617562191123078,
+            "protein_compression": 4.9869976590453815,
+            "ligand_compression": 4.814792947595586
+          },
+          "test_cold_both": {
+            "count": 1002,
+            "rmse": 1.3250186283239154,
+            "ci": 0.5686713870218844,
+            "protein_compression": 4.986950080218625,
+            "ligand_compression": 4.870905587668593
+          },
+          "prot_compression": 4.985046995884354,
+          "lig_compression": 4.87782059357516,
+          "test_cp_strict_non_kinase": {
+            "count": 1278,
+            "rmse": 1.7257411544323291,
+            "ci": 0.5344365913852404,
+            "protein_compression": 4.987332469012444,
+            "ligand_compression": 4.830918516549249
+          },
+          "test_cp_sp_lt30": {
+            "count": 577,
+            "rmse": 1.6311950655804701,
+            "ci": 0.5214064053508481,
+            "protein_compression": 4.9945174131725105,
+            "ligand_compression": 4.809823052753432
+          }
+        },
+        "hardware": {
+          "n_batches": 40,
+          "n_pairs": 2560,
+          "total_seconds": 0.6401206190000011,
+          "ms_per_batch": 16.003015475000026,
+          "pairs_per_sec": 3999.246273302744,
+          "peak_mib": 582.64892578125
+        }
+      },
+      "pretrained_heuristic_5x_1x": {
+        "test": {
+          "test_mean_cold_rmse": 1.1433037254056273,
+          "test_cold_drug": {
+            "count": 4547,
+            "rmse": 1.016653970652645,
+            "ci": 0.7056926348433327,
+            "protein_compression": 4.985046995884354,
+            "ligand_compression": 1.0
+          },
+          "test_cold_protein": {
+            "count": 4426,
+            "rmse": 1.142524615088219,
+            "ci": 0.6310818531386622,
+            "protein_compression": 4.9869976590453815,
+            "ligand_compression": 1.0
+          },
+          "test_cold_both": {
+            "count": 1002,
+            "rmse": 1.2707325904760178,
+            "ci": 0.6107339953096153,
+            "protein_compression": 4.986950080218625,
+            "ligand_compression": 1.0
+          },
+          "prot_compression": 4.985046995884354,
+          "lig_compression": 1.0,
+          "test_cp_strict_non_kinase": {
+            "count": 1278,
+            "rmse": 1.6704762497483086,
+            "ci": 0.5510137958711796,
+            "protein_compression": 4.987332469012444,
+            "ligand_compression": 1.0
+          },
+          "test_cp_sp_lt30": {
+            "count": 577,
+            "rmse": 1.3828046748372642,
+            "ci": 0.640686667349558,
+            "protein_compression": 4.9945174131725105,
+            "ligand_compression": 1.0
+          }
+        },
+        "hardware": {
+          "n_batches": 40,
+          "n_pairs": 2560,
+          "total_seconds": 0.5943578460000012,
+          "ms_per_batch": 14.858946150000031,
+          "pairs_per_sec": 4307.1695229207,
+          "peak_mib": 582.92041015625
+        }
+      }
+    },
+    "dial_summary": {
+      "native_0shift": {
+        "target_ratio": null,
+        "max_block_override": 8,
+        "calibrated_shift": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_compression": {
+          "mean": 4.671991050247412,
+          "sd": 0.050769197714862435,
+          "values": [
+            4.680922780802366,
+            4.729221500069675,
+            4.605828869870194
+          ]
+        },
+        "test_prot_compression": {
+          "mean": 4.70168568557376,
+          "sd": 0.05322457497562187,
+          "values": [
+            4.707529526216005,
+            4.7637535353469715,
+            4.633773995158303
+          ]
+        },
+        "test_lig_compression": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test_mean_cold_rmse": {
+          "mean": 1.1032149355304177,
+          "sd": 0.008873103640707477,
+          "values": [
+            1.1072896079084567,
+            1.0908991881759098,
+            1.111456010506887
+          ]
+        },
+        "test_cold_drug_rmse": {
+          "mean": 1.0022810179010995,
+          "sd": 0.008253744160731505,
+          "values": [
+            0.9909936595285407,
+            1.005349217572165,
+            1.0105001766025925
+          ]
+        },
+        "test_cold_prot_rmse": {
+          "mean": 1.1024292912172682,
+          "sd": 0.016001840472691757,
+          "values": [
+            1.1240165777496791,
+            1.085755159629851,
+            1.097516136272275
+          ]
+        },
+        "test_cold_both_rmse": {
+          "mean": 1.2049344974728855,
+          "sd": 0.01832317513002427,
+          "values": [
+            1.2068585864471497,
+            1.1815931873257133,
+            1.2263517186457933
+          ]
+        },
+        "test_cp_strict_nk_rmse": {
+          "mean": 1.5741799014590196,
+          "sd": 0.030107849652922614,
+          "values": [
+            1.6167558519135061,
+            1.552455751659698,
+            1.553328100803855
+          ]
+        },
+        "test_cp_sp_lt30_rmse": {
+          "mean": 1.4036071109554598,
+          "sd": 0.007621043120182167,
+          "values": [
+            1.3933252086353487,
+            1.4059494355113962,
+            1.4115466887196346
+          ]
+        },
+        "ms_per_batch": {
+          "mean": 13.838803133333618,
+          "sd": 0.02726799312774806,
+          "values": [
+            13.830933825000002,
+            13.81004420000096,
+            13.875431374999891
+          ]
+        },
+        "speedup_vs_uncompressed": 1.976508044912916,
+        "peak_mib": {
+          "mean": 786.0048828125,
+          "sd": 2.8711794747424007,
+          "values": [
+            784.92529296875,
+            783.15478515625,
+            789.9345703125
+          ]
+        },
+        "vram_reduction_pct": 18.07315375031555
+      },
+      "dial_2x": {
+        "target_ratio": 2.0,
+        "max_block_override": 8,
+        "calibrated_shift": {
+          "mean": 0.71875,
+          "sd": 0.029231698334171417,
+          "values": [
+            0.75,
+            0.7265625,
+            0.6796875
+          ]
+        },
+        "val_compression": {
+          "mean": 2.0010333812940377,
+          "sd": 0.004281824810345605,
+          "values": [
+            2.005909255276441,
+            1.9954857135684267,
+            2.001705175037245
+          ]
+        },
+        "test_prot_compression": {
+          "mean": 2.0249398708635247,
+          "sd": 0.003157575101851745,
+          "values": [
+            2.029326217404453,
+            2.0220218570568615,
+            2.02347153812926
+          ]
+        },
+        "test_lig_compression": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test_mean_cold_rmse": {
+          "mean": 1.112025521144133,
+          "sd": 0.008757607428901458,
+          "values": [
+            1.1159612307454922,
+            1.0998878003527703,
+            1.1202275323341364
+          ]
+        },
+        "test_cold_drug_rmse": {
+          "mean": 1.0131076218499897,
+          "sd": 0.01041340047414588,
+          "values": [
+            0.998411730387771,
+            1.0196300709121606,
+            1.0212810642500374
+          ]
+        },
+        "test_cold_prot_rmse": {
+          "mean": 1.1091693789236656,
+          "sd": 0.014083969699763452,
+          "values": [
+            1.12856438469214,
+            1.0955459854160903,
+            1.1033977666627663
+          ]
+        },
+        "test_cold_both_rmse": {
+          "mean": 1.2137995626587437,
+          "sd": 0.02162372647501623,
+          "values": [
+            1.220907577156566,
+            1.1844873447300603,
+            1.236003766089605
+          ]
+        },
+        "test_cp_strict_nk_rmse": {
+          "mean": 1.590157313335645,
+          "sd": 0.021281771184484148,
+          "values": [
+            1.619102060894383,
+            1.5685419801770124,
+            1.5828278989355395
+          ]
+        },
+        "test_cp_sp_lt30_rmse": {
+          "mean": 1.4162782630538142,
+          "sd": 0.013745383188921972,
+          "values": [
+            1.429460606149258,
+            1.3973148357941798,
+            1.4220593472180048
+          ]
+        },
+        "ms_per_batch": {
+          "mean": 19.037046300001375,
+          "sd": 0.07113408398155668,
+          "values": [
+            19.080187700000195,
+            19.094178850001242,
+            18.936772350002684
+          ]
+        },
+        "speedup_vs_uncompressed": 1.4368040763234362,
+        "peak_mib": {
+          "mean": 992.0930989583334,
+          "sd": 3.4931570400278478,
+          "values": [
+            993.9765625,
+            995.1064453125,
+            987.1962890625
+          ]
+        },
+        "vram_reduction_pct": -3.407829341845625
+      },
+      "dial_3x": {
+        "target_ratio": 3.0,
+        "max_block_override": 8,
+        "calibrated_shift": {
+          "mean": 0.3463541666666667,
+          "sd": 0.01327869664998121,
+          "values": [
+            0.359375,
+            0.3515625,
+            0.328125
+          ]
+        },
+        "val_compression": {
+          "mean": 2.997751121562794,
+          "sd": 0.008016250316983928,
+          "values": [
+            3.0083139739002474,
+            2.9960348064147357,
+            2.9889045843733997
+          ]
+        },
+        "test_prot_compression": {
+          "mean": 3.030824705399585,
+          "sd": 0.013278668021319254,
+          "values": [
+            3.038341667201996,
+            3.041969445646051,
+            3.0121630033507065
+          ]
+        },
+        "test_lig_compression": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test_mean_cold_rmse": {
+          "mean": 1.1054622496056778,
+          "sd": 0.01050148058325578,
+          "values": [
+            1.1117594806115834,
+            1.090665445277657,
+            1.1139618229277934
+          ]
+        },
+        "test_cold_drug_rmse": {
+          "mean": 1.0047571191945293,
+          "sd": 0.00954626226870692,
+          "values": [
+            0.9914496638965203,
+            1.0094409711944061,
+            1.0133807224926614
+          ]
+        },
+        "test_cold_prot_rmse": {
+          "mean": 1.1051488421096443,
+          "sd": 0.01771855712877834,
+          "values": [
+            1.1290443682811295,
+            1.0866685625233812,
+            1.0997335955244225
+          ]
+        },
+        "test_cold_both_rmse": {
+          "mean": 1.20648078751286,
+          "sd": 0.02237410986831051,
+          "values": [
+            1.2147844096571,
+            1.1758868021151836,
+            1.2287711507662962
+          ]
+        },
+        "test_cp_strict_nk_rmse": {
+          "mean": 1.5828188779549237,
+          "sd": 0.029617803047998513,
+          "values": [
+            1.624520370348045,
+            1.558568053049732,
+            1.5653682104669948
+          ]
+        },
+        "test_cp_sp_lt30_rmse": {
+          "mean": 1.4045188119923253,
+          "sd": 0.01162506204470268,
+          "values": [
+            1.4009524956643389,
+            1.3924032600650427,
+            1.4202006802475944
+          ]
+        },
+        "ms_per_batch": {
+          "mean": 15.837407575000384,
+          "sd": 0.11044180371379742,
+          "values": [
+            15.683523625000362,
+            15.937498750000145,
+            15.891200350000645
+          ]
+        },
+        "speedup_vs_uncompressed": 1.7270822636513035,
+        "peak_mib": {
+          "mean": 876.08056640625,
+          "sd": 5.185037710285051,
+          "values": [
+            869.11279296875,
+            881.54296875,
+            877.5859375
+          ]
+        },
+        "vram_reduction_pct": 8.684386782081866
+      },
+      "dial_5x": {
+        "target_ratio": 5.0,
+        "max_block_override": 9,
+        "calibrated_shift": {
+          "mean": -0.018229166666666668,
+          "sd": 0.009743899444723805,
+          "values": [
+            -0.015625,
+            -0.0078125,
+            -0.03125
+          ]
+        },
+        "val_compression": {
+          "mean": 5.000302480520181,
+          "sd": 0.012945236390767535,
+          "values": [
+            4.994906607353999,
+            4.987850099205612,
+            5.018150735000931
+          ]
+        },
+        "test_prot_compression": {
+          "mean": 5.030526125099413,
+          "sd": 0.012777750474464765,
+          "values": [
+            5.022856555586958,
+            5.020190883800557,
+            5.0485309359107235
+          ]
+        },
+        "test_lig_compression": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test_mean_cold_rmse": {
+          "mean": 1.1048565924775595,
+          "sd": 0.008509526409501124,
+          "values": [
+            1.1099091146544053,
+            1.0928713634586298,
+            1.1117892993196434
+          ]
+        },
+        "test_cold_drug_rmse": {
+          "mean": 1.0060650712381143,
+          "sd": 0.00853716923648189,
+          "values": [
+            0.9945741980029682,
+            1.0086019626902183,
+            1.015019053021156
+          ]
+        },
+        "test_cold_prot_rmse": {
+          "mean": 1.1032849904140447,
+          "sd": 0.016145909098936442,
+          "values": [
+            1.1254466875776792,
+            1.0874417941898147,
+            1.0969664894746403
+          ]
+        },
+        "test_cold_both_rmse": {
+          "mean": 1.2052197157805196,
+          "sd": 0.01696080636147504,
+          "values": [
+            1.2097064583825685,
+            1.182570333495856,
+            1.223382355463134
+          ]
+        },
+        "test_cp_strict_nk_rmse": {
+          "mean": 1.5768031144685768,
+          "sd": 0.029857197468588857,
+          "values": [
+            1.619018985723683,
+            1.5564324180469016,
+            1.5549579396351456
+          ]
+        },
+        "test_cp_sp_lt30_rmse": {
+          "mean": 1.4064045309496855,
+          "sd": 0.003920818137332964,
+          "values": [
+            1.4047517213733465,
+            1.4026472267945072,
+            1.4118146446812034
+          ]
+        },
+        "ms_per_batch": {
+          "mean": 13.574510824999683,
+          "sd": 0.038936211653703146,
+          "values": [
+            13.5803465500004,
+            13.61901132499952,
+            13.524174599999128
+          ]
+        },
+        "speedup_vs_uncompressed": 2.0149901589548147,
+        "peak_mib": {
+          "mean": 776.9661458333334,
+          "sd": 1.185253114596944,
+          "values": [
+            775.322265625,
+            777.50439453125,
+            778.07177734375
+          ]
+        },
+        "vram_reduction_pct": 19.015279214134285
+      },
+      "dial_7.5x": {
+        "target_ratio": 7.5,
+        "max_block_override": 14,
+        "calibrated_shift": {
+          "mean": -0.19270833333333334,
+          "sd": 0.003682847818679935,
+          "values": [
+            -0.1953125,
+            -0.1875,
+            -0.1953125
+          ]
+        },
+        "val_compression": {
+          "mean": 7.500137190023989,
+          "sd": 0.024679902756436205,
+          "values": [
+            7.507195406869812,
+            7.526210152159043,
+            7.467006011043114
+          ]
+        },
+        "test_prot_compression": {
+          "mean": 7.503324317420144,
+          "sd": 0.013993054300946535,
+          "values": [
+            7.485682996500203,
+            7.519910040671464,
+            7.504379915088763
+          ]
+        },
+        "test_lig_compression": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test_mean_cold_rmse": {
+          "mean": 1.1119436660466706,
+          "sd": 0.010474173460048287,
+          "values": [
+            1.118170257151287,
+            1.097190583687092,
+            1.1204701573016327
+          ]
+        },
+        "test_cold_drug_rmse": {
+          "mean": 1.0140940169016595,
+          "sd": 0.005841483316583722,
+          "values": [
+            1.0063949946590804,
+            1.0153496538185793,
+            1.0205374022273186
+          ]
+        },
+        "test_cold_prot_rmse": {
+          "mean": 1.1086660110379019,
+          "sd": 0.017028868258725193,
+          "values": [
+            1.131013476941124,
+            1.089719466044451,
+            1.1052650901281307
+          ]
+        },
+        "test_cold_both_rmse": {
+          "mean": 1.2130709702004505,
+          "sd": 0.020248827509312825,
+          "values": [
+            1.2171022998536567,
+            1.1865026311982463,
+            1.235607979549449
+          ]
+        },
+        "test_cp_strict_nk_rmse": {
+          "mean": 1.5893134816144379,
+          "sd": 0.035084741568819626,
+          "values": [
+            1.6389307532164792,
+            1.5644464891237675,
+            1.5645632025030665
+          ]
+        },
+        "test_cp_sp_lt30_rmse": {
+          "mean": 1.4187706706992937,
+          "sd": 0.014416110041289107,
+          "values": [
+            1.435237820443986,
+            1.420946758527931,
+            1.400127433125964
+          ]
+        },
+        "ms_per_batch": {
+          "mean": 13.018951958333247,
+          "sd": 0.006786175335570682,
+          "values": [
+            13.028158875000173,
+            13.012002699998959,
+            13.016694300000609
+          ]
+        },
+        "speedup_vs_uncompressed": 2.1009760088631415,
+        "peak_mib": {
+          "mean": 741.3134765625,
+          "sd": 0.0,
+          "values": [
+            741.3134765625,
+            741.3134765625,
+            741.3134765625
+          ]
+        },
+        "vram_reduction_pct": 22.731427570987684
+      },
+      "dial_10x": {
+        "target_ratio": 10.0,
+        "max_block_override": 18,
+        "calibrated_shift": {
+          "mean": -0.3229166666666667,
+          "sd": 0.003682847818679935,
+          "values": [
+            -0.328125,
+            -0.3203125,
+            -0.3203125
+          ]
+        },
+        "val_compression": {
+          "mean": 9.990659222651557,
+          "sd": 0.01200389237422283,
+          "values": [
+            10.004869202295481,
+            9.991597708887078,
+            9.97551075677211
+          ]
+        },
+        "test_prot_compression": {
+          "mean": 9.987852665655737,
+          "sd": 0.038898975686446687,
+          "values": [
+            9.93838202399512,
+            10.03342514498828,
+            9.99175082798381
+          ]
+        },
+        "test_lig_compression": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "test_mean_cold_rmse": {
+          "mean": 1.112850485922604,
+          "sd": 0.009222176207985357,
+          "values": [
+            1.1134987355641142,
+            1.101245508726323,
+            1.1238072134773749
+          ]
+        },
+        "test_cold_drug_rmse": {
+          "mean": 1.02089279843529,
+          "sd": 0.011319303501230518,
+          "values": [
+            1.0070926731570202,
+            1.0207673821329217,
+            1.0348183400159277
+          ]
+        },
+        "test_cold_prot_rmse": {
+          "mean": 1.1078847978707456,
+          "sd": 0.013403144183068205,
+          "values": [
+            1.1258954162363746,
+            1.0937628852682861,
+            1.1039960921075758
+          ]
+        },
+        "test_cold_both_rmse": {
+          "mean": 1.2097738614617768,
+          "sd": 0.017790649276208874,
+          "values": [
+            1.2075081172989475,
+            1.1892062587777616,
+            1.2326072083086215
+          ]
+        },
+        "test_cp_strict_nk_rmse": {
+          "mean": 1.5987077278006776,
+          "sd": 0.02432486937125796,
+          "values": [
+            1.6329578379281762,
+            1.5787994422247698,
+            1.5843659032490869
+          ]
+        },
+        "test_cp_sp_lt30_rmse": {
+          "mean": 1.422958203943273,
+          "sd": 0.004154194088737074,
+          "values": [
+            1.428793147252555,
+            1.4194482204968122,
+            1.4206332440804517
+          ]
+        },
+        "ms_per_batch": {
+          "mean": 13.039226808333618,
+          "sd": 0.04222528810457612,
+          "values": [
+            13.093475600000204,
+            12.990486124999734,
+            13.033718700000918
+          ]
+        },
+        "speedup_vs_uncompressed": 2.097709176093053,
+        "peak_mib": {
+          "mean": 741.3134765625,
+          "sd": 0.0,
+          "values": [
+            741.3134765625,
+            741.3134765625,
+            741.3134765625
+          ]
+        },
+        "vram_reduction_pct": 22.731427570987684
+      }
+    },
+    "dial_per_seed": {
+      "seed19": {
+        "native_0shift": {
+          "target_ratio": null,
+          "max_block_override": 8,
+          "calibrated_shift": 0.0,
+          "val_compression": 4.680922780802366,
+          "test": {
+            "test_mean_cold_rmse": 1.1072896079084567,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 0.9909936595285407,
+              "ci": 0.7035604918478492,
+              "protein_compression": 4.707529526216005,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1240165777496791,
+              "ci": 0.6341620993234183,
+              "protein_compression": 4.638525533350086,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2068585864471497,
+              "ci": 0.6178796457491496,
+              "protein_compression": 4.6505526443890846,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 4.707529526216005,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.6167558519135061,
+              "ci": 0.580395939248248,
+              "protein_compression": 4.715493683536595,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.3933252086353487,
+              "ci": 0.6450736748179231,
+              "protein_compression": 4.8214881548214885,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5532373530000001,
+            "ms_per_batch": 13.830933825000002,
+            "pairs_per_sec": 4627.308669810658,
+            "peak_mib": 784.92529296875
+          }
+        },
+        "dial_2x": {
+          "target_ratio": 2.0,
+          "max_block_override": 8,
+          "calibrated_shift": 0.75,
+          "val_compression": 2.005909255276441,
+          "test": {
+            "test_mean_cold_rmse": 1.1159612307454922,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 0.998411730387771,
+              "ci": 0.7017616996551428,
+              "protein_compression": 2.029326217404453,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.12856438469214,
+              "ci": 0.6360267295073735,
+              "protein_compression": 1.961102832011318,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.220907577156566,
+              "ci": 0.6152954681573168,
+              "protein_compression": 1.9654169868517386,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 2.029326217404453,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.619102060894383,
+              "ci": 0.5792397294896522,
+              "protein_compression": 2.030933901861616,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.429460606149258,
+              "ci": 0.6376904165059777,
+              "protein_compression": 1.9351904018619945,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.7632075080000078,
+            "ms_per_batch": 19.080187700000195,
+            "pairs_per_sec": 3354.264696253452,
+            "peak_mib": 993.9765625
+          }
+        },
+        "dial_3x": {
+          "target_ratio": 3.0,
+          "max_block_override": 8,
+          "calibrated_shift": 0.359375,
+          "val_compression": 3.0083139739002474,
+          "test": {
+            "test_mean_cold_rmse": 1.1117594806115834,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 0.9914496638965203,
+              "ci": 0.7035460694623754,
+              "protein_compression": 3.038341667201996,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1290443682811295,
+              "ci": 0.6329115152772209,
+              "protein_compression": 2.957838539909588,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2147844096571,
+              "ci": 0.6149469119485051,
+              "protein_compression": 2.966794841349579,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 3.038341667201996,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.624520370348045,
+              "ci": 0.5724014077420907,
+              "protein_compression": 3.0750599532593696,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4009524956643389,
+              "ci": 0.6446141052834554,
+              "protein_compression": 3.0249110320284696,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.6273409450000145,
+            "ms_per_batch": 15.683523625000362,
+            "pairs_per_sec": 4080.715630636768,
+            "peak_mib": 869.11279296875
+          }
+        },
+        "dial_5x": {
+          "target_ratio": 5.0,
+          "max_block_override": 9,
+          "calibrated_shift": -0.015625,
+          "val_compression": 4.994906607353999,
+          "test": {
+            "test_mean_cold_rmse": 1.1099091146544053,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 0.9945741980029682,
+              "ci": 0.7020829528597449,
+              "protein_compression": 5.022856555586958,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1254466875776792,
+              "ci": 0.634819547665949,
+              "protein_compression": 4.936239390825792,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2097064583825685,
+              "ci": 0.6184707768290808,
+              "protein_compression": 4.948130488761606,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 5.022856555586958,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.619018985723683,
+              "ci": 0.5762841222960761,
+              "protein_compression": 4.99930467605354,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4047517213733465,
+              "ci": 0.6441451214367504,
+              "protein_compression": 5.187546422381778,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.543213862000016,
+            "ms_per_batch": 13.5803465500004,
+            "pairs_per_sec": 4712.692696343461,
+            "peak_mib": 775.322265625
+          }
+        },
+        "dial_7.5x": {
+          "target_ratio": 7.5,
+          "max_block_override": 14,
+          "calibrated_shift": -0.1953125,
+          "val_compression": 7.507195406869812,
+          "test": {
+            "test_mean_cold_rmse": 1.118170257151287,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0063949946590804,
+              "ci": 0.6982646745016124,
+              "protein_compression": 7.485682996500203,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.131013476941124,
+              "ci": 0.6314028941744884,
+              "protein_compression": 7.4674488177240255,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2171022998536567,
+              "ci": 0.6136865518466902,
+              "protein_compression": 7.468385717241855,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 7.485682996500203,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.6389307532164792,
+              "ci": 0.5774246828833716,
+              "protein_compression": 7.8227941557432255,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.435237820443986,
+              "ci": 0.6363428240935982,
+              "protein_compression": 8.115304917016868,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5211263550000069,
+            "ms_per_batch": 13.028158875000173,
+            "pairs_per_sec": 4912.436255502691,
+            "peak_mib": 741.3134765625
+          }
+        },
+        "dial_10x": {
+          "target_ratio": 10.0,
+          "max_block_override": 18,
+          "calibrated_shift": -0.328125,
+          "val_compression": 10.004869202295481,
+          "test": {
+            "test_mean_cold_rmse": 1.1134987355641142,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0070926731570202,
+              "ci": 0.6977428706865593,
+              "protein_compression": 9.93838202399512,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1258954162363746,
+              "ci": 0.6338745575952321,
+              "protein_compression": 10.01320513644118,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2075081172989475,
+              "ci": 0.6157645353364722,
+              "protein_compression": 10.002386487859706,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 9.93838202399512,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.6329578379281762,
+              "ci": 0.5799186111867893,
+              "protein_compression": 10.66843899595485,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.428793147252555,
+              "ci": 0.6442432862446362,
+              "protein_compression": 11.101250397372047,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5237390240000082,
+            "ms_per_batch": 13.093475600000204,
+            "pairs_per_sec": 4887.93059651778,
+            "peak_mib": 741.3134765625
+          }
+        }
+      },
+      "seed29": {
+        "native_0shift": {
+          "target_ratio": null,
+          "max_block_override": 8,
+          "calibrated_shift": 0.0,
+          "val_compression": 4.729221500069675,
+          "test": {
+            "test_mean_cold_rmse": 1.0908991881759098,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.005349217572165,
+              "ci": 0.7070386759209022,
+              "protein_compression": 4.7637535353469715,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.085755159629851,
+              "ci": 0.6592341557660026,
+              "protein_compression": 4.700044728188307,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.1815931873257133,
+              "ci": 0.6470030557235439,
+              "protein_compression": 4.712797521890211,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 4.7637535353469715,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.552455751659698,
+              "ci": 0.6053691299872026,
+              "protein_compression": 4.802829445959809,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4059494355113962,
+              "ci": 0.6453600110856061,
+              "protein_compression": 5.013939241657393,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5524017680000384,
+            "ms_per_batch": 13.81004420000096,
+            "pairs_per_sec": 4634.308121909961,
+            "peak_mib": 783.15478515625
+          }
+        },
+        "dial_2x": {
+          "target_ratio": 2.0,
+          "max_block_override": 8,
+          "calibrated_shift": 0.7265625,
+          "val_compression": 1.9954857135684267,
+          "test": {
+            "test_mean_cold_rmse": 1.0998878003527703,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0196300709121606,
+              "ci": 0.7051842614791805,
+              "protein_compression": 2.0220218570568615,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.0955459854160903,
+              "ci": 0.6552873504082849,
+              "protein_compression": 1.9527289861558388,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.1844873447300603,
+              "ci": 0.6455842610962306,
+              "protein_compression": 1.95768192283121,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 2.0220218570568615,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5685419801770124,
+              "ci": 0.5966746245365747,
+              "protein_compression": 2.0042976424361494,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.3973148357941798,
+              "ci": 0.6504988011903758,
+              "protein_compression": 1.8992906837083872,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.7637671540000497,
+            "ms_per_batch": 19.094178850001242,
+            "pairs_per_sec": 3351.8068780420917,
+            "peak_mib": 995.1064453125
+          }
+        },
+        "dial_3x": {
+          "target_ratio": 3.0,
+          "max_block_override": 8,
+          "calibrated_shift": 0.3515625,
+          "val_compression": 2.9960348064147357,
+          "test": {
+            "test_mean_cold_rmse": 1.090665445277657,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0094409711944061,
+              "ci": 0.7063521893557482,
+              "protein_compression": 3.041969445646051,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.0866685625233812,
+              "ci": 0.658300764366598,
+              "protein_compression": 2.9464477936087694,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.1758868021151836,
+              "ci": 0.6493984103982786,
+              "protein_compression": 2.955941504076878,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 3.041969445646051,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.558568053049732,
+              "ci": 0.597160384013741,
+              "protein_compression": 3.0549943599419302,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.3924032600650427,
+              "ci": 0.6485923087582314,
+              "protein_compression": 2.9770531400966185,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.6374999500000058,
+            "ms_per_batch": 15.937498750000145,
+            "pairs_per_sec": 4015.6865894655784,
+            "peak_mib": 881.54296875
+          }
+        },
+        "dial_5x": {
+          "target_ratio": 5.0,
+          "max_block_override": 9,
+          "calibrated_shift": -0.0078125,
+          "val_compression": 4.987850099205612,
+          "test": {
+            "test_mean_cold_rmse": 1.0928713634586298,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0086019626902183,
+              "ci": 0.7055210992184807,
+              "protein_compression": 5.020190883800557,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.0874417941898147,
+              "ci": 0.6578794766595508,
+              "protein_compression": 4.952017862028187,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.182570333495856,
+              "ci": 0.6470257711277937,
+              "protein_compression": 4.966287238840771,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 5.020190883800557,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5564324180469016,
+              "ci": 0.6003514063000377,
+              "protein_compression": 5.040864361369157,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4026472267945072,
+              "ci": 0.6473794258719179,
+              "protein_compression": 5.334818586887333,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5447604529999808,
+            "ms_per_batch": 13.61901132499952,
+            "pairs_per_sec": 4699.313222724136,
+            "peak_mib": 777.50439453125
+          }
+        },
+        "dial_7.5x": {
+          "target_ratio": 7.5,
+          "max_block_override": 14,
+          "calibrated_shift": -0.1875,
+          "val_compression": 7.526210152159043,
+          "test": {
+            "test_mean_cold_rmse": 1.097190583687092,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0153496538185793,
+              "ci": 0.7024023711311949,
+              "protein_compression": 7.519910040671464,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.089719466044451,
+              "ci": 0.660602895506909,
+              "protein_compression": 7.444029949747677,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.1865026311982463,
+              "ci": 0.64585998958036,
+              "protein_compression": 7.4596385265478595,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 7.519910040671464,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5644464891237675,
+              "ci": 0.5991684894552244,
+              "protein_compression": 7.649984800121599,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.420946758527931,
+              "ci": 0.6478176515954883,
+              "protein_compression": 8.087270341207349,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5204801079999584,
+            "ms_per_batch": 13.012002699998959,
+            "pairs_per_sec": 4918.535714721695,
+            "peak_mib": 741.3134765625
+          }
+        },
+        "dial_10x": {
+          "target_ratio": 10.0,
+          "max_block_override": 18,
+          "calibrated_shift": -0.3203125,
+          "val_compression": 9.991597708887078,
+          "test": {
+            "test_mean_cold_rmse": 1.101245508726323,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0207673821329217,
+              "ci": 0.7011137028479498,
+              "protein_compression": 10.03342514498828,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.0937628852682861,
+              "ci": 0.6600218573707027,
+              "protein_compression": 9.974935026611536,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.1892062587777616,
+              "ci": 0.6435747421034141,
+              "protein_compression": 9.955482338518122,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 10.03342514498828,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5787994422247698,
+              "ci": 0.5924493369045238,
+              "protein_compression": 10.764079988593426,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4194482204968122,
+              "ci": 0.6494724854941043,
+              "protein_compression": 11.36006289308176,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5196194449999894,
+            "ms_per_batch": 12.990486124999734,
+            "pairs_per_sec": 4926.682449306823,
+            "peak_mib": 741.3134765625
+          }
+        }
+      },
+      "seed31": {
+        "native_0shift": {
+          "target_ratio": null,
+          "max_block_override": 8,
+          "calibrated_shift": 0.0,
+          "val_compression": 4.605828869870194,
+          "test": {
+            "test_mean_cold_rmse": 1.111456010506887,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0105001766025925,
+              "ci": 0.710965578329055,
+              "protein_compression": 4.633773995158303,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.097516136272275,
+              "ci": 0.6565539596448264,
+              "protein_compression": 4.609649302959854,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2263517186457933,
+              "ci": 0.6350237673613537,
+              "protein_compression": 4.622787854637055,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 4.633773995158303,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.553328100803855,
+              "ci": 0.607965076129181,
+              "protein_compression": 4.717187890527368,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4115466887196346,
+              "ci": 0.6372942424023329,
+              "protein_compression": 4.785478547854786,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5550172549999957,
+            "ms_per_batch": 13.875431374999891,
+            "pairs_per_sec": 4612.469210529355,
+            "peak_mib": 789.9345703125
+          }
+        },
+        "dial_2x": {
+          "target_ratio": 2.0,
+          "max_block_override": 8,
+          "calibrated_shift": 0.6796875,
+          "val_compression": 2.001705175037245,
+          "test": {
+            "test_mean_cold_rmse": 1.1202275323341364,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0212810642500374,
+              "ci": 0.7082326659948766,
+              "protein_compression": 2.02347153812926,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1033977666627663,
+              "ci": 0.6571128453822891,
+              "protein_compression": 1.9612467748170446,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.236003766089605,
+              "ci": 0.6323786255641319,
+              "protein_compression": 1.9661545818276465,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 2.02347153812926,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5828278989355395,
+              "ci": 0.5947408575851317,
+              "protein_compression": 2.011359776201419,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4220593472180048,
+              "ci": 0.6366035439499196,
+              "protein_compression": 1.9110880044510723,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.7574708940001074,
+            "ms_per_batch": 18.936772350002684,
+            "pairs_per_sec": 3379.6678133478713,
+            "peak_mib": 987.1962890625
+          }
+        },
+        "dial_3x": {
+          "target_ratio": 3.0,
+          "max_block_override": 8,
+          "calibrated_shift": 0.328125,
+          "val_compression": 2.9889045843733997,
+          "test": {
+            "test_mean_cold_rmse": 1.1139618229277934,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0133807224926614,
+              "ci": 0.7105790646576622,
+              "protein_compression": 3.0121630033507065,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.0997335955244225,
+              "ci": 0.6573424257604188,
+              "protein_compression": 2.929942824321855,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2287711507662962,
+              "ci": 0.6349722216122444,
+              "protein_compression": 2.936155692249285,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 3.0121630033507065,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5653682104669948,
+              "ci": 0.6015205296648628,
+              "protein_compression": 3.0365623727330777,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4202006802475944,
+              "ci": 0.637618244261011,
+              "protein_compression": 2.9290062836813004,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.6356480140000258,
+            "ms_per_batch": 15.891200350000645,
+            "pairs_per_sec": 4027.3861376366954,
+            "peak_mib": 877.5859375
+          }
+        },
+        "dial_5x": {
+          "target_ratio": 5.0,
+          "max_block_override": 9,
+          "calibrated_shift": -0.03125,
+          "val_compression": 5.018150735000931,
+          "test": {
+            "test_mean_cold_rmse": 1.1117892993196434,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.015019053021156,
+              "ci": 0.7096924751009492,
+              "protein_compression": 5.0485309359107235,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.0969664894746403,
+              "ci": 0.6571376773398392,
+              "protein_compression": 5.021935751785021,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.223382355463134,
+              "ci": 0.6372780734358844,
+              "protein_compression": 5.0354612677693895,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 5.0485309359107235,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5549579396351456,
+              "ci": 0.6068030949028305,
+              "protein_compression": 5.1393961570536275,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4118146446812034,
+              "ci": 0.6437277821293005,
+              "protein_compression": 5.342504175325421,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5409669839999651,
+            "ms_per_batch": 13.524174599999128,
+            "pairs_per_sec": 4732.266618326868,
+            "peak_mib": 778.07177734375
+          }
+        },
+        "dial_7.5x": {
+          "target_ratio": 7.5,
+          "max_block_override": 14,
+          "calibrated_shift": -0.1953125,
+          "val_compression": 7.467006011043114,
+          "test": {
+            "test_mean_cold_rmse": 1.1204701573016327,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0205374022273186,
+              "ci": 0.7077812563674712,
+              "protein_compression": 7.504379915088763,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1052650901281307,
+              "ci": 0.6495679867631039,
+              "protein_compression": 7.529635305263102,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.235607979549449,
+              "ci": 0.6294967762540671,
+              "protein_compression": 7.545763932445931,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 7.504379915088763,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5645632025030665,
+              "ci": 0.5988593319136826,
+              "protein_compression": 7.773357358903405,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.400127433125964,
+              "ci": 0.6431218365871294,
+              "protein_compression": 8.108081961186464,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5206677720000243,
+            "ms_per_batch": 13.016694300000609,
+            "pairs_per_sec": 4916.762929586278,
+            "peak_mib": 741.3134765625
+          }
+        },
+        "dial_10x": {
+          "target_ratio": 10.0,
+          "max_block_override": 18,
+          "calibrated_shift": -0.3203125,
+          "val_compression": 9.97551075677211,
+          "test": {
+            "test_mean_cold_rmse": 1.1238072134773749,
+            "test_cold_drug": {
+              "count": 4547,
+              "rmse": 1.0348183400159277,
+              "ci": 0.7044687349501936,
+              "protein_compression": 9.99175082798381,
+              "ligand_compression": 1.0
+            },
+            "test_cold_protein": {
+              "count": 4426,
+              "rmse": 1.1039960921075758,
+              "ci": 0.6505296248223221,
+              "protein_compression": 9.983311568392324,
+              "ligand_compression": 1.0
+            },
+            "test_cold_both": {
+              "count": 1002,
+              "rmse": 1.2326072083086215,
+              "ci": 0.6277943122683258,
+              "protein_compression": 10.005621611631346,
+              "ligand_compression": 1.0
+            },
+            "prot_compression": 9.99175082798381,
+            "lig_compression": 1.0,
+            "test_cp_strict_non_kinase": {
+              "count": 1278,
+              "rmse": 1.5843659032490869,
+              "ci": 0.5882009467603695,
+              "protein_compression": 10.46491197671195,
+              "ligand_compression": 1.0
+            },
+            "test_cp_sp_lt30": {
+              "count": 577,
+              "rmse": 1.4206332440804517,
+              "ci": 0.6392793661314132,
+              "protein_compression": 11.220746532426498,
+              "ligand_compression": 1.0
+            }
+          },
+          "hardware": {
+            "n_batches": 40,
+            "n_pairs": 2560,
+            "total_seconds": 0.5213487480000367,
+            "ms_per_batch": 13.033718700000918,
+            "pairs_per_sec": 4910.340745653463,
+            "peak_mib": 741.3134765625
+          }
+        }
+      }
+    },
+    "length_scaling": [
+      {
+        "prot_len": 512,
+        "lig_len": 48,
+        "batch_size": 16,
+        "arms": {
+          "uncompressed_1x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.019356593999987126,
+            "ms_per_batch": 3.8713187999974252,
+            "pairs_per_sec": 4132.958515328327,
+            "peak_mib": 226.67822265625
+          },
+          "dial_2x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.024181630999919435,
+            "ms_per_batch": 4.836326199983887,
+            "pairs_per_sec": 3308.296284905949,
+            "peak_mib": 242.912109375
+          },
+          "dial_5x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.024364088999959677,
+            "ms_per_batch": 4.872817799991935,
+            "pairs_per_sec": 3283.52108712673,
+            "peak_mib": 208.88720703125
+          },
+          "dial_10x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.024150515999963318,
+            "ms_per_batch": 4.830103199992664,
+            "pairs_per_sec": 3312.558621940894,
+            "peak_mib": 199.2998046875
+          }
+        }
+      },
+      {
+        "prot_len": 1024,
+        "lig_len": 48,
+        "batch_size": 16,
+        "arms": {
+          "uncompressed_1x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.029060892999950738,
+            "ms_per_batch": 5.812178599990148,
+            "pairs_per_sec": 2752.8403893209893,
+            "peak_mib": 323.52587890625
+          },
+          "dial_2x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.02403869800002667,
+            "ms_per_batch": 4.807739600005334,
+            "pairs_per_sec": 3327.9672634479307,
+            "peak_mib": 336.96923828125
+          },
+          "dial_5x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.02414491799993357,
+            "ms_per_batch": 4.828983599986714,
+            "pairs_per_sec": 3313.326638765976,
+            "peak_mib": 275.10498046875
+          },
+          "dial_10x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.024072616000012204,
+            "ms_per_batch": 4.814523200002441,
+            "pairs_per_sec": 3323.2782012540492,
+            "peak_mib": 266.00439453125
+          }
+        }
+      },
+      {
+        "prot_len": 2048,
+        "lig_len": 48,
+        "batch_size": 16,
+        "arms": {
+          "uncompressed_1x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.06703624400006447,
+            "ms_per_batch": 13.407248800012894,
+            "pairs_per_sec": 1193.3842832829814,
+            "peak_mib": 515.81494140625
+          },
+          "dial_2x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.04035934000000907,
+            "ms_per_batch": 8.071868000001814,
+            "pairs_per_sec": 1982.1929694584207,
+            "peak_mib": 496.1767578125
+          },
+          "dial_5x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.0323003770000696,
+            "ms_per_batch": 6.46007540001392,
+            "pairs_per_sec": 2476.7512775416712,
+            "peak_mib": 410.27783203125
+          },
+          "dial_10x": {
+            "n_batches": 5,
+            "n_pairs": 80,
+            "total_seconds": 0.03286821200003942,
+            "ms_per_batch": 6.573642400007884,
+            "pairs_per_sec": 2433.9626384271846,
+            "peak_mib": 410.27783203125
+          }
+        }
+      }
+    ]
+  }
+}
