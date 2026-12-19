@@ -1,4 +1,28 @@
-# Learned chunking for ESOL
+# H-Net Dynamic Chunking for Biomedical Sequences (SMILES → MAMMAL Proteins)
+
+## Latest Verified Results — H-Net × MAMMAL Drug–Target Interaction (Dec 18, 2026)
+
+Controlled Modal L40S benchmarks extending H-Net dynamic chunking from short SMILES to long protein + ligand sequences ([full handoff & provenance](HANDOFF.md), [review & roadmap](HNET_MAMMAL_RESEARCH_REVIEW_AND_ROADMAP.md)). All BindingDB Kd splits use `parasail` BLOSUM62 (`cov80`) + UniProt `2026_04` homology audits with validation-only recipe selection and zero test leakage.
+
+### Rung 1: BindingDB Kd OOD Transfer (3-Seed Locked Test, `seeds=19, 29, 31`, `pKd` RMSE ↓)
+Artifact: [results/mammal-rung1-bindingdb-ood-v1.json](results/mammal-rung1-bindingdb-ood-v1.json) · [Actions Run 50272861731](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/50272861731)
+
+| Model (Protein / Ligand Compression) | Overall Mean RMSE ↓ | Strict Non-Kinase CP ↓ | `<30%` Swiss-Prot ↓ | Train Time | Peak VRAM |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `uncompressed_mammal` (`1.00× / 1.00×`) | `1.2343 ± 0.0136` | `1.7483 ± 0.0268` | `1.4787 ± 0.1727` | `286s` | `4,574 MiB` |
+| `fixed_uniform_5x` (`4.99× / 4.88×`) | `1.1680 ± 0.0392` | `1.6768 ± 0.0450` | `1.4602 ± 0.1275` | `109s` | `1,624 MiB` |
+| `pretrained_heuristic_5x_1x_ood` (`4.99× / 1.00×`) | `1.1370 ± 0.0138` | `1.6263 ± 0.0488` | **`1.3970 ± 0.0174`** | `124s` | `2,075 MiB` |
+| **`pretrained_guided_prot_1x_lig_ood` (`4.70× / 1.00×`)** | **`1.1032 ± 0.0089`** | **`1.5742 ± 0.0301`** | `1.4036 ± 0.0076` | `147s` (`1.95×` faster) | `2,659 MiB` (`-42%`) |
+
+### Rung 2: Zero-Shot Non-Kinase Pocket Discovery & Test-Time `2×–10×` Compression Dial
+Artifact: [results/mammal-rung2-pocket-dial-v1.json](results/mammal-rung2-pocket-dial-v1.json) · [Actions Run 50304927287](https://github.com/dineshdivi2/hnet-esol-pilot/actions/runs/50304927287)
+
+- **Zero-shot sequence-only pocket localization** (`57` annotated strict non-kinase targets, `1.79%` base rate, zero BindingDB fine-tuning): structurally guided H-Net achieved **`p_win3` micro-AP `0.0916` (`5.11×` lift over random, `+76%` higher AP than Swiss-Prot AA-propensity `0.0519`)**, whereas unsupervised H-Net scored `1.35×` lift (confirming structural guidance is causal). *Caveat:* simple AA-propensity still leads on global AUROC (`0.741` vs. `0.713`) and on `<30%` Swiss-Prot alien folds, motivating drug-conditioned cross-modal routing (Rung 3).
+- **Single-checkpoint test-time compression dial (`2× → 10×`, 3-seed mean):** Shifting only the router bias at inference spans `2.02×` (`1.1120`) → native `4.70×` (`1.1032`) → **`9.99×` (`1.1129 ± 0.0092`, `+0.0097` delta)** — still outperforming both uncompressed MAMMAL (`1.2343`) and 5× heuristic (`1.1370`) at **`2.10×` speedup** and **`-22.7%` VRAM**.
+
+---
+
+## Original Pilot: Learned chunking for ESOL
 
 The pilot asks whether an encoder with learned SMILES boundaries reaches comparable water-solubility prediction error in less training time. It uses the public Delaney ESOL dataset via DeepChem. No pretrained weights are required.
 
