@@ -1,5 +1,14 @@
 # Reconstruction handoff
 
+## Pending Outreach Reminder (Linked to Rung 3 Progress)
+
+- **Status:** `PENDING` (set on 2026-12-19 IST)
+- **Recipient:** Kim Branson (GSK)
+- **Trigger:** When **Rung 3 (Drug-Conditioned Cross-Modal Router)** completes and results are recorded here / in `results/`.
+- **Action for agent:** Remind Dinesh in-chat to share the H-Net × MAMMAL results (Rung 1 BindingDB OOD lock + Rung 2 zero-shot non-kinase pocket discovery & 2×–10× dial + Rung 3) with Kim Branson at GSK, and offer to draft a concise outreach message. Mark this `DONE` once Dinesh confirms.
+
+---
+
 ## Latest handoff: Rung 1 (Paper-Lock BindingDB OOD) & Rung 2 (Zero-Shot Pocket Discovery + 2×–10× Dial) Complete (2026-12-18 IST)
 
 Both authorized hill-climb rungs (**Rung 1 — A** and **Rung 2 — E**) completed on Modal L40S (~70.9 min total L40S ≈ ~\$2.48; estimated ~\$12.60 remaining in the \$30 monthly cycle). **Stopped here as instructed — Rungs 3–5 not yet launched.**
